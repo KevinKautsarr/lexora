@@ -8,7 +8,6 @@ import StreakCalendar from './StreakCalendar'
 type TopStreakUser = {
   id: string
   name: string | null
-  email: string
   streak: number
   image: string | null
 }
@@ -159,7 +158,7 @@ export default function StreakPageClient({
           <ol className="flex flex-col gap-2">
             {topStreaks.map((u, i) => {
               const isMe = u.id === currentUserId
-              const displayName = u.name ?? u.email.split('@')[0]
+              const displayName = u.name ?? 'Pelajar Lexora'
               return (
                 <li
                   key={u.id}

@@ -47,7 +47,6 @@ export default async function StreakPage() {
       select: {
         id: true,
         name: true,
-        email: true,
         streak: true,
         image: true,
       },
