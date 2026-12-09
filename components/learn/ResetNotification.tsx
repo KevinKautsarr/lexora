@@ -86,7 +86,7 @@ export default function ResetNotification({
       gradient: 'from-brand-500/20 to-zinc-900/10 border-brand-500/30',
       badgeColor: 'bg-brand-500/10 text-brand-text border-brand-500/20',
       icon: <Zap className="text-brand-400" size={16} />,
-      buttonColor: 'bg-brand-600 hover:bg-brand-500 shadow-brand-950/20',
+      buttonColor: 'bg-brand-600 hover:bg-brand-700 shadow-brand-950/20',
     },
   }[type]
 

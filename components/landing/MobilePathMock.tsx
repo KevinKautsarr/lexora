@@ -88,7 +88,7 @@ export default function MobilePathMock() {
                   )}
                 </div>
                 <span className={`mt-1 text-xs font-extrabold uppercase tracking-wider ${
-                  isActive ? 'text-brand-text' : lesson.status === 'completed' ? 'text-zinc-400' : 'text-zinc-600'
+                  isActive ? 'text-brand-text' : lesson.status === 'completed' ? 'text-zinc-400' : 'text-zinc-400'
                 }`}>
                   {lesson.title}
                 </span>

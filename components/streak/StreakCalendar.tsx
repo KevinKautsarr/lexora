@@ -205,7 +205,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
       {/* Calendar Grid Container */}
       <div className="rounded-3xl border border-zinc-700 bg-zinc-900/40 p-5 shadow-inner">
         {/* Weekday Headers */}
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-600 mb-3">
+        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-400 mb-3">
           {WEEKDAYS.map((day) => (
             <div key={day} className="py-1">
               {day}
@@ -266,7 +266,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                           ${
                             cell.isActive
                               ? 'text-zinc-950 scale-105'
-                              : 'text-zinc-600 hover:text-zinc-400'
+                              : 'text-zinc-400 hover:text-zinc-300'
                           }
                         `}
                       >

@@ -117,7 +117,7 @@ export default function AchievementBadges({ categories }: { categories: Achievem
               <h3 className="text-xs font-black uppercase tracking-widest text-zinc-500">
                 {cat.title}
               </h3>
-              <span className="text-xs font-bold tabular-nums text-zinc-600">
+              <span className="text-xs font-bold tabular-nums text-zinc-400">
                 {catEarned}/{cat.items.length}
               </span>
             </div>

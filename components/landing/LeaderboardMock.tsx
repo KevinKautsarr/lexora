@@ -80,7 +80,7 @@ function PodiumCard({ rank, name, xpWeek }: { rank: PodiumRank; name: string; xp
       <div className={`flex h-10 w-10 items-center justify-center rounded-2xl border-2 text-sm font-black ${c.avatarBg}`}>
         {name.slice(0, 2).toUpperCase()}
       </div>
-      <p className="max-w-[70px] truncate text-center text-xs font-black text-zinc-700 leading-tight">
+      <p className="max-w-[70px] truncate text-center text-xs font-black text-zinc-400 leading-tight">
         {name}
       </p>
       <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-text">

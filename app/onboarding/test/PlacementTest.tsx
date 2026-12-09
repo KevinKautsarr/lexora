@@ -82,7 +82,7 @@ export default function PlacementTest({
           type="button"
           disabled={phase.name === 'loading'}
           onClick={begin}
-          className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
+          className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
         >
           {phase.name === 'loading' ? 'Menyiapkan soal…' : 'Mulai Tes'}
         </button>
@@ -165,7 +165,7 @@ export default function PlacementTest({
               type="button"
               disabled={!allAnswered || busy}
               onClick={() => submit(sessionId)}
-              className="rounded-xl bg-brand-600 px-6 py-2.5 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
+              className="rounded-xl bg-brand-600 px-6 py-2.5 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
             >
               {busy ? 'Menilai…' : 'Kirim Jawaban'}
             </button>
@@ -213,7 +213,7 @@ export default function PlacementTest({
               router.push('/learn')
               router.refresh()
             }}
-            className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-500"
+            className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-700"
           >
             Mulai Belajar →
           </button>
@@ -231,7 +231,7 @@ export default function PlacementTest({
                 type="button"
                 disabled={busy}
                 onClick={() => accept(sessionId)}
-                className="w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
+                className="w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
               >
                 Mulai dari {result.recommendation.label}
               </button>

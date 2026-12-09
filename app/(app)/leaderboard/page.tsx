@@ -138,7 +138,7 @@ function PodiumCard({
       >
         {name.slice(0, 2).toUpperCase()}
       </div>
-      <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-700'}`}>
+      <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-400'}`}>
         {name}
         {isMe && <span className="block text-xs font-bold text-brand-text">(kamu)</span>}
       </p>

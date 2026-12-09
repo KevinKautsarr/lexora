@@ -128,7 +128,7 @@ export default function StreakCalendarMock() {
       {/* Calendar grid */}
       <div className="rounded-3xl border border-zinc-700 bg-zinc-900/40 p-4 shadow-inner mb-4">
         {/* Weekday headers */}
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-600 mb-2">
+        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-400 mb-2">
           {WEEKDAYS.map((d) => <div key={d} className="py-0.5">{d}</div>)}
         </div>
 
@@ -167,7 +167,7 @@ export default function StreakCalendarMock() {
                   return (
                     <div key={cIdx} className="relative z-10 flex items-center justify-center aspect-square select-none">
                       <span className={`text-xs font-black tabular-nums ${
-                        cell.isActive ? 'text-zinc-950 scale-105' : 'text-zinc-600'
+                        cell.isActive ? 'text-zinc-950 scale-105' : 'text-zinc-400'
                       }`}>
                         {cell.displayLabel}
                       </span>
