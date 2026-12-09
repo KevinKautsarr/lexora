@@ -135,6 +135,7 @@ export default function RegisterPage() {
               required
               autoComplete="name"
               maxLength={50}
+              aria-label="Nama lengkap"
               placeholder="Nama lengkap…"
               className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
             />
@@ -150,6 +151,7 @@ export default function RegisterPage() {
               autoComplete="email"
               inputMode="email"
               spellCheck={false}
+              aria-label="Email"
               placeholder="email@example.com…"
               className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
             />
@@ -164,6 +166,7 @@ export default function RegisterPage() {
               required
               minLength={8}
               autoComplete="new-password"
+              aria-label="Password"
               placeholder="Password (min. 8 karakter)…"
               className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
             />
@@ -178,6 +181,7 @@ export default function RegisterPage() {
               required
               minLength={8}
               autoComplete="new-password"
+              aria-label="Ulangi password"
               placeholder="Ulangi password…"
               className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
             />

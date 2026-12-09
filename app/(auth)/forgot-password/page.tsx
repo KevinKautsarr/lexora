@@ -78,6 +78,7 @@ export default function ForgotPasswordPage() {
                   autoComplete="email"
                   inputMode="email"
                   spellCheck={false}
+                  aria-label="Email"
                   placeholder="email@example.com…"
                   className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
                 />
