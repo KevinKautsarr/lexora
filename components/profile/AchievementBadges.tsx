@@ -96,39 +96,77 @@ function Badge({ a }: { a: Achievement }) {
 
 export default function AchievementBadges({ categories }: { categories: AchievementCategory[] }) {
   const all = categories.flatMap((c) => c.items)
-  const earnedCount = all.filter((a) => a.earned).length
+  const earned = all.filter((a) => a.earned)
 
+  // Disederhanakan: satu rak "Sudah diraih" (yang membanggakan) + per
+  // kategori hanya TARGET BERIKUTNYA (yang memotivasi). Daftar lengkap 38
+  // lencana tetap ada di balik "Lihat semua" — tidak lagi dinding kartu.
   return (
     <section aria-label="Pencapaian belajar" className="flex flex-col gap-6">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-lg font-extrabold tracking-tight text-zinc-100">
-          Pencapaian
-        </h2>
-        <span className="text-xs font-bold tabular-nums text-zinc-500">
-          {earnedCount}/{all.length} diraih
+        <h2 className="font-display text-lg font-extrabold text-zinc-100">Pencapaian</h2>
+        <span className="text-xs font-bold tabular-nums text-zinc-400">
+          {earned.length}/{all.length} diraih
         </span>
       </div>
 
-      {categories.map((cat) => {
-        const catEarned = cat.items.filter((a) => a.earned).length
-        return (
-          <div key={cat.id}>
-            <div className="mb-3 flex items-baseline gap-2">
-              <h3 className="text-xs font-black uppercase tracking-widest text-zinc-500">
+      {earned.length > 0 && (
+        <div>
+          <h3 className="mb-3 text-sm font-bold text-zinc-300">Sudah diraih</h3>
+          <ul className="flex gap-4 overflow-x-auto pb-2">
+            {earned.map((a) => (
+              <li key={a.id} className="flex w-20 shrink-0 flex-col items-center gap-1.5 text-center">
+                <div className="relative h-14 w-14">
+                  {a.medal ? (
+                    <Image src={a.medal} alt="" fill sizes="56px" className="object-contain" />
+                  ) : (
+                    <span className={`flex h-14 w-14 items-center justify-center rounded-full ${ACCENT[a.accent].iconBg}`}>
+                      <a.icon size={26} className={ACCENT[a.accent].icon} aria-hidden />
+                    </span>
+                  )}
+                </div>
+                <span className="text-xs font-bold leading-tight text-zinc-200">{a.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div>
+        <h3 className="mb-3 text-sm font-bold text-zinc-300">Target berikutnya</h3>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {categories
+            .map((cat) => cat.items.find((a) => !a.earned))
+            .filter((a): a is Achievement => Boolean(a))
+            .map((a) => (
+              <Badge key={a.id} a={a} />
+            ))}
+        </ul>
+      </div>
+
+      <details className="group">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center rounded-2xl border border-zinc-700 text-sm font-bold text-zinc-200 transition-colors hover:bg-zinc-800">
+          <span className="group-open:hidden">Lihat semua ({all.length})</span>
+          <span className="hidden group-open:inline">Sembunyikan</span>
+        </summary>
+        <div className="mt-5 flex flex-col gap-6">
+          {categories.map((cat) => (
+            <div key={cat.id}>
+              <h4 className="mb-3 flex items-baseline gap-2 text-sm font-bold text-zinc-300">
                 {cat.title}
-              </h3>
-              <span className="text-xs font-bold tabular-nums text-zinc-400">
-                {catEarned}/{cat.items.length}
-              </span>
+                <span className="text-xs tabular-nums text-zinc-400">
+                  {cat.items.filter((a) => a.earned).length}/{cat.items.length}
+                </span>
+              </h4>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {cat.items.map((a) => (
+                  <Badge key={a.id} a={a} />
+                ))}
+              </ul>
             </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {cat.items.map((a) => (
-                <Badge key={a.id} a={a} />
-              ))}
-            </ul>
-          </div>
-        )
-      })}
+          ))}
+        </div>
+      </details>
     </section>
   )
 }
