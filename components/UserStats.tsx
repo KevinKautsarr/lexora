@@ -53,7 +53,7 @@ export default async function UserStats() {
       label: 'XP',
       value: user.xp.toLocaleString('id-ID'),
       icon: <Zap size={18} className="text-xp-500" aria-hidden />,
-      color: 'text-xp-500',
+      color: 'text-xp-700',
       ariaLabel: `XP: ${user.xp}`,
     },
     {
