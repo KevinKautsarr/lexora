@@ -2,6 +2,7 @@ import 'server-only'
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { nextCookies } from 'better-auth/next-js'
+import { captcha } from 'better-auth/plugins'
 import { prisma } from './prisma'
 import { sendEmail } from './email'
 
@@ -167,5 +168,20 @@ export const auth = betterAuth({
   },
   // nextCookies harus jadi plugin terakhir: menyalin Set-Cookie ke
   // cookie store Next saat auth API dipanggil dari server actions.
-  plugins: [nextCookies()],
+  plugins: [
+    // Anti-bot di pendaftaran: server memverifikasi token Turnstile (header
+    // x-captcha-response) ke Cloudflare. Hanya /sign-up/email — login & reset
+    // password sudah dilindungi rate limit + verifikasi email. Tanpa secret
+    // key (dev/CI) plugin tidak dipasang, sama seperti login Google.
+    ...(process.env.TURNSTILE_SECRET_KEY
+      ? [
+          captcha({
+            provider: 'cloudflare-turnstile',
+            secretKey: process.env.TURNSTILE_SECRET_KEY,
+            endpoints: ['/sign-up/email'],
+          }),
+        ]
+      : []),
+    nextCookies(),
+  ],
 })

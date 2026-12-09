@@ -17,6 +17,8 @@ const MESSAGES: Record<string, string> = {
   TOKEN_NOT_FOUND: 'Tautan tidak valid atau sudah kedaluwarsa',
   EMAIL_NOT_VERIFIED:
     'Email belum diverifikasi \u2013 tautan verifikasi baru saja dikirim ulang, cek inbox/spam',
+  VERIFICATION_FAILED: 'Verifikasi robot gagal – coba lagi',
+  MISSING_RESPONSE: 'Selesaikan verifikasi robot dulu',
   PROVIDER_NOT_FOUND: 'Login Google belum dikonfigurasi',
   PROVIDER_NOT_CONFIGURED: 'Login Google belum dikonfigurasi',
 }

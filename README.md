@@ -115,6 +115,7 @@ Environment yang dibutuhkan (detail di [`.env.example`](.env.example)):
 | `RESEND_API_KEY` | ✅ | Verifikasi email & reset password |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | ⬜ | Login Google (opsional) |
 | `EMAIL_FROM` | ⬜ | Kosongkan untuk testing |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | ⬜ | Captcha Cloudflare Turnstile di pendaftaran (kosong = nonaktif) |
 
 ### Perintah lain
 

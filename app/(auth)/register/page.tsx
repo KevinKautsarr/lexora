@@ -6,6 +6,7 @@ import { User, Mail, Key, MailCheck } from 'lucide-react'
 import AuthField from '../AuthField'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
+import Turnstile, { TURNSTILE_SITE_KEY, type TurnstileHandle } from './Turnstile'
 
 export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null)
@@ -14,6 +15,11 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
   const errorRef = useRef<HTMLParagraphElement>(null)
+  // Token captcha — null selama belum lolos. Tanpa site key (dev/CI) captcha
+  // dilewati, server pun tidak mewajibkannya bila secret key tidak diset.
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const turnstileRef = useRef<TurnstileHandle | null>(null)
+  const captchaEnabled = TURNSTILE_SITE_KEY !== ''
 
   // Daftar & masuk via Google memakai alur yang sama: kalau akunnya belum
   // ada, Better Auth membuatkannya otomatis dari profil Google.
@@ -49,6 +55,12 @@ export default function RegisterPage() {
       return
     }
 
+    if (captchaEnabled && !captchaToken) {
+      setError('Selesaikan verifikasi “Saya bukan robot” dulu')
+      requestAnimationFrame(() => errorRef.current?.focus())
+      return
+    }
+
     setError(null)
     setConfirmError(null)
     setLoading(true)
@@ -59,9 +71,14 @@ export default function RegisterPage() {
       email,
       password,
       callbackURL: '/learn',
+      fetchOptions: captchaToken
+        ? { headers: { 'x-captcha-response': captchaToken } }
+        : undefined,
     })
     setLoading(false)
     if (error) {
+      // Token Turnstile sekali pakai — minta yang baru untuk percobaan berikutnya.
+      turnstileRef.current?.reset()
       setError(authErrorMessage(error, 'Registrasi gagal — coba lagi'))
       requestAnimationFrame(() => errorRef.current?.focus())
       return
@@ -142,6 +159,8 @@ export default function RegisterPage() {
 
           {/* Konfirmasi password — mencegah typo yang mengunci user dari akunnya */}
           <AuthField label="Ulangi password" icon={Key} name="confirm" type="password" error={confirmError} onChange={() => confirmError && setConfirmError(null)} autoComplete="new-password" placeholder="Ulangi password…" minLength={8} />
+
+          {captchaEnabled && <Turnstile onToken={setCaptchaToken} handleRef={turnstileRef} />}
 
           {/* Register Button */}
           <button
