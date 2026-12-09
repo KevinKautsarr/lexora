@@ -45,12 +45,12 @@ function Badge({ a }: { a: Achievement }) {
       <div className="flex items-center gap-3">
         {a.medal ? (
           // Medal PNG — penuh saat diraih; grayscale & redup saat terkunci.
-          <div className="relative h-12 w-12 shrink-0 select-none">
+          <div className="relative h-10 w-10 shrink-0 select-none">
             <Image
               src={a.medal}
               alt=""
               fill
-              sizes="48px"
+              sizes="40px"
               className={`object-contain transition ${
                 a.earned ? 'drop-shadow-sm' : 'opacity-40 grayscale'
               }`}
@@ -58,25 +58,25 @@ function Badge({ a }: { a: Achievement }) {
           </div>
         ) : (
           <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
               a.earned ? `${c.iconBg} ${c.ring}` : 'border-zinc-700/60 bg-zinc-800/40'
             }`}
           >
             <Icon
               size={22}
               aria-hidden
-              className={a.earned ? c.icon : 'text-zinc-600'}
+              className={a.earned ? c.icon : 'text-zinc-400'}
               strokeWidth={a.earned ? 2.4 : 2}
             />
           </div>
         )}
-        <div className="min-w-0">
-          <p className={`text-sm font-black leading-tight ${a.earned ? 'text-zinc-100' : 'text-zinc-400'}`}>
-            {a.label}
-          </p>
-          <p className="mt-0.5 text-xs leading-tight text-zinc-500">{a.description}</p>
-        </div>
+        <p className={`min-w-0 text-sm font-black leading-tight ${a.earned ? 'text-zinc-100' : 'text-zinc-400'}`}>
+          {a.label}
+        </p>
       </div>
+      {/* Deskripsi di bawah, selebar kartu — di samping medali hanya tersisa
+          ~70px di HP sehingga terpecah jadi 4 baris sempit. */}
+      <p className="text-xs leading-snug text-zinc-500">{a.description}</p>
 
       {a.earned ? (
         <span className={`self-start rounded-full px-2 py-0.5 text-xs font-black uppercase tracking-wide ${c.iconBg} ${c.icon}`}>
