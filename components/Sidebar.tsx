@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { Settings } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { NAV_ITEMS, isNavActive } from './nav-items'
-import LogoutButton from './LogoutButton'
 
 // Sidebar kiri — hanya tampil di desktop (lg+). Di mobile digantikan BottomNav.
 export default function Sidebar() {
@@ -15,12 +14,9 @@ export default function Sidebar() {
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-56 flex-col border-r border-zinc-800 bg-zinc-950 lg:flex">
       <div className="flex h-16 items-center px-5">
         <Link href="/learn" aria-label="LEXORA — beranda" className="flex items-center gap-3">
-          <Image src="/logo-full-transparent.png" alt="LEXORA" width={56} height={56} priority className="rounded-xl" />
-          <span className="text-2xl font-black tracking-tight text-zinc-100">LEXORA</span>
+          <Image src="/logo-full-transparent.png" alt="" width={44} height={44} priority className="rounded-xl" />
+          <span className="font-display text-2xl font-extrabold tracking-tight text-zinc-100">LEXORA</span>
         </Link>
-
-
-
       </div>
 
       <nav className="flex flex-1 flex-col gap-1 px-3 py-4">
@@ -50,7 +46,9 @@ export default function Sidebar() {
       </nav>
 
       <div className="flex flex-col gap-1 px-3 pb-4">
-        {/* Settings — dipindah dari tombol gear di halaman profile (desktop). */}
+        {/* Settings — dipindah dari tombol gear di halaman profile (desktop).
+            Keluar akun ada di halaman Pengaturan, bukan di navigasi utama:
+            aksi jarang & destruktif tidak perlu selalu sejajar menu belajar. */}
         <Link
           href="/settings"
           aria-label="Pengaturan"
@@ -67,7 +65,6 @@ export default function Sidebar() {
           <Settings size={20} aria-hidden />
           Pengaturan
         </Link>
-        <LogoutButton className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-danger" />
       </div>
     </aside>
   )

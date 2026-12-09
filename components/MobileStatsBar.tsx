@@ -4,6 +4,7 @@ import { Flame, Zap } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { getSessionUser } from '@/lib/session'
 import { isGoalMetToday } from '@/lib/streak'
+import Avatar from '@/components/Avatar'
 
 // Bar statistik ringkas di header mobile (< lg). Sidebar kanan Journey yang
 // memuat streak/XP/gems disembunyikan di layar kecil, jadi tanpa bar ini
@@ -18,7 +19,7 @@ export default async function MobileStatsBar() {
 
   const user = await prisma.user.findUnique({
     where: { id: sessionUser.id },
-    select: { streak: true, xp: true, gems: true, lastActivityDate: true },
+    select: { name: true, email: true, streak: true, xp: true, gems: true, lastActivityDate: true },
   })
   if (!user) return null
 
@@ -35,15 +36,25 @@ export default async function MobileStatsBar() {
     'flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-black tabular-nums transition-colors hover:bg-zinc-800/60 focus-visible:outline-2 focus-visible:outline-brand-500'
 
   return (
+    <>
+    {/* Avatar → profil, di kiri seperti Duolingo. Logo sudah ada di ikon
+        aplikasi/tab; di header mobile, ruang lebih berguna untuk identitas. */}
+    <Link
+      href="/profile"
+      aria-label="Buka profil"
+      className="flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-brand-500"
+    >
+      <Avatar name={user.name ?? user.email} size={36} />
+    </Link>
     <nav aria-label="Statistik belajar" className="ml-auto flex items-center">
       <Link href="/streak" aria-label={streakLabel} className={`${chip} ${activeToday ? 'text-streak' : 'text-zinc-500'}`}>
         <Flame size={20} aria-hidden fill={activeToday ? 'currentColor' : 'none'} />
         {user.streak}
       </Link>
-      <span aria-label={`XP total ${user.xp}`} className={`${chip} text-xp-700`}>
+      <Link href="/leaderboard" aria-label={`XP total ${user.xp} — buka liga`} className={`${chip} text-xp-700`}>
         <Zap size={20} aria-hidden className="text-xp-500" fill="currentColor" />
         {compact.format(user.xp)}
-      </span>
+      </Link>
       <Link href="/shop" aria-label={`${user.gems} gems — buka toko`} className={`${chip} text-success`}>
         <span className="relative h-5 w-5 shrink-0">
           <Image src="/icons-flat/128/gem-emerald.png" alt="" fill sizes="20px" className="object-contain" />
@@ -51,5 +62,6 @@ export default async function MobileStatsBar() {
         {compact.format(user.gems)}
       </Link>
     </nav>
+    </>
   )
 }

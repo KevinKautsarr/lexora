@@ -23,8 +23,9 @@ export const NAV_ITEMS: NavItem[] = [
 
 // Bottom nav mobile: guideline UX membatasi ≤5 slot agar tiap target tetap
 // mudah dijangkau jempol. 4 dipilih untuk jalur inti (belajar, referensi,
-// kompetisi, kebiasaan harian) + 1 slot "Lainnya" untuk sisanya.
-export const BOTTOM_NAV_PRIMARY_HREFS = ['/learn', '/dictionary', '/leaderboard', '/streak']
+// kompetisi, target harian) + 1 slot "Lainnya" untuk sisanya. Streak tidak
+// perlu slot sendiri: chip api di header mobile sudah menautkannya.
+export const BOTTOM_NAV_PRIMARY_HREFS = ['/learn', '/dictionary', '/leaderboard', '/goals']
 
 /** Apakah `href` aktif untuk `pathname` saat ini (menghormati flag `exact`). */
 export function isNavActive(pathname: string, item: NavItem): boolean {
