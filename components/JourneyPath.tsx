@@ -432,8 +432,10 @@ export default function JourneyPath({
   const [closingLessonId, setClosingLessonId] = useState<string | null>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   // Unit selesai/terkunci diciutkan secara default — jalur tak lagi puluhan
-  // ribu piksel node yang tak bisa/tak perlu ditekan. Set ini berisi unit yang
-  // user buka manual.
+  // ribu piksel node yang tak bisa/tak perlu ditekan — KECUALI tetangga
+  // langsung unit yang sedang ditempuh (satu di atas = pencapaian terakhir,
+  // satu di bawah = tujuan berikutnya). Set ini berisi unit yang user balik
+  // manual dari keadaan default-nya (buka yang ciut / ciutkan yang terbuka).
   const [openedUnits, setOpenedUnits] = useState<Set<string>>(() => new Set())
   function toggleUnit(id: string) {
     setOpenedUnits((cur) => {
@@ -503,6 +505,14 @@ export default function JourneyPath({
     return acc
   }, [])
 
+  // Unit yang sedang ditempuh = unit pertama yang belum selesai tapi sudah
+  // punya lesson terbuka. -1 kalau level ini sudah tuntas / masih terkunci.
+  const activeUnitIdx = units.findIndex(
+    (u) =>
+      u.lessons.some((l) => l.status !== 'completed') &&
+      u.lessons.some((l) => l.status !== 'locked'),
+  )
+
   // pb kecil di bawah memberi ruang untuk bounce node terakhir (naik-turun 8px)
   // supaya tidak menabrak header level berikutnya.
   return (
@@ -516,7 +526,8 @@ export default function JourneyPath({
               ? 'locked'
               : 'active'
         const collapsible = state !== 'active'
-        const expanded = !collapsible || openedUnits.has(unit.id)
+        const openByDefault = activeUnitIdx !== -1 && Math.abs(unitIdx - activeUnitIdx) <= 1
+        const expanded = !collapsible || openByDefault !== openedUnits.has(unit.id)
         const unitProgress = unit.lessons.length ? doneCount / unit.lessons.length : 0
 
         return (
