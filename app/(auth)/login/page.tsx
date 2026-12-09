@@ -131,7 +131,7 @@ export default function LoginPage() {
           </Link>
 
           {/* Separator OR */}
-          <div className="flex items-center gap-3 my-1 text-zinc-400 text-xs font-extrabold uppercase tracking-widest select-none">
+          <div className="flex items-center gap-3 my-1 text-zinc-300 text-xs font-extrabold uppercase tracking-widest select-none">
             <span className="h-px flex-1 bg-zinc-700/60" />
             ATAU
             <span className="h-px flex-1 bg-zinc-700/60" />
@@ -161,7 +161,7 @@ export default function LoginPage() {
         </div>
 
         {/* Agreement Footer */}
-        <p className="mt-8 text-center text-xs leading-relaxed text-zinc-400 select-none text-pretty">
+        <p className="mt-8 text-center text-xs leading-relaxed text-zinc-300 select-none text-pretty">
           Dengan melanjutkan, kamu menyetujui{' '}
           <Link href="/terms" className="inline-block py-2.5 text-brand-text underline hover:text-brand-700">
             Ketentuan Layanan
