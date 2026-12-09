@@ -11,40 +11,15 @@ export function getWeekStart(date: Date = new Date()): Date {
   return monday
 }
 
+export type LeagueUser = { id: string; division: string; xpThisWeek: number }
+export type LeagueBucket = { division: string; newDiv: string; wonGold: boolean; ids: string[] }
+
 /**
- * Global Lazy Reset for the weekly division leaderboard.
- * Triggers exactly once per calendar week, during the first active request.
+ * Menentukan transisi divisi untuk seluruh user (murni, tanpa I/O supaya bisa
+ * diuji). Hasilnya dikelompokkan per transisi agar bisa ditulis dengan satu
+ * updateMany per kelompok.
  */
-export async function checkAndResetWeeklyLeagueGlobal() {
-  const now = new Date()
-  const currentWeekStart = getWeekStart(now)
-
-  // Fast check: has anyone reset for this week yet?
-  // If there's at least one user with lastWeekStart >= currentWeekStart, the reset has already occurred.
-  const alreadyReset = await prisma.user.findFirst({
-    where: {
-      lastWeekStart: {
-        gte: currentWeekStart,
-      },
-    },
-  })
-
-  if (alreadyReset) {
-    // Reset has already run for this week
-    return
-  }
-
-  // Fetch all users to calculate promotion, demotion, and win rewards.
-  // CATATAN SKALA: select sudah minimal (3 field kecil), tapi tetap memuat
-  // seluruh user ke memori — masih aman sampai puluhan ribu user (~beberapa
-  // MB). Di atas itu, ranking perlu dipindah ke SQL (window function
-  // ROW_NUMBER() OVER (PARTITION BY division ORDER BY xpThisWeek DESC)).
-  const users = await prisma.user.findMany({
-    select: { id: true, division: true, xpThisWeek: true },
-  })
-
-  if (users.length === 0) return
-
+export function computeLeagueBuckets(users: LeagueUser[]): LeagueBucket[] {
   // Group and sort users by division and weekly XP (descending)
   const bronzeUsers = users
     .filter((u) => u.division === 'BRONZE')
@@ -61,8 +36,7 @@ export async function checkAndResetWeeklyLeagueGlobal() {
   // Kelompokkan user per transisi (divisi-lama → divisi-baru, menang emas
   // atau tidak) lalu eksekusi dengan updateMany per kelompok — maksimal ~7
   // query berapa pun jumlah user, bukan 1 query update per user.
-  type Bucket = { division: string; newDiv: string; wonGold: boolean; ids: string[] }
-  const buckets = new Map<string, Bucket>()
+  const buckets = new Map<string, LeagueBucket>()
 
   for (const u of users) {
     let newDiv = u.division
@@ -119,19 +93,59 @@ export async function checkAndResetWeeklyLeagueGlobal() {
     else buckets.set(key, { division: u.division, newDiv, wonGold, ids: [u.id] })
   }
 
-  const updates = Array.from(buckets.values()).map((b) =>
-    prisma.user.updateMany({
-      where: { id: { in: b.ids } },
-      data: {
-        previousDivision: b.division, // Retain for notification popup
-        division: b.newDiv,
-        xpThisWeek: 0,
-        lastWeekStart: currentWeekStart,
-        ...(b.wonGold ? { goldWins: { increment: 1 } } : {}),
-      },
-    }),
-  )
+  return Array.from(buckets.values())
+}
 
-  // Execute reset transactionally
-  await prisma.$transaction(updates)
+/**
+ * Global Lazy Reset for the weekly division leaderboard.
+ * Berjalan tepat sekali per minggu kalender, pada request aktif pertama.
+ *
+ * Penanda "minggu ini sudah di-reset" adalah baris LeagueWeek(weekStart) yang
+ * di-INSERT di dalam transaksi yang sama dengan reset-nya. PK unik membuat klaim
+ * atomik: reset yang bersamaan menunggu commit pertama lalu gagal P2002 dan
+ * berhenti, jadi goldWins/divisi tidak pernah diterapkan dua kali. Penanda
+ * tidak lagi diturunkan dari User.lastWeekStart, sehingga pendaftaran baru
+ * (yang mendapat default now()) tidak bisa membatalkan reset.
+ */
+export async function checkAndResetWeeklyLeagueGlobal() {
+  const currentWeekStart = getWeekStart(new Date())
+
+  // Fast path tanpa transaksi: minggu ini sudah di-reset.
+  const done = await prisma.leagueWeek.findUnique({ where: { weekStart: currentWeekStart } })
+  if (done) return
+
+  try {
+    await prisma.$transaction(
+      async (tx) => {
+        // Klaim minggu ini; bentrok = request lain sudah/sedang mereset.
+        await tx.leagueWeek.create({ data: { weekStart: currentWeekStart } })
+
+        // CATATAN SKALA: select minimal, tapi seluruh user dimuat ke memori —
+        // aman sampai puluhan ribu user. Di atas itu, pindahkan ranking ke SQL
+        // (ROW_NUMBER() OVER (PARTITION BY division ORDER BY xpThisWeek DESC)).
+        const users = await tx.user.findMany({
+          select: { id: true, division: true, xpThisWeek: true },
+        })
+        if (users.length === 0) return
+
+        for (const b of computeLeagueBuckets(users)) {
+          await tx.user.updateMany({
+            where: { id: { in: b.ids } },
+            data: {
+              previousDivision: b.division, // Retain for notification popup
+              division: b.newDiv,
+              xpThisWeek: 0,
+              lastWeekStart: currentWeekStart,
+              ...(b.wonGold ? { goldWins: { increment: 1 } } : {}),
+            },
+          })
+        }
+      },
+      { timeout: 20_000, maxWait: 5_000 },
+    )
+  } catch (e) {
+    // P2002 = request lain memenangkan klaim minggu ini; tidak ada yang perlu dilakukan.
+    if ((e as { code?: string } | null)?.code === 'P2002') return
+    throw e
+  }
 }

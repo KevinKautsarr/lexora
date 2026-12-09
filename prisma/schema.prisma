@@ -42,8 +42,7 @@ model User {
   sessions          Session[]
   accounts          Account[]
 
-  // Guard reset liga mingguan (findFirst lastWeekStart >= currentWeekStart)
-  // jalan di tiap page-load — tanpa index ini jadi full table scan.
+  // Dipakai pengecekan minggu basi di submitScore (lastWeekStart < awal minggu).
   @@index([lastWeekStart])
   // Query leaderboard: filter division + urut xpThisWeek desc.
   @@index([division, xpThisWeek])
@@ -182,3 +181,11 @@ model RateLimit {
   @@map("rate_limit")
 }
 
+// Penanda reset liga mingguan: satu baris per minggu (Senin 00:00 UTC). Di-insert
+// di dalam transaksi reset; PK unik membuat klaim minggu itu atomik.
+model LeagueWeek {
+  weekStart DateTime @id
+  resetAt   DateTime @default(now())
+
+  @@map("league_week")
+}
