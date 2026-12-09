@@ -66,6 +66,15 @@ if (process.env.NODE_ENV === 'production' && !process.env.BETTER_AUTH_URL) {
   throw new Error('BETTER_AUTH_URL wajib diset di production')
 }
 
+// Kebijakan nama yang sama dengan updateName (settings/actions.ts). Better Auth
+// menerima nama apa pun lewat /sign-up/email dan /update-user, jadi dibatasi
+// di sini; nama ikut masuk ke sapaan email verifikasi.
+const MAX_NAME_LENGTH = 50
+function clampName<T extends { name?: unknown }>(data: T): T {
+  if (typeof data.name !== 'string') return data
+  return { ...data, name: data.name.trim().slice(0, MAX_NAME_LENGTH) }
+}
+
 export const auth = betterAuth({
   // Di production WAJIB set BETTER_AUTH_URL ke URL publik aplikasi
   // (mis. https://lexora.vercel.app) — dipakai untuk origin check CSRF,
@@ -115,9 +124,30 @@ export const auth = betterAuth({
           google: {
             clientId: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            // Tolak login memakai id_token Google yang dicuri/diputar ulang.
+            disableIdTokenSignIn: true,
           },
         }
       : {}),
+  },
+  // Endpoint bawaan Better Auth yang tidak dipakai UI dan melewati cek
+  // password buatan kita di settings/actions.ts (revoke sesi, unlink akun,
+  // pembaca token OAuth). Hanya memblokir HTTP; pemanggilan auth.api.* dari
+  // server action tetap berfungsi.
+  disabledPaths: [
+    '/unlink-account',
+    '/revoke-other-sessions',
+    '/revoke-sessions',
+    '/revoke-session',
+    '/get-access-token',
+    '/refresh-token',
+    '/account-info',
+  ],
+  databaseHooks: {
+    user: {
+      create: { before: async (user) => ({ data: clampName(user) }) },
+      update: { before: async (user) => ({ data: clampName(user) }) },
+    },
   },
   session: {
     // Matikan cek "session freshness" (default 1 hari). Tanpa ini, endpoint
