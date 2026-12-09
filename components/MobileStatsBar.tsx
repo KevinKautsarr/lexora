@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Flame, Zap } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { getSessionUser } from '@/lib/session'
-import { isGoalMetToday } from '@/lib/streak'
+import { effectiveStreak, isGoalMetToday } from '@/lib/streak'
 import Avatar from '@/components/Avatar'
 
 // Bar statistik ringkas di header mobile (< lg). Sidebar kanan Journey yang
@@ -19,18 +19,28 @@ export default async function MobileStatsBar() {
 
   const user = await prisma.user.findUnique({
     where: { id: sessionUser.id },
-    select: { name: true, email: true, streak: true, xp: true, gems: true, lastActivityDate: true },
+    select: {
+      name: true,
+      email: true,
+      streak: true,
+      streakFreezes: true,
+      xp: true,
+      gems: true,
+      lastActivityDate: true,
+    },
   })
   if (!user) return null
 
   // Api menyala setelah belajar hari ini; redup = streak belum "dibayar" hari ini.
-  const activeToday = isGoalMetToday(user.lastActivityDate, new Date())
+  const now = new Date()
+  const activeToday = isGoalMetToday(user.lastActivityDate, now)
+  const streak = effectiveStreak(user.streak, user.lastActivityDate, user.streakFreezes, now)
   const streakLabel =
-    user.streak === 0
+    streak === 0
       ? 'Streak 0 hari — belajar untuk memulai'
       : activeToday
-        ? `Streak ${user.streak} hari, aman hari ini`
-        : `Streak ${user.streak} hari, belajar hari ini untuk menjaganya`
+        ? `Streak ${streak} hari, aman hari ini`
+        : `Streak ${streak} hari, belajar hari ini untuk menjaganya`
 
   const chip =
     'flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-black tabular-nums transition-colors hover:bg-zinc-800/60 focus-visible:outline-2 focus-visible:outline-brand-500'
@@ -49,7 +59,7 @@ export default async function MobileStatsBar() {
     <nav aria-label="Statistik belajar" className="ml-auto flex items-center">
       <Link href="/streak" aria-label={streakLabel} className={`${chip} ${activeToday ? 'text-streak' : 'text-zinc-500'}`}>
         <Flame size={20} aria-hidden fill={activeToday ? 'currentColor' : 'none'} />
-        {user.streak}
+        {streak}
       </Link>
       <Link href="/leaderboard" aria-label={`XP total ${user.xp} — buka liga`} className={`${chip} text-xp-700`}>
         <Zap size={20} aria-hidden className="text-xp-500" fill="currentColor" />

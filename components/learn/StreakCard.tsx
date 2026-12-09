@@ -1,7 +1,7 @@
 import { Flame } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { getSessionUser } from '@/lib/session'
-import { isGoalMetToday } from '@/lib/streak'
+import { effectiveStreak, isGoalMetToday } from '@/lib/streak'
 import Mascot from '@/components/Mascot'
 
 export default async function StreakCard() {
@@ -10,12 +10,14 @@ export default async function StreakCard() {
 
   const user = await prisma.user.findUnique({
     where: { id: sessionUser.id },
-    select: { streak: true, longestStreak: true, lastActivityDate: true },
+    select: { streak: true, longestStreak: true, lastActivityDate: true, streakFreezes: true },
   })
   if (!user) return null
 
-  const { streak, longestStreak } = user
-  const activeToday = isGoalMetToday(user.lastActivityDate, new Date())
+  const now = new Date()
+  const { longestStreak } = user
+  const streak = effectiveStreak(user.streak, user.lastActivityDate, user.streakFreezes, now)
+  const activeToday = isGoalMetToday(user.lastActivityDate, now)
   const isInDanger = streak > 0 && !activeToday
 
   // Pose Lexi: berisiko → mengantuk (streak-danger); sudah belajar hari ini →

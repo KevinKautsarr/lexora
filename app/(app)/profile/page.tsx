@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getCurrentCefrLevel } from '@/lib/cefr'
 import { prisma } from '@/lib/prisma'
+import { effectiveStreak } from '@/lib/streak'
 import { getSessionUser } from '@/lib/session'
 import { buildAchievementCategories } from '@/lib/achievements'
 import ProfileView from '@/components/profile/ProfileView'
@@ -21,6 +22,8 @@ export default async function ProfilePage() {
         createdAt: true,
         xp: true,
         streak: true,
+        lastActivityDate: true,
+        streakFreezes: true,
         longestStreak: true,
         startLevelOrder: true,
         division: true,
@@ -35,8 +38,11 @@ export default async function ProfilePage() {
 
   const cefr = await getCurrentCefrLevel(sessionUser.id, user.startLevelOrder)
 
+  // Streak tersimpan bisa basi bila user bolong melebihi freeze-nya.
+  const streak = effectiveStreak(user.streak, user.lastActivityDate, user.streakFreezes, new Date())
+
   const achievementCategories = buildAchievementCategories({
-    streak: user.streak,
+    streak,
     longestStreak: user.longestStreak,
     xp: user.xp,
     gems: user.gems,
@@ -45,5 +51,5 @@ export default async function ProfilePage() {
     cefrOrder: cefr?.order ?? 0,
   })
 
-  return <ProfileView user={user} cefr={cefr} achievementCategories={achievementCategories} />
+  return <ProfileView user={{ ...user, streak }} cefr={cefr} achievementCategories={achievementCategories} />
 }

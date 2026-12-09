@@ -78,3 +78,23 @@ export function isGoalMetToday(lastActivityDate: Date | null, now: Date): boolea
   if (!lastActivityDate) return false
   return wibDateOnly(lastActivityDate).getTime() === wibDateOnly(now).getTime()
 }
+
+/**
+ * Streak yang benar-benar masih berjalan pada `now`, untuk DITAMPILKAN.
+ * `User.streak` hanya dihitung ulang saat user bermain, jadi setelah bolong
+ * lebih banyak hari daripada freeze yang dimiliki, angka tersimpan sudah basi.
+ * - Belajar hari ini atau kemarin → streak tersimpan.
+ * - Bolong tapi freeze cukup menutup → streak tersimpan (akan lanjut saat main).
+ * - Bolong melebihi freeze → 0 (streak sudah putus).
+ */
+export function effectiveStreak(
+  streak: number,
+  lastActivityDate: Date | null,
+  freezesAvailable: number,
+  now: Date,
+): number {
+  if (streak <= 0 || !lastActivityDate) return 0
+  const daysMissed = diffInDays(lastActivityDate, now) - 1
+  if (daysMissed <= 0) return streak
+  return freezesAvailable >= daysMissed ? streak : 0
+}

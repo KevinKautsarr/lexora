@@ -4,7 +4,8 @@ import { getSessionUser } from '@/lib/session'
 import { levelForXp } from '@/lib/level'
 import { getCurrentCefrLevel } from '@/lib/cefr'
 import StreakPageClient from '@/components/streak/StreakPageClient'
-import { WIB_OFFSET_MS } from '@/lib/streak'
+import { effectiveStreak, WIB_OFFSET_MS } from '@/lib/streak'
+import { MAX_FREEZES } from '@/app/(app)/shop/config'
 
 // Format tanggal WIB (YYYY-MM-DD) — geser +7 jam lalu ambil komponen UTC,
 // konsisten dengan wibDateOnly di lib/streak. Dipakai agar kalender streak
@@ -21,7 +22,13 @@ export default async function StreakPage() {
   const sessionUser = await getSessionUser()
   if (!sessionUser) redirect('/login')
 
-  const [user, progress, topStreaks] = await Promise.all([
+  const now = new Date()
+  // Streak yang masih bisa hidup paling lama bolong MAX_FREEZES hari, jadi
+  // aktivitas terakhirnya tidak lebih tua dari ini. Menyaring di query supaya
+  // streak basi milik user yang sudah berhenti tidak memenuhi papan.
+  const oldestLiveActivity = new Date(now.getTime() - (MAX_FREEZES + 2) * 86_400_000)
+
+  const [user, progress, streakCandidates] = await Promise.all([
     prisma.user.findUniqueOrThrow({
       where: { id: sessionUser.id },
       select: {
@@ -41,17 +48,25 @@ export default async function StreakPage() {
     // Papan streak teratas — hanya user dengan streak berjalan (angka nol
     // tidak memotivasi siapa pun).
     prisma.user.findMany({
-      where: { streak: { gt: 0 } },
+      where: { streak: { gt: 0 }, lastActivityDate: { gte: oldestLiveActivity } },
       orderBy: [{ streak: 'desc' }, { longestStreak: 'desc' }],
-      take: 5,
+      take: 20,
       select: {
         id: true,
         name: true,
         streak: true,
         image: true,
+        lastActivityDate: true,
+        streakFreezes: true,
       },
     }),
   ])
+
+  // Saring presisi dengan aturan freeze yang sama seperti perhitungan streak.
+  const topStreaks = streakCandidates
+    .filter((u) => effectiveStreak(u.streak, u.lastActivityDate, u.streakFreezes, now) > 0)
+    .slice(0, 5)
+    .map(({ id, name, streak, image }) => ({ id, name, streak, image }))
 
   const cefr = await getCurrentCefrLevel(sessionUser.id, user.startLevelOrder)
   const currentLevel = cefr ? cefr.code : `Tingkat ${levelForXp(user.xp)}`
@@ -98,7 +113,9 @@ export default async function StreakPage() {
   // Mapping model user ke tipe yang sesuai props client
   const clientUser = {
     xp: user.xp,
-    streak: user.streak,
+    // Angka hero = streak yang masih berjalan; kalender di atas tetap memakai
+    // nilai tersimpan karena hari-hari itu memang pernah terjadi.
+    streak: effectiveStreak(user.streak, user.lastActivityDate, user.streakFreezes, now),
     longestStreak: user.longestStreak,
     lastActivityDate: user.lastActivityDate,
     startLevelOrder: user.startLevelOrder,

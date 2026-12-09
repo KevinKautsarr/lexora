@@ -10,7 +10,7 @@ import {
   type LessonOrderRef,
 } from '@/lib/progress'
 import { getSessionUser } from '@/lib/session'
-import { isGoalMetToday } from '@/lib/streak'
+import { effectiveStreak, isGoalMetToday } from '@/lib/streak'
 import JourneyPath, { type UnitSection } from '@/components/JourneyPath'
 import ScrollToActiveLesson from '@/components/ScrollToActiveLesson'
 import ScrollToggleButton from '@/components/ScrollToggleButton'
@@ -90,10 +90,14 @@ export default async function LearnPage({
   // Pengingat belajar: tampil jika reminder aktif, punya streak berjalan, dan
   // belum belajar hari ini (streak berisiko putus). Syarat waktu (sudah lewat
   // jam) dicek di client karena butuh waktu lokal.
+  const now = new Date()
+  const streak = user
+    ? effectiveStreak(user.streak, user.lastActivityDate, user.streakFreezes, now)
+    : 0
   const showReminder =
     !!user?.reminderEnabled &&
-    (user?.streak ?? 0) > 0 &&
-    !isGoalMetToday(user?.lastActivityDate ?? null, new Date())
+    streak > 0 &&
+    !isGoalMetToday(user?.lastActivityDate ?? null, now)
 
   return (
     // items-start supaya aside kanan bisa sticky (bukan di-stretch penuh).
@@ -111,7 +115,7 @@ export default async function LearnPage({
       {/* ─── Main: Journey Path per Level ─── */}
       <div className="flex min-w-0 flex-1 flex-col gap-10">
         {showReminder && user && (
-          <ReminderBanner reminderHour={user.reminderHour} streak={user.streak} />
+          <ReminderBanner reminderHour={user.reminderHour} streak={streak} />
         )}
         {notice === 'practice-empty' && (
           <div

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { isGoalMetToday, nextStreak, nextStreakWithFreeze, wibDateOnly } from '@/lib/streak'
+import {
+  effectiveStreak,
+  isGoalMetToday,
+  nextStreak,
+  nextStreakWithFreeze,
+  wibDateOnly,
+} from '@/lib/streak'
 
 const d = (iso: string) => new Date(iso)
 
@@ -107,5 +113,34 @@ describe('wibDateOnly', () => {
     expect(wibDateOnly(d('2026-07-08T23:00:00Z')).toISOString()).toBe(
       '2026-07-09T00:00:00.000Z',
     )
+  })
+})
+
+describe('effectiveStreak', () => {
+  // 10 Des 2026 12:00 WIB = 05:00 UTC.
+  const now = new Date('2026-12-10T05:00:00Z')
+  const daysAgo = (n: number) => wibDateOnly(new Date(now.getTime() - n * 86_400_000))
+
+  it('belajar hari ini atau kemarin: streak tersimpan', () => {
+    expect(effectiveStreak(7, daysAgo(0), 0, now)).toBe(7)
+    expect(effectiveStreak(7, daysAgo(1), 0, now)).toBe(7)
+  })
+
+  it('bolong tanpa freeze: streak sudah putus', () => {
+    expect(effectiveStreak(7, daysAgo(2), 0, now)).toBe(0)
+  })
+
+  it('bolong yang tertutup freeze: streak masih hidup', () => {
+    expect(effectiveStreak(7, daysAgo(2), 1, now)).toBe(7)
+    expect(effectiveStreak(7, daysAgo(4), 3, now)).toBe(7)
+  })
+
+  it('bolong melebihi freeze: putus', () => {
+    expect(effectiveStreak(7, daysAgo(5), 3, now)).toBe(0)
+  })
+
+  it('tanpa aktivitas atau streak nol: 0', () => {
+    expect(effectiveStreak(0, daysAgo(0), 3, now)).toBe(0)
+    expect(effectiveStreak(5, null, 3, now)).toBe(0)
   })
 })
