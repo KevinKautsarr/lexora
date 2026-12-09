@@ -385,7 +385,7 @@ export default function MatchMadness({
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-4 py-1.5 font-mono text-base font-black tracking-tight tabular-nums transition-all border ${
             timeLeft <= 10
-              ? 'bg-red-500/20 text-red-500 border-red-500 animate-pulse-red'
+              ? 'bg-red-500/20 text-danger border-red-500 animate-pulse-red'
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
           }`}
           role="timer"

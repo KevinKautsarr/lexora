@@ -35,8 +35,8 @@ function cardClass(
   isSelected: boolean,
 ) {
   if (isMatched)  return `${BASE} invisible pointer-events-none`
-  if (isSuccess)  return `${BASE} border-green-600 bg-green-500/10 text-green-700 border-b-2 translate-y-[2px]`
-  if (isWrong)    return `${BASE} border-red-500 bg-red-500/10 text-red-700 border-b-2 translate-y-[2px] animate-shake`
+  if (isSuccess)  return `${BASE} border-green-600 bg-green-500/10 text-success border-b-2 translate-y-[2px]`
+  if (isWrong)    return `${BASE} border-red-500 bg-red-500/10 text-danger border-b-2 translate-y-[2px] animate-shake`
   if (isSelected) return `${BASE} border-brand-500 bg-brand-500/10 text-brand-700 border-b-2 translate-y-[2px]`
   return `${BASE} border-zinc-700 bg-zinc-800 text-zinc-100 hover:border-brand-500/60 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 cursor-pointer`
 }
@@ -136,7 +136,7 @@ export default function MatchSimulation() {
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-3 py-1 font-mono text-sm font-black tabular-nums border transition-all ${
             timeLeft <= 10
-              ? 'bg-red-500/20 text-red-500 border-red-500 animate-pulse'
+              ? 'bg-red-500/20 text-danger border-red-500 animate-pulse'
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
           }`}
         >
@@ -168,7 +168,7 @@ export default function MatchSimulation() {
             {allMatched ? '🎉' : '⏰'}
           </div>
           <div>
-            <p className={`text-lg font-black ${allMatched ? 'text-brand-500' : 'text-red-500'}`}>
+            <p className={`text-lg font-black ${allMatched ? 'text-brand-500' : 'text-danger'}`}>
               {allMatched ? 'Luar Biasa!' : 'Waktu Habis'}
             </p>
             <div className="mt-2 flex items-center justify-center gap-3">

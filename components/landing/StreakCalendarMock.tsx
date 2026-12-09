@@ -87,13 +87,13 @@ export default function StreakCalendarMock() {
       {/* Header */}
       <div className="mb-4 flex items-center justify-between border-b border-zinc-700/50 pb-3">
         <div className="flex items-center gap-2">
-          <Flame className="text-orange-500 fill-orange-500 animate-pulse" size={20} />
+          <Flame className="text-streak fill-orange-500 animate-pulse" size={20} />
           <div>
             <h4 className="text-sm font-black text-zinc-100">14 Hari Streak!</h4>
             <p className="text-[10px] text-zinc-400">Target Harian Tercapai</p>
           </div>
         </div>
-        <div className="rounded-lg bg-orange-500/10 px-2.5 py-1 text-[10px] font-bold text-orange-500">
+        <div className="rounded-lg bg-orange-500/10 px-2.5 py-1 text-[10px] font-bold text-streak">
           Super Konsisten
         </div>
       </div>

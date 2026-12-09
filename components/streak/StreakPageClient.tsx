@@ -61,10 +61,10 @@ export default function StreakPageClient({
           {/* Streak Status — angka besar + Lexi (streak-keeper / danger). */}
           <div className="flex items-center justify-between gap-2 px-2 pt-2">
             <div className="flex flex-col">
-              <span className="text-6xl font-black text-orange-500 leading-none tracking-tight tabular-nums">
+              <span className="text-6xl font-black text-streak leading-none tracking-tight tabular-nums">
                 {user.streak}
               </span>
-              <span className="text-sm font-black text-orange-500 tracking-wide mt-1 uppercase">
+              <span className="text-sm font-black text-streak tracking-wide mt-1 uppercase">
                 day streak!
               </span>
               <p className="mt-2 max-w-[150px] text-xs font-semibold text-zinc-400 leading-snug">
@@ -84,11 +84,11 @@ export default function StreakPageClient({
 
           {/* Perfect Streak Card */}
           <div className="flex items-center gap-4 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-streak">
               <Flame size={20} aria-hidden="true" className="fill-orange-500" />
             </div>
             <p className="text-xs font-bold text-zinc-300 leading-relaxed">
-              Keep your <span className="text-orange-500">Perfect Streak</span> by doing a lesson
+              Keep your <span className="text-streak">Perfect Streak</span> by doing a lesson
               every day!
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function StreakPageClient({
               Rekor Streak Terbaik
             </span>
             <span className="flex items-center gap-1.5 text-sm font-black text-zinc-300">
-              <Flame size={16} aria-hidden="true" className="text-orange-500" />
+              <Flame size={16} aria-hidden="true" className="text-streak" />
               {user.longestStreak} Hari
             </span>
           </section>
@@ -146,7 +146,7 @@ export default function StreakPageClient({
         className="rounded-3xl border border-zinc-700 bg-zinc-800/70 p-5 shadow-sm"
       >
         <h2 className="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-zinc-500">
-          <Flame size={14} className="text-orange-500" aria-hidden />
+          <Flame size={14} className="text-streak" aria-hidden />
           Streak Teratas
         </h2>
 
@@ -172,7 +172,7 @@ export default function StreakPageClient({
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black tabular-nums ${
                       i === 0
-                        ? 'bg-orange-500/15 text-orange-500'
+                        ? 'bg-orange-500/15 text-streak'
                         : 'bg-zinc-800 text-zinc-400'
                     }`}
                   >
@@ -186,7 +186,7 @@ export default function StreakPageClient({
                       </span>
                     )}
                   </span>
-                  <span className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-orange-500">
+                  <span className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-streak">
                     <Flame size={14} aria-hidden className="fill-orange-500/30" />
                     {u.streak}
                   </span>

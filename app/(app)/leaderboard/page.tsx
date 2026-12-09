@@ -21,12 +21,12 @@ const DIVISION_META = {
     name: 'Perunggu',
     headerBg: 'bg-gradient-to-br from-brand-100 to-brand-50',
     headerBorder: 'border-amber-300/50',
-    activeTab: 'bg-amber-100 text-amber-800 border-amber-400/50 shadow-sm',
+    activeTab: 'bg-amber-100 text-warning border-amber-400/50 shadow-sm',
     inactiveTab: 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40 border-transparent',
-    badge: 'bg-amber-100 text-amber-800 border border-amber-300/50',
+    badge: 'bg-amber-100 text-warning border border-amber-300/50',
     tagline: 'Tempatkan dirimu di Top 3 untuk promosi ke Divisi Perak!',
-    accentColor: 'text-amber-700',
-    icon: <Trophy size={14} className="text-amber-700" aria-hidden />,
+    accentColor: 'text-warning',
+    icon: <Trophy size={14} className="text-warning" aria-hidden />,
   },
   SILVER: {
     name: 'Perak',
@@ -70,7 +70,7 @@ function RankBadge({ rank }: { rank: number }) {
     )
   if (rank === 3)
     return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-warning">
         <Medal size={14} aria-label="Peringkat 3" />
       </span>
     )
@@ -120,7 +120,7 @@ function PodiumCard({
       height: 'h-12',
       borderColor: 'border-amber-300/50',
       bgColor: 'bg-gradient-to-b from-amber-100 to-amber-50',
-      avatarBg: 'bg-amber-100 border-amber-300 text-amber-700',
+      avatarBg: 'bg-amber-100 border-amber-300 text-warning',
       numBg: 'bg-amber-600 text-white',
       order: 'order-3',
       icon: null,
@@ -205,7 +205,7 @@ function Row({
   } else if (isDemotionZone) {
     rowClass = 'border-red-300/50 bg-red-100/60 hover:bg-red-100'
     zoneBadge = (
-      <span className="flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-black uppercase text-red-700 border border-red-300">
+      <span className="flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-black uppercase text-danger border border-red-300">
         <ArrowDown size={8} aria-hidden /> Degradasi
       </span>
     )

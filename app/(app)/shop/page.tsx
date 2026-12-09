@@ -66,7 +66,7 @@ export default async function ShopPage() {
             <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
               Saldo kamu
             </p>
-            <p className="text-4xl font-black leading-tight tabular-nums text-emerald-500">
+            <p className="text-4xl font-black leading-tight tabular-nums text-success">
               {user.gems.toLocaleString('id-ID')}
               <span className="ml-1.5 text-sm font-black text-emerald-600/70">gems</span>
             </p>

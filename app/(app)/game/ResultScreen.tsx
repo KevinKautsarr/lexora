@@ -130,7 +130,7 @@ export default function ResultScreen({
           </div>
           <h2
             className={`font-display text-3xl font-extrabold tracking-tight ${
-              allMatched ? 'text-brand-500' : 'text-red-500'
+              allMatched ? 'text-brand-500' : 'text-danger'
             }`}
           >
             {allMatched ? 'Luar Biasa!' : 'Waktu Habis'}
@@ -196,7 +196,7 @@ export default function ResultScreen({
               </span>
             )}
             {submit.status === 'error' && (
-              <span className="font-medium text-red-500">{submit.message}</span>
+              <span className="font-medium text-danger">{submit.message}</span>
             )}
           </p>
         )}

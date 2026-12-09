@@ -125,7 +125,7 @@ export default function SessionsList({
             <p
               role={feedback.ok ? 'status' : 'alert'}
               className={`rounded-lg px-3 py-2 text-sm ${
-                feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-red-700'
+                feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-danger'
               }`}
             >
               {feedback.message}
@@ -147,7 +147,7 @@ export default function SessionsList({
         <p
           role={feedback.ok ? 'status' : 'alert'}
           className={`rounded-lg px-3 py-2 text-sm ${
-            feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-red-700'
+            feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-danger'
           }`}
         >
           {feedback.message}

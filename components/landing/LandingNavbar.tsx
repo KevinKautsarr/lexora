@@ -60,7 +60,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
             {isLoggedIn ? (
               <Link
                 href="/learn"
-                className="flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white transition-all hover:bg-brand-500 active:scale-95 shadow-md shadow-brand-900/10"
+                className="flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-on-brand transition-all hover:bg-brand-500 active:scale-95 shadow-md shadow-brand-900/10"
               >
                 Ke Dashboard
                 <ArrowRight size={16} />
@@ -75,7 +75,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
                 </Link>
                 <Link
                   href="/register"
-                  className="flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white transition-all hover:bg-brand-500 active:scale-95 shadow-md shadow-brand-900/10"
+                  className="flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-on-brand transition-all hover:bg-brand-500 active:scale-95 shadow-md shadow-brand-900/10"
                 >
                   Mulai Belajar
                   <ArrowRight size={16} />
@@ -116,7 +116,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
               <Link
                 href="/learn"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-bold text-white transition-all hover:bg-brand-500"
+                className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-bold text-on-brand transition-all hover:bg-brand-500"
               >
                 Ke Dashboard
                 <ArrowRight size={18} />
@@ -133,7 +133,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
                 <Link
                   href="/register"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-bold text-white transition-all hover:bg-brand-500"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-bold text-on-brand transition-all hover:bg-brand-500"
                 >
                   Mulai Belajar
                   <ArrowRight size={18} />

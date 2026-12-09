@@ -37,7 +37,7 @@ export default function ReminderBanner({
       role="status"
       className="relative flex items-center gap-3 rounded-2xl border border-orange-500/30 bg-orange-500/10 px-4 py-3"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-500">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-streak">
         <Flame size={18} aria-hidden className="fill-orange-500" />
       </div>
       <div className="min-w-0 flex-1">

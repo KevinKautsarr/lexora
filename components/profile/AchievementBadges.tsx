@@ -24,9 +24,9 @@ const ACCENT: Record<
   Achievement['accent'],
   { ring: string; iconBg: string; icon: string; bar: string }
 > = {
-  orange: { ring: 'border-orange-500/40', iconBg: 'bg-orange-500/15', icon: 'text-orange-500', bar: 'bg-orange-500' },
+  orange: { ring: 'border-orange-500/40', iconBg: 'bg-orange-500/15', icon: 'text-streak', bar: 'bg-orange-500' },
   brand: { ring: 'border-brand-500/40', iconBg: 'bg-brand-500/15', icon: 'text-brand-500', bar: 'bg-brand-500' },
-  emerald: { ring: 'border-emerald-500/40', iconBg: 'bg-emerald-500/15', icon: 'text-emerald-500', bar: 'bg-emerald-500' },
+  emerald: { ring: 'border-emerald-500/40', iconBg: 'bg-emerald-500/15', icon: 'text-success', bar: 'bg-emerald-500' },
   purple: { ring: 'border-purple-500/40', iconBg: 'bg-purple-500/15', icon: 'text-purple-500', bar: 'bg-purple-500' },
   xp: { ring: 'border-xp-500/40', iconBg: 'bg-xp-500/15', icon: 'text-xp-600', bar: 'bg-xp-500' },
   sky: { ring: 'border-sky-500/40', iconBg: 'bg-sky-500/15', icon: 'text-sky-500', bar: 'bg-sky-500' },

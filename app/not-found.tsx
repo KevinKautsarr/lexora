@@ -33,7 +33,7 @@ export default function NotFound() {
         <div className="flex w-full flex-col sm:flex-row gap-3 mt-2">
           <Link
             href="/learn"
-            className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3 text-sm font-bold text-white transition-all hover:bg-brand-500 hover:border-brand-700 active:border-b-0 active:translate-y-[4px] shadow-lg shadow-brand-900/20"
+            className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3 text-sm font-bold text-on-brand transition-all hover:bg-brand-500 hover:border-brand-700 active:border-b-0 active:translate-y-[4px] shadow-lg shadow-brand-900/20"
           >
             <Home size={16} strokeWidth={2.5} aria-hidden />
             Mulai Belajar

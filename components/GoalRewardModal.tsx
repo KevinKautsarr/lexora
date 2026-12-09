@@ -152,7 +152,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
                 />
               </div>
               <div className="text-left">
-                <p className="text-2xl font-black text-amber-700 leading-none tabular-nums">
+                <p className="text-2xl font-black text-warning leading-none tabular-nums">
                   +{totalGems}
                 </p>
                 <p className="text-[11px] font-bold text-zinc-500">Gems diperoleh</p>

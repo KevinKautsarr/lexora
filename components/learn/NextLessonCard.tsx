@@ -52,7 +52,7 @@ export default async function NextLessonCard() {
           <Link
             href={`/game/${nextLesson.id}`}
             id="next-lesson-play-btn"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-on-brand transition-colors hover:bg-brand-700 active:bg-brand-700"
           >
             <Play size={16} strokeWidth={2.5} aria-hidden />
             Main Sekarang

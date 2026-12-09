@@ -10,7 +10,7 @@ const MOCK_USERS = [
 ]
 
 const TABS = [
-  { label: 'Perunggu', icon: <Trophy size={12} className="text-amber-700" />, active: false },
+  { label: 'Perunggu', icon: <Trophy size={12} className="text-warning" />, active: false },
   { label: 'Perak',    icon: <Medal   size={12} className="text-zinc-400"  />, active: false },
   { label: 'Emas',     icon: <Crown   size={12} className="text-xp-600"    />, active: true  },
 ]
@@ -31,7 +31,7 @@ function RankBadge({ rank }: { rank: number }) {
     )
   if (rank === 3)
     return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-warning">
         <Medal size={14} aria-label="Peringkat 3" />
       </span>
     )
@@ -66,7 +66,7 @@ const PODIUM_CFG: Record<PodiumRank, {
   3: {
     height: 'h-10', borderColor: 'border-amber-300/50',
     bgColor: 'bg-gradient-to-b from-amber-100 to-amber-50',
-    avatarBg: 'bg-amber-100 border-amber-300 text-amber-700',
+    avatarBg: 'bg-amber-100 border-amber-300 text-warning',
     numBg: 'bg-amber-600 text-white', order: 'order-3',
     icon: null,
   },

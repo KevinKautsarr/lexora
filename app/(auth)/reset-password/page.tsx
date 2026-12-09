@@ -60,7 +60,7 @@ function ResetPasswordForm() {
         </p>
         <Link
           href="/forgot-password"
-          className="mx-auto mt-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 px-6 py-3 text-sm font-bold tracking-wider text-white transition-all hover:bg-brand-500 active:border-b-0 active:translate-y-[4px] select-none"
+          className="mx-auto mt-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 px-6 py-3 text-sm font-bold tracking-wider text-on-brand transition-all hover:bg-brand-500 active:border-b-0 active:translate-y-[4px] select-none"
         >
           MINTA TAUTAN BARU
         </Link>
@@ -92,7 +92,7 @@ function ResetPasswordForm() {
         <p
           ref={errorRef}
           tabIndex={-1}
-          className="mt-4 rounded-xl bg-red-500/10 border border-red-500/20 px-4 py-3 text-xs font-medium text-red-700 focus:outline-none"
+          className="mt-4 rounded-xl bg-red-500/10 border border-red-500/20 px-4 py-3 text-xs font-medium text-danger focus:outline-none"
           role="alert"
         >
           {error}
@@ -130,7 +130,7 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3.5 text-sm font-bold tracking-wider text-white transition-all hover:bg-brand-500 hover:border-brand-700 active:border-b-0 active:translate-y-[4px] disabled:opacity-50 select-none cursor-pointer"
+          className="flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3.5 text-sm font-bold tracking-wider text-on-brand transition-all hover:bg-brand-500 hover:border-brand-700 active:border-b-0 active:translate-y-[4px] disabled:opacity-50 select-none cursor-pointer"
         >
           {loading && (
             <span

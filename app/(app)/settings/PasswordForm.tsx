@@ -62,7 +62,7 @@ export default function PasswordForm() {
         <p
           role="status"
           className={`rounded-lg px-3 py-2 text-sm ${
-            feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-red-700'
+            feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-danger'
           }`}
         >
           {feedback.message}
@@ -72,7 +72,7 @@ export default function PasswordForm() {
       <button
         type="submit"
         disabled={loading}
-        className="self-start rounded-xl bg-brand-600 px-5 py-2 font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-50"
+        className="self-start rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
       >
         {loading ? 'Mengganti…' : 'Ganti Password'}
       </button>

@@ -56,7 +56,7 @@ export default async function ProfilePage() {
     user.division === 'GOLD' ? 'Emas' : user.division === 'SILVER' ? 'Perak' : 'Perunggu'
   const divisionColor =
     user.division === 'GOLD'
-      ? 'text-yellow-400 bg-yellow-500/10 border-yellow-500/25'
+      ? 'text-warning bg-yellow-500/10 border-yellow-500/25'
       : user.division === 'SILVER'
       ? 'text-zinc-300 bg-zinc-500/10 border-zinc-500/25'
       : 'text-amber-600 bg-amber-500/10 border-amber-500/25'
@@ -125,7 +125,7 @@ export default async function ProfilePage() {
               Liga {divisionLabel}
             </span>
             {user.goldWins > 0 && (
-              <span className="flex items-center gap-1 rounded-full border border-yellow-500/25 bg-yellow-500/10 px-2.5 py-1 text-[10px] font-black uppercase text-yellow-400">
+              <span className="flex items-center gap-1 rounded-full border border-yellow-500/25 bg-yellow-500/10 px-2.5 py-1 text-[10px] font-black uppercase text-warning">
                 🏆 {user.goldWins}× Juara Emas
               </span>
             )}
@@ -146,9 +146,9 @@ export default async function ProfilePage() {
           {/* Streak */}
           <div className="group flex flex-col items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/50 p-4 transition-colors hover:border-orange-500/30 hover:bg-orange-500/5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20">
-              <Flame size={20} className="text-orange-500" aria-hidden />
+              <Flame size={20} className="text-streak" aria-hidden />
             </div>
-            <dd className="text-3xl font-black tabular-nums text-orange-400 leading-none">
+            <dd className="text-3xl font-black tabular-nums text-streak leading-none">
               {user.streak}
             </dd>
             <dt className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Streak</dt>
@@ -168,9 +168,9 @@ export default async function ProfilePage() {
           {/* Gems — menggantikan "Level CEFR" yang duplikat dengan badge di kartu identitas */}
           <div className="group flex flex-col items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/50 p-4 transition-colors hover:border-emerald-500/30 hover:bg-emerald-500/5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-              <Gem size={20} className="text-emerald-400" aria-hidden />
+              <Gem size={20} className="text-success" aria-hidden />
             </div>
-            <dd className="text-3xl font-black tabular-nums text-emerald-400 leading-none">
+            <dd className="text-3xl font-black tabular-nums text-success leading-none">
               {user.gems.toLocaleString('id-ID')}
             </dd>
             <dt className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Gems</dt>

@@ -25,7 +25,7 @@ export default async function StreakCard() {
   return (
     <div className="rounded-xl border border-zinc-700/60 bg-zinc-800/60 p-4">
       <div className="mb-3 flex items-center gap-2">
-        <Flame size={18} className="text-orange-500" aria-hidden />
+        <Flame size={18} className="text-streak" aria-hidden />
         <h3 className="text-sm font-bold text-zinc-100">Streak Belajar</h3>
       </div>
 
@@ -37,7 +37,7 @@ export default async function StreakCard() {
           <Mascot pose={pose} size={56} />
         </div>
         <div className="flex-1">
-          <p className={`text-2xl font-black tabular-nums ${streak > 0 ? 'text-orange-500' : 'text-zinc-500'}`}>
+          <p className={`text-2xl font-black tabular-nums ${streak > 0 ? 'text-streak' : 'text-zinc-500'}`}>
             {streak} Hari
           </p>
           <p className="text-[10px] font-semibold text-zinc-400">
@@ -50,7 +50,7 @@ export default async function StreakCard() {
       <div className="flex items-center justify-between rounded-lg bg-zinc-900/30 px-3 py-2 border border-zinc-800/50">
         <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Rekor Terbaik</span>
         <span className="flex items-center gap-1 text-sm font-black text-zinc-200">
-          <Flame size={14} className="text-orange-500" aria-hidden />
+          <Flame size={14} className="text-streak" aria-hidden />
           {longestStreak}
         </span>
       </div>

@@ -45,7 +45,7 @@ export default async function UserStats() {
           />
         </div>
       ),
-      color: 'text-emerald-500',
+      color: 'text-success',
       ariaLabel: `Gems: ${user.gems}`,
     },
     {

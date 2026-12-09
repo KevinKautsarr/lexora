@@ -57,8 +57,8 @@ export default function ResetNotification({
       desc: `Hebat banget! Berkat konsistensi belajarmu minggu lalu, kamu naik ke Divisi ${getDivisionName(currentDivision)}. Terus pertahankan prestasimu!`,
       mascot: 'graduation' as const,
       gradient: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30',
-      badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      icon: <ArrowUp className="text-emerald-400" size={16} />,
+      badgeColor: 'bg-emerald-500/10 text-success border-emerald-500/20',
+      icon: <ArrowUp className="text-success" size={16} />,
       buttonColor: 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-950/20',
     },
     demoted: {
@@ -75,8 +75,8 @@ export default function ResetNotification({
       desc: 'Luar biasa! Kamu berhasil menjuarai dan mempertahankan posisi puncak di Divisi Emas. Kamu adalah pembelajar legendaris Lexora!',
       mascot: 'trophy' as const,
       gradient: 'from-yellow-500/20 to-amber-500/10 border-yellow-500/30 shadow-yellow-500/5',
-      badgeColor: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
-      icon: <Trophy className="text-yellow-400 animate-bounce" size={16} />,
+      badgeColor: 'bg-yellow-500/10 text-warning border-yellow-500/20',
+      icon: <Trophy className="text-warning animate-bounce" size={16} />,
       buttonColor: 'bg-yellow-600 hover:bg-yellow-500 shadow-yellow-950/20',
     },
     stayed: {

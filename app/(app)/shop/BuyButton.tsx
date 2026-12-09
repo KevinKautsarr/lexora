@@ -61,7 +61,7 @@ export default function BuyButton({
           className={`rounded-lg px-3 py-2 text-xs font-bold ${
             feedback.ok
               ? 'bg-brand-100 text-brand-700'
-              : 'bg-red-500/10 text-red-400 border border-red-500/20'
+              : 'bg-red-500/10 text-danger border border-red-500/20'
           }`}
         >
           {feedback.message}

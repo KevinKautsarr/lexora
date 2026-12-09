@@ -67,7 +67,7 @@ export default function Sidebar() {
           <Settings size={20} aria-hidden />
           Pengaturan
         </Link>
-        <LogoutButton className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-red-600" />
+        <LogoutButton className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-danger" />
       </div>
     </aside>
   )

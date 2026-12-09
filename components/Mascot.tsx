@@ -53,11 +53,14 @@ export default function Mascot({
   mood = 'happy',
   size = 120,
   className,
+  priority = false,
 }: {
   pose?: MascotPose
   mood?: MascotMood
   size?: number
   className?: string
+  /** Preload — hanya untuk mascot above-the-fold (hero). */
+  priority?: boolean
   [key: string]: unknown // To swallow props like xp passed by some parents
 }) {
   // If mood is provided, resolve it to an appropriate pose if no specific pose is set
@@ -85,7 +88,7 @@ export default function Mascot({
         fill
         sizes={`${size}px`}
         className="object-contain"
-        priority
+        priority={priority}
       />
     </div>
   )

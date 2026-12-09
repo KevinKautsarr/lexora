@@ -29,6 +29,17 @@
   --color-brand-900: #2f3b2d;
   --color-brand-950: #1d2620;
 
+  /* Teks di atas bg-brand-600 (tombol primer). Putih di light; di dark
+     brand-600 diterangkan jadi #7fae76 sehingga teksnya harus gelap. */
+  --color-on-brand: #ffffff;
+
+  /* ── Warna status utk TEKS (bukan latar) — ≥4.5:1 di krem. Versi gelap
+     ditimpa di blok dark di bawah. Pakai text-streak/warning/success/danger. */
+  --color-streak: #a3360a;
+  --color-warning: #6f511a;
+  --color-success: #266339;
+  --color-danger: #9a1b1b;
+
   /* ── XP / Achievement (golden) — DIPISAH dari streak (oranye) ──
      Khusus indikator XP & pencapaian, biar beda kanal dari api/streak.
      500 = emas utama (#E0B04A). Dipakai via bg-xp-*, text-xp-*. */
@@ -52,9 +63,9 @@
   --color-zinc-50: #40513b;  /* teks paling kuat */
   --color-zinc-100: #40513b; /* teks utama (dulu terang) */
   --color-zinc-200: #4a5a44;
-  --color-zinc-300: #566350; /* teks sekunder */
-  --color-zinc-400: #6b7865; /* teks redup / placeholder */
-  --color-zinc-500: #6b7a5e; /* teks paling redup — digelapkan utk WCAG AA 4.5:1 */
+  --color-zinc-300: #4d5a47; /* teks sekunder */
+  --color-zinc-400: #52604c; /* teks redup / placeholder — ≥4.5:1 di krem & kartu */
+  --color-zinc-500: #5a6754; /* teks paling redup — ≥4.5:1 di krem */
   --color-zinc-600: #b6c3a6; /* border kuat / divider */
   --color-zinc-700: #b9cca0; /* border kartu — digelapkan agar kartu tidak menyatu dgn background */
   --color-zinc-800: #c6daad; /* permukaan kartu terangkat — kontras lebih jelas dari zinc-900 */
@@ -100,6 +111,11 @@
     --color-brand-200: #2c4227;
     --color-brand-600: #7fae76;
     --color-brand-700: #9dc08b;
+    --color-on-brand: #14210f;
+    --color-streak: #fb923c;
+    --color-warning: #e0b04a;
+    --color-success: #4ade80;
+    --color-danger: #fca5a5;
     /* XP: shade terang (sbg bg) digelapkan; teks diterangkan. */
     --color-xp-50: #2a2410;
     --color-xp-100: #322a12;
@@ -127,6 +143,11 @@
   --color-brand-200: #2c4227;
   --color-brand-600: #7fae76;
   --color-brand-700: #9dc08b;
+  --color-on-brand: #14210f;
+  --color-streak: #fb923c;
+  --color-warning: #e0b04a;
+  --color-success: #4ade80;
+  --color-danger: #fca5a5;
   --color-xp-50: #2a2410;
   --color-xp-100: #322a12;
   --color-xp-200: #4a3d18;
@@ -296,23 +317,6 @@ summary {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Floating animation for landing page elements */
-@keyframes bounce-slow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(5deg); }
-}
-@keyframes bounce-slower {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(-5deg); }
-}
-.animate-bounce-slow {
-  animation: bounce-slow 3.2s ease-in-out infinite;
-}
-.animate-bounce-slower {
-  animation: bounce-slower 4s ease-in-out infinite;
-}
 
   /* Umpan balik game (salah/benar/timer) tetap harus terlihat: gerakan diganti
      kedipan opacity/brightness tanpa transform. Hanya animasi dekoratif
@@ -337,3 +341,20 @@ summary {
 @keyframes feedback-glow {
   0%, 100% { filter: brightness(1); }
   50% { filter: brightness(1.2); }
+}
+
+/* Floating animation for landing page elements */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+@keyframes bounce-slower {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-5deg); }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 3.2s ease-in-out infinite;
+}
+.animate-bounce-slower {
+  animation: bounce-slower 4s ease-in-out infinite;
+}

@@ -82,7 +82,7 @@ export default function PlacementTest({
           type="button"
           disabled={phase.name === 'loading'}
           onClick={begin}
-          className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-50"
+          className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
         >
           {phase.name === 'loading' ? 'Menyiapkan soal…' : 'Mulai Tes'}
         </button>
@@ -97,7 +97,7 @@ export default function PlacementTest({
     return (
       <Card>
         <Mascot pose="thinking" size={100} className="mb-2" />
-        <p className="text-sm text-red-400">{phase.message}</p>
+        <p className="text-sm text-danger">{phase.message}</p>
         <Link
           href="/onboarding"
           className="mt-2 rounded-xl border border-zinc-600 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition-colors hover:bg-zinc-800"
@@ -165,7 +165,7 @@ export default function PlacementTest({
               type="button"
               disabled={!allAnswered || busy}
               onClick={() => submit(sessionId)}
-              className="rounded-xl bg-brand-600 px-6 py-2.5 font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-50"
+              className="rounded-xl bg-brand-600 px-6 py-2.5 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
             >
               {busy ? 'Menilai…' : 'Kirim Jawaban'}
             </button>
@@ -213,7 +213,7 @@ export default function PlacementTest({
               router.push('/learn')
               router.refresh()
             }}
-            className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-500"
+            className="mt-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-500"
           >
             Mulai Belajar →
           </button>
@@ -231,7 +231,7 @@ export default function PlacementTest({
                 type="button"
                 disabled={busy}
                 onClick={() => accept(sessionId)}
-                className="w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-50"
+                className="w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-500 disabled:opacity-50"
               >
                 Mulai dari {result.recommendation.label}
               </button>

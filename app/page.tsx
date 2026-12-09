@@ -87,7 +87,7 @@ export default async function Home() {
               <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                 <Link
                   href={isLoggedIn ? '/learn' : '/register'}
-                  className="w-full sm:w-auto text-center rounded-2xl bg-brand-600 px-8 py-4 text-base font-black text-white hover:bg-brand-500 hover:scale-[1.02] active:scale-98 transition-all shadow-lg shadow-brand-900/10 cursor-pointer"
+                  className="w-full sm:w-auto text-center rounded-2xl bg-brand-600 px-8 py-4 text-base font-black text-on-brand hover:bg-brand-500 hover:scale-[1.02] active:scale-98 transition-all shadow-lg shadow-brand-900/10 cursor-pointer"
                 >
                   {isLoggedIn ? 'MASUK KE DASHBOARD' : 'MULAI BELAJAR SEKARANG'}
                 </Link>
@@ -218,7 +218,7 @@ export default async function Home() {
 
             {/* Content right */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start order-1 lg:order-2">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20 mb-5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/10 text-streak border border-orange-500/20 mb-5">
                 <Flame size={24} className="fill-orange-500/20" />
               </div>
               <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
@@ -313,10 +313,10 @@ export default async function Home() {
             {/* Content right */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start order-1 lg:order-2">
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-warning border border-amber-500/20">
                   <Medal size={24} />
                 </div>
-                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-[9px] font-black text-amber-500 tracking-wider">SISTEM PENCAPAIAN</span>
+                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-[9px] font-black text-warning tracking-wider">SISTEM PENCAPAIAN</span>
               </div>
               <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
                 {totalBadges} Badge Menantimu
@@ -358,10 +358,10 @@ export default async function Home() {
             {/* Content left */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-500/10 text-warning border border-yellow-500/20">
                   <Trophy size={24} className="fill-yellow-500/10" />
                 </div>
-                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-[9px] font-black text-yellow-500 tracking-wider">LIGA MINGGUAN</span>
+                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-[9px] font-black text-warning tracking-wider">LIGA MINGGUAN</span>
               </div>
               <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
                 Papan Peringkat Global
@@ -435,7 +435,7 @@ export default async function Home() {
           <div className="mt-8 flex justify-center w-full sm:w-auto">
             <Link
               href={isLoggedIn ? '/learn' : '/register'}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-10 py-5.5 text-base font-black text-white hover:bg-brand-500 hover:scale-[1.03] active:scale-98 transition-all shadow-xl shadow-brand-950/20 cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-10 py-5.5 text-base font-black text-on-brand hover:bg-brand-500 hover:scale-[1.03] active:scale-98 transition-all shadow-xl shadow-brand-950/20 cursor-pointer"
             >
               MULAI BELAJAR - GRATIS
               <ChevronRight size={18} />
@@ -451,13 +451,13 @@ export default async function Home() {
 
             {/* Floating Assets around Mascot */}
             {/* Left float: key */}
-            <div className="absolute left-1/4 top-1/4 -translate-y-4 -translate-x-2 animate-bounce-slow text-yellow-500 drop-shadow-md">
+            <div className="absolute left-1/4 top-1/4 -translate-y-4 -translate-x-2 animate-bounce-slow text-warning drop-shadow-md">
               <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v3h3v-3h3v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
               </svg>
             </div>
             {/* Right float: treasure chest */}
-            <div className="absolute right-1/4 top-1/4 -translate-y-2 translate-x-4 animate-bounce-slower text-orange-400 drop-shadow-md">
+            <div className="absolute right-1/4 top-1/4 -translate-y-2 translate-x-4 animate-bounce-slower text-streak drop-shadow-md">
               <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M20 6H4V4h16v2zm-2 3H6v8h12V9zm2-2H4v11c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V7z"/>
               </svg>
