@@ -45,7 +45,7 @@ export default async function Home() {
   ]
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-zinc-100 flex flex-col selection:bg-brand-300 selection:text-brand-900">
+    <div className="min-h-dvh bg-zinc-900 text-zinc-100 flex flex-col selection:bg-brand-300 selection:text-brand-900">
       {/* Header / Navbar */}
       <LandingNavbar isLoggedIn={isLoggedIn} />
 

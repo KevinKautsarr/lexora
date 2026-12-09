@@ -6,7 +6,7 @@ import Mascot from '@/components/Mascot'
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-screen overflow-hidden flex-col items-center justify-center bg-zinc-950 px-6 py-12 text-center select-none font-sans antialiased">
+    <main className="relative flex min-h-dvh overflow-hidden flex-col items-center justify-center bg-zinc-950 px-6 py-12 text-center select-none font-sans antialiased">
       {/* Background radial effects */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-brand-500/5 blur-3xl pointer-events-none" />
 

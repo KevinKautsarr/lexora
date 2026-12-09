@@ -22,7 +22,7 @@ export default async function OnboardingPage() {
   const lowestOrder = levels[0]?.order
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <main className="flex min-h-dvh items-center justify-center p-4">
       <div className="flex w-full max-w-xl flex-col gap-6">
         <header className="text-center">
           <Mascot pose="wave" size={100} className="mx-auto mb-3" />

@@ -108,7 +108,7 @@ export default async function StreakPage() {
   }
 
   return (
-    <div className="flex justify-center w-full min-h-screen py-4 px-1">
+    <div className="flex justify-center w-full min-h-dvh py-4 px-1">
       <StreakPageClient
         currentUserId={sessionUser.id}
         user={clientUser}

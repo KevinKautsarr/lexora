@@ -11,7 +11,7 @@ const EFFECTIVE_DATE = '8 Juli 2026'
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-zinc-900 text-zinc-100">
+    <main className="min-h-dvh bg-zinc-900 text-zinc-100">
       <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
         <Link
           href="/"

@@ -29,7 +29,7 @@ export default async function PlacementTestPage({
   if (!level || !lowest || level.order <= lowest.order) redirect('/onboarding')
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <main className="flex min-h-dvh items-center justify-center p-4">
       <PlacementTest
         targetLevelOrder={level.order}
         levelLabel={`${level.name} (${level.code})`}
