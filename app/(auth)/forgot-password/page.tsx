@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3.5 text-sm font-bold tracking-wider text-on-brand transition-all hover:bg-brand-700 hover:border-brand-800 active:border-b-0 active:translate-y-[4px] disabled:opacity-50 select-none cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3.5 text-sm font-bold tracking-wider text-on-brand transition hover:bg-brand-700 hover:border-brand-800 active:border-b-0 active:translate-y-[4px] disabled:opacity-50 select-none cursor-pointer"
               >
                 {loading && (
                   <span

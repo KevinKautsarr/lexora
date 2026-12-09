@@ -92,7 +92,7 @@ export default async function Home() {
               <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                 <Link
                   href={isLoggedIn ? '/learn' : '/register'}
-                  className="w-full sm:w-auto text-center rounded-2xl bg-brand-600 px-8 py-4 text-base font-black text-on-brand hover:bg-brand-700 hover:scale-[1.02] active:scale-98 transition-all shadow-lg shadow-brand-900/10 cursor-pointer"
+                  className="w-full sm:w-auto text-center rounded-2xl bg-brand-600 px-8 py-4 text-base font-black text-on-brand hover:bg-brand-700 hover:scale-[1.02] active:scale-98 transition shadow-lg shadow-brand-900/10 cursor-pointer"
                 >
                   {isLoggedIn ? 'MASUK KE DASHBOARD' : 'MULAI BELAJAR SEKARANG'}
                 </Link>
@@ -100,7 +100,7 @@ export default async function Home() {
                 {!isLoggedIn && (
                   <Link
                     href="/login"
-                    className="w-full sm:w-auto text-center rounded-2xl border-2 border-zinc-700 bg-zinc-800/40 px-8 py-3.5 text-base font-black text-zinc-100 hover:bg-zinc-800 hover:border-zinc-500 transition-all cursor-pointer"
+                    className="w-full sm:w-auto text-center rounded-2xl border-2 border-zinc-700 bg-zinc-800/40 px-8 py-3.5 text-base font-black text-zinc-100 hover:bg-zinc-800 hover:border-zinc-500 transition cursor-pointer"
                   >
                     SAYA SUDAH PUNYA AKUN
                   </Link>
@@ -440,7 +440,7 @@ export default async function Home() {
           <div className="mt-8 flex justify-center w-full sm:w-auto">
             <Link
               href={isLoggedIn ? '/learn' : '/register'}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-10 py-5.5 text-base font-black text-on-brand hover:bg-brand-700 hover:scale-[1.03] active:scale-98 transition-all shadow-xl shadow-brand-950/20 cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-10 py-5.5 text-base font-black text-on-brand hover:bg-brand-700 hover:scale-[1.03] active:scale-98 transition shadow-xl shadow-brand-950/20 cursor-pointer"
             >
               MULAI BELAJAR - GRATIS
               <ChevronRight size={18} />

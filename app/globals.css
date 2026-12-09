@@ -364,3 +364,14 @@ summary {
 .animate-bounce-slower {
   animation: bounce-slower 4s ease-in-out infinite;
 }
+
+/* Tailwind v4 preflight mengembalikan cursor tombol ke default; kembalikan
+   pointer untuk semua kontrol klik yang aktif. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}

@@ -76,14 +76,14 @@ export default function LoginPage() {
           <Link
             href="/login"
             aria-current="page"
-            className="flex-1 text-center pb-3 text-base font-bold transition-all relative text-zinc-100 focus-visible:outline-none focus-visible:text-brand-text"
+            className="flex-1 text-center pb-3 text-base font-bold transition relative text-zinc-100 focus-visible:outline-none focus-visible:text-brand-text"
           >
             Masuk
             <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-20 h-[3px] bg-brand-500 rounded-full" />
           </Link>
           <Link
             href="/register"
-            className="flex-1 text-center pb-3 text-base font-bold transition-all text-zinc-400 hover:text-zinc-300 focus-visible:outline-none focus-visible:text-zinc-300"
+            className="flex-1 text-center pb-3 text-base font-bold transition text-zinc-400 hover:text-zinc-300 focus-visible:outline-none focus-visible:text-zinc-300"
           >
             Daftar
           </Link>
@@ -111,7 +111,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3.5 text-sm font-bold tracking-wider text-on-brand transition-all hover:bg-brand-700 hover:border-brand-800 active:border-b-0 active:translate-y-[4px] disabled:opacity-50 select-none"
+            className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3.5 text-sm font-bold tracking-wider text-on-brand transition hover:bg-brand-700 hover:border-brand-800 active:border-b-0 active:translate-y-[4px] disabled:opacity-50 select-none"
           >
             {loading && (
               <span

@@ -108,7 +108,7 @@ export default function LeaderboardMock() {
         {TABS.map((tab) => (
           <div
             key={tab.label}
-            className={`flex items-center justify-center gap-1 rounded-xl py-2 border text-xs font-black transition-all ${
+            className={`flex items-center justify-center gap-1 rounded-xl py-2 border text-xs font-black transition ${
               tab.active
                 ? 'bg-xp-100 text-xp-800 border-xp-400/50 shadow-sm'
                 : 'text-zinc-400 border-transparent'

@@ -101,7 +101,7 @@ function NodeCard({
         <Link
           href={`/game/${lesson.id}`}
           tabIndex={closing ? -1 : 0}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-b-4 border-brand-700 bg-brand-600 px-4 py-2.5 text-sm font-black text-on-brand transition-all hover:bg-brand-700 active:translate-y-0.5 active:border-b-2"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-b-4 border-brand-700 bg-brand-600 px-4 py-2.5 text-sm font-black text-on-brand transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2"
         >
           {isCompleted ? 'Ulas' : 'Mulai'}
           <ArrowRight size={15} aria-hidden />

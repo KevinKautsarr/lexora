@@ -6,7 +6,7 @@
 export type MatchCardState = 'idle' | 'selected' | 'wrong' | 'success' | 'matched'
 
 const BASE =
-  'flex min-h-[3.8rem] w-full items-center justify-center rounded-2xl border-2 border-b-4 px-4 py-3 text-base sm:text-lg lg:text-xl font-black transition-all duration-150 select-none shadow-sm text-center break-words'
+  'flex min-h-[3.8rem] w-full items-center justify-center rounded-2xl border-2 border-b-4 px-4 py-3 text-base sm:text-lg lg:text-xl font-black transition duration-150 select-none shadow-sm text-center break-words'
 
 const STATE_CLASS: Record<MatchCardState, string> = {
   matched: 'invisible pointer-events-none',

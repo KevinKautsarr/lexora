@@ -26,7 +26,7 @@ const GAME_DURATION = 60
 
 // Base card class — mirrors real MatchMadness
 const BASE =
-  'flex min-h-[3.2rem] w-full items-center justify-center rounded-2xl border-2 border-b-4 px-3 py-2.5 text-sm font-black transition-all duration-150 select-none shadow-sm text-center break-words'
+  'flex min-h-[3.2rem] w-full items-center justify-center rounded-2xl border-2 border-b-4 px-3 py-2.5 text-sm font-black transition duration-150 select-none shadow-sm text-center break-words'
 
 function cardClass(
   isMatched: boolean,
@@ -135,7 +135,7 @@ export default function MatchSimulation() {
           Match Madness
         </h3>
         <div
-          className={`flex items-center gap-1.5 rounded-2xl px-3 py-1 font-mono text-sm font-black tabular-nums border transition-all ${
+          className={`flex items-center gap-1.5 rounded-2xl px-3 py-1 font-mono text-sm font-black tabular-nums border transition ${
             timeLeft <= 10
               ? 'bg-red-500/20 text-danger border-red-500 animate-pulse'
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
@@ -149,7 +149,7 @@ export default function MatchSimulation() {
       {/* Progress bar */}
       <div className="relative mb-4 h-3 w-full overflow-hidden rounded-full border border-zinc-700 bg-zinc-900/60 p-[2px]">
         <div
-          className={`h-full rounded-full transition-all duration-1000 ease-linear ${
+          className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${
             timeLeft <= 10
               ? 'bg-gradient-to-r from-red-500 to-rose-600 animate-pulse'
               : timeLeft <= 25
@@ -189,7 +189,7 @@ export default function MatchSimulation() {
           </div>
           <button
             onClick={handleReset}
-            className="flex items-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-500 px-5 py-2.5 text-sm font-black text-zinc-900 hover:bg-brand-400 transition-all cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-500 px-5 py-2.5 text-sm font-black text-zinc-900 hover:bg-brand-400 transition cursor-pointer"
           >
             <RotateCcw size={14} /> Main Lagi
           </button>

@@ -177,7 +177,7 @@ export default function DictionaryClient({ units }: { units: DictionaryUnit[] })
                             aria-label={`Dengar pengucapan ${w.term}`}
                             aria-pressed={speaking}
                             tabIndex={open ? 0 : -1}
-                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 active:scale-95 cursor-pointer ${
+                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 active:scale-95 cursor-pointer ${
                               speaking
                                 ? 'border-brand-600 bg-brand-600 text-on-brand shadow-sm'
                                 : 'border-brand-500/25 bg-brand-500/10 text-brand-text hover:bg-brand-500/20'

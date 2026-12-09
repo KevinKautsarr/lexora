@@ -46,7 +46,7 @@ export default function LandingFaq() {
         return (
           <div
             key={index}
-            className="overflow-hidden rounded-2xl border border-zinc-700/60 bg-zinc-800/60 transition-all duration-300 hover:border-zinc-500"
+            className="overflow-hidden rounded-2xl border border-zinc-700/60 bg-zinc-800/60 transition duration-300 hover:border-zinc-500"
           >
             <button
               onClick={() => toggleIndex(index)}

@@ -33,14 +33,14 @@ export default function NotFound() {
         <div className="flex w-full flex-col sm:flex-row gap-3 mt-2">
           <Link
             href="/learn"
-            className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3 text-sm font-bold text-on-brand transition-all hover:bg-brand-700 hover:border-brand-800 active:border-b-0 active:translate-y-[4px] shadow-lg shadow-brand-900/20"
+            className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-brand-600 border-b-[4px] border-brand-800 py-3 text-sm font-bold text-on-brand transition hover:bg-brand-700 hover:border-brand-800 active:border-b-0 active:translate-y-[4px] shadow-lg shadow-brand-900/20"
           >
             <Home size={16} strokeWidth={2.5} aria-hidden />
             Mulai Belajar
           </Link>
           <Link
             href="/leaderboard"
-            className="flex-1 flex items-center justify-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 py-3 text-sm font-bold text-zinc-200 transition-all hover:bg-zinc-800 hover:text-white"
+            className="flex-1 flex items-center justify-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 py-3 text-sm font-bold text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
           >
             <Compass size={16} strokeWidth={2.5} aria-hidden />
             Leaderboard

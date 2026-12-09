@@ -124,7 +124,7 @@ export default function PlacementTest({
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-700">
           <div
-            className="h-full rounded-full bg-brand-500 transition-all"
+            className="h-full rounded-full bg-brand-500 transition-[width]"
             style={{ width: `${((current + 1) / questions.length) * 100}%` }}
           />
         </div>

@@ -352,7 +352,7 @@ export default async function LeaderboardPage({
             <Link
               key={div}
               href={`/leaderboard?division=${div.toLowerCase()}`}
-              className={`relative flex flex-col items-center gap-1 rounded-xl py-2.5 border text-center transition-all duration-150 cursor-pointer ${isActive ? m.activeTab : m.inactiveTab}`}
+              className={`relative flex flex-col items-center gap-1 rounded-xl py-2.5 border text-center transition duration-150 cursor-pointer ${isActive ? m.activeTab : m.inactiveTab}`}
               aria-current={isActive ? 'page' : undefined}
             >
               <span className="flex items-center gap-1">

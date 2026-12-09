@@ -120,7 +120,7 @@ export default async function GoalsPage() {
               <div className="flex items-center gap-3">
                 <div className="h-3 flex-1 overflow-hidden rounded-full bg-zinc-700">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${goal.barClass}`}
+                    className={`h-full rounded-full transition-[width] duration-500 ${goal.barClass}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>

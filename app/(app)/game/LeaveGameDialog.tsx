@@ -63,7 +63,7 @@ export default function LeaveGameDialog({
             ref={stayRef}
             type="button"
             onClick={onStay}
-            className="min-h-11 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3 text-base font-black text-on-brand transition-all hover:bg-brand-700 active:translate-y-[2px] active:border-b-2 cursor-pointer"
+            className="min-h-11 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3 text-base font-black text-on-brand transition hover:bg-brand-700 active:translate-y-[2px] active:border-b-2 cursor-pointer"
           >
             Lanjut Main
           </button>

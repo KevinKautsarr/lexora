@@ -431,7 +431,7 @@ export default function MatchMadness({
           </p>
         </div>
         <div
-          className={`flex items-center gap-1.5 rounded-2xl px-4 py-1.5 font-mono text-base font-black tracking-tight tabular-nums transition-all border ${
+          className={`flex items-center gap-1.5 rounded-2xl px-4 py-1.5 font-mono text-base font-black tracking-tight tabular-nums transition border ${
             timeLeft <= 10
               ? 'bg-red-500/20 text-danger border-red-500 animate-pulse-red'
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
@@ -446,7 +446,7 @@ export default function MatchMadness({
 
       <div className="relative mb-4 h-3 w-full overflow-hidden rounded-full border border-zinc-700 bg-zinc-900/60 p-[2px] shadow-inner">
         <div
-          className={`h-full rounded-full transition-all duration-1000 ease-linear ${
+          className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${
             timeLeft <= 10
               ? 'bg-gradient-to-r from-red-500 to-rose-600 animate-pulse'
               : timeLeft <= 25

@@ -93,7 +93,7 @@ export default function ResetNotification({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-md transition-opacity duration-300">
       <div
-        className={`relative w-full max-w-md overflow-hidden rounded-3xl border bg-zinc-900/90 p-6 shadow-2xl transition-all duration-300 transform scale-100 ${
+        className={`relative w-full max-w-md overflow-hidden rounded-3xl border bg-zinc-900/90 p-6 shadow-2xl transition duration-300 transform scale-100 ${
           isClosing ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
         } bg-gradient-to-b ${config.gradient}`}
       >
@@ -128,7 +128,7 @@ export default function ResetNotification({
           <button
             onClick={handleClose}
             disabled={isClosing}
-            className={`mt-6 w-full rounded-2xl py-3.5 text-sm font-black text-white transition-all transform hover:scale-[1.02] active:scale-98 cursor-pointer ${config.buttonColor} shadow-lg disabled:opacity-50`}
+            className={`mt-6 w-full rounded-2xl py-3.5 text-sm font-black text-white transition transform hover:scale-[1.02] active:scale-98 cursor-pointer ${config.buttonColor} shadow-lg disabled:opacity-50`}
           >
             {isClosing ? 'Memproses...' : 'Lanjutkan Belajar'}
           </button>

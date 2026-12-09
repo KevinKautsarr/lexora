@@ -36,7 +36,7 @@ export default function ErrorPage({
         <button
           type="button"
           onClick={reset}
-          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-600 px-6 py-2.5 text-sm font-black text-on-brand transition-all hover:bg-brand-700 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-600 px-6 py-2.5 text-sm font-black text-on-brand transition hover:bg-brand-700 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         >
           <RotateCcw size={16} aria-hidden />
           Coba lagi

@@ -52,7 +52,7 @@ export default async function LessonGamePage({
       <div className="mb-4 flex items-center justify-between border-b border-zinc-700/60 pb-3 sm:mb-6 sm:pb-4">
         <Link
           href="/learn"
-          className="flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/50 px-3.5 py-2 text-xs font-black uppercase tracking-wider text-zinc-300 transition-all hover:bg-zinc-700 hover:text-zinc-100 active:scale-95 shadow-sm"
+          className="flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/50 px-3.5 py-2 text-xs font-black uppercase tracking-wider text-zinc-300 transition hover:bg-zinc-700 hover:text-zinc-100 active:scale-95 shadow-sm"
         >
           <ArrowLeft size={16} className="text-brand-500" />
           Journey

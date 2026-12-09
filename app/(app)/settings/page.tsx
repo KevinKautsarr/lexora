@@ -140,7 +140,7 @@ export default async function SettingsPage() {
         <p className="mb-4 text-xs text-zinc-500 leading-relaxed">
           Kamu akan dikeluarkan dari sesi aktif. Data belajar kamu tetap aman dan tersimpan.
         </p>
-        <LogoutButton className="flex w-full items-center justify-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/60 px-5 py-3 text-sm font-bold text-zinc-400 transition-all duration-150 hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-danger cursor-pointer" />
+        <LogoutButton className="flex w-full items-center justify-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/60 px-5 py-3 text-sm font-bold text-zinc-400 transition duration-150 hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-danger cursor-pointer" />
       </section>
 
       {/* ── Hapus Akun (danger zone, permanen) ──────────────────── */}

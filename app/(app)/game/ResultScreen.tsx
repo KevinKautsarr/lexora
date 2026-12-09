@@ -204,7 +204,7 @@ export default function ResultScreen({
           type="button"
           disabled={saving}
           onClick={onExit}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3.5 text-base font-black text-on-brand transition-all hover:bg-brand-700 sm:py-4 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3.5 text-base font-black text-on-brand transition hover:bg-brand-700 sm:py-4 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
         >
           Lanjut ke Journey
           <ArrowRight size={20} aria-hidden />
