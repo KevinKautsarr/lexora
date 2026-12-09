@@ -52,7 +52,7 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Mascot left column */}
-            <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
+            <div className="lg:col-span-5 flex justify-center order-2 lg:order-1 mt-14 lg:mt-0">
               <div className="relative group pointer-events-none">
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-brand-300 to-brand-500 opacity-20 blur-xl transition duration-1000 group-hover:opacity-30 group-hover:duration-200"></div>
                 <div className="relative flex h-64 w-64 items-center justify-center rounded-full bg-zinc-800/40 border border-zinc-700/60 shadow-inner p-4 backdrop-blur-sm overflow-visible">
@@ -60,7 +60,7 @@ export default async function Home() {
                 </div>
 
                 {/* Floating speech bubble for Hero Mascot */}
-                <div className="absolute -top-15 -right-4 z-20 bg-zinc-800/70 rounded-2xl px-3.5 py-2 text-[11px] font-black text-zinc-100 shadow-lg max-w-[150px] text-pretty animate-bounce-slow backdrop-blur-sm">
+                <div className="absolute -top-15 -right-4 z-20 bg-zinc-800/70 rounded-2xl px-3.5 py-2 text-xs font-black text-zinc-100 shadow-lg max-w-[150px] text-pretty animate-bounce-slow backdrop-blur-sm">
                   Hi! Aku Lexi, yuk mulai belajarmu! 🦖
                   <div className="absolute left-8 bottom-[-5px] h-2.5 w-2.5 rotate-45 bg-zinc-800/70"></div>
                 </div>
@@ -479,9 +479,9 @@ export default async function Home() {
               </span>
             </div>
             <div className="flex gap-6 text-xs font-semibold text-zinc-400">
-              <a href="#fitur" className="hover:text-brand-500">Fitur</a>
-              <a href="#metodologi" className="hover:text-brand-500">Metodologi</a>
-              <a href="#faq" className="hover:text-brand-500">FAQ</a>
+              <a href="#fitur" className="inline-flex min-h-11 items-center hover:text-brand-500">Fitur</a>
+              <a href="#metodologi" className="inline-flex min-h-11 items-center hover:text-brand-500">Metodologi</a>
+              <a href="#faq" className="inline-flex min-h-11 items-center hover:text-brand-500">FAQ</a>
             </div>
           </div>
 

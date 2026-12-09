@@ -233,13 +233,13 @@ export default function RegisterPage() {
         </div>
 
         {/* Agreement Footer */}
-        <p className="mt-8 text-center text-[10px] leading-relaxed text-zinc-400 select-none text-pretty">
+        <p className="mt-8 text-center text-xs leading-relaxed text-zinc-400 select-none text-pretty">
           Dengan melanjutkan, kamu menyetujui{' '}
-          <Link href="/terms" className="text-brand-600 underline hover:text-brand-500">
+          <Link href="/terms" className="inline-block py-2.5 text-brand-600 underline hover:text-brand-500">
             Ketentuan Layanan
           </Link>{' '}
           dan{' '}
-          <Link href="/privacy" className="text-brand-600 underline hover:text-brand-500">
+          <Link href="/privacy" className="inline-block py-2.5 text-brand-600 underline hover:text-brand-500">
             Kebijakan Privasi
           </Link>
         </p>
