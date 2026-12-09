@@ -1,4 +1,5 @@
-import { Crown, Medal, Trophy, ArrowUp, ArrowDown, Timer, Zap } from 'lucide-react'
+import { Crown, Medal, Trophy, ArrowUp, ArrowDown, Timer, Zap, Lock } from 'lucide-react'
+import { Fragment } from 'react'
 import { redirect } from 'next/navigation'
 import { after } from 'next/server'
 import Link from 'next/link'
@@ -13,44 +14,30 @@ import { parseDivision, Division } from '@/lib/division'
 const TOP_LIMIT = 20
 
 // ── Division config — konsisten dengan tema sage LEXORA ────────────
-// Perunggu = amber lembut (medali perunggu), Perak = netral sand (zinc),
-// Emas = token xp (#E0B04A, sudah jadi sistem warna kita). Promosi = brand
-// (hijau), Degradasi = red. Semua diambil dari token, bukan warna mentah acak.
+// Warna hanya dari token tema (warning = perunggu, zinc = perak, xp = emas),
+// bukan palet Tailwind mentah, supaya ikut berganti di mode gelap.
 const DIVISION_META = {
   BRONZE: {
     name: 'Perunggu',
-    headerBg: 'bg-gradient-to-br from-brand-100 to-brand-50',
-    headerBorder: 'border-amber-300/50',
-    activeTab: 'bg-amber-100 text-warning border-amber-400/50 shadow-sm',
-    inactiveTab: 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40 border-transparent',
-    badge: 'bg-amber-100 text-warning border border-amber-300/50',
+    badge: 'bg-warning/10 text-warning border border-warning/30',
     tagline: 'Tempatkan dirimu di Top 3 untuk promosi ke Divisi Perak!',
-    accentColor: 'text-warning',
     icon: <Trophy size={14} className="text-warning" aria-hidden />,
   },
   SILVER: {
     name: 'Perak',
-    headerBg: 'bg-gradient-to-br from-brand-100 to-brand-50',
-    headerBorder: 'border-zinc-600/50',
-    activeTab: 'bg-zinc-700 text-zinc-100 border-zinc-500/50 shadow-sm',
-    inactiveTab: 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40 border-transparent',
-    badge: 'bg-zinc-700 text-zinc-100 border border-zinc-500/50',
+    badge: 'bg-zinc-700/40 text-zinc-100 border border-zinc-600/60',
     tagline: 'Top 3 naik ke Emas! Bottom 3 atau tidak aktif turun ke Perunggu.',
-    accentColor: 'text-zinc-300',
     icon: <Medal size={14} className="text-zinc-400" aria-hidden />,
   },
   GOLD: {
     name: 'Emas',
-    headerBg: 'bg-gradient-to-br from-xp-100 to-brand-50',
-    headerBorder: 'border-xp-400/50',
-    activeTab: 'bg-xp-100 text-xp-800 border-xp-400/50 shadow-sm',
-    inactiveTab: 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40 border-transparent',
     badge: 'bg-xp-100 text-xp-800 border border-xp-400/50',
     tagline: 'Liga tertinggi! Pertahankan Top 3 untuk meraih lencana Juara!',
-    accentColor: 'text-xp-700',
     icon: <Crown size={14} className="text-xp-600" aria-hidden />,
   },
 } as const
+
+const DIVISION_ORDER: Division[] = ['BRONZE', 'SILVER', 'GOLD']
 
 // Division type diekspor dari @/lib/division untuk konsistensi validasi.
 
@@ -70,7 +57,7 @@ function RankBadge({ rank }: { rank: number }) {
     )
   if (rank === 3)
     return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-warning">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-warning/10 text-warning">
         <Medal size={14} aria-label="Peringkat 3" />
       </span>
     )
@@ -101,16 +88,16 @@ function PodiumCard({
     1: {
       height: 'h-24',
       borderColor: 'border-xp-400/60',
-      bgColor: 'bg-gradient-to-b from-xp-100 to-xp-50',
+      bgColor: 'bg-xp-100',
       avatarBg: 'bg-xp-200 border-xp-400 text-xp-700',
-      numBg: 'bg-xp-500 text-white',
+      numBg: 'bg-xp-500 text-zinc-950',
       order: 'order-2',
       icon: <Crown size={16} className="text-xp-600 animate-pulse" aria-hidden />,
     },
     2: {
       height: 'h-16',
       borderColor: 'border-zinc-600/60',
-      bgColor: 'bg-gradient-to-b from-zinc-800 to-zinc-900',
+      bgColor: 'bg-zinc-800',
       avatarBg: 'bg-zinc-700 border-zinc-600 text-zinc-100',
       numBg: 'bg-zinc-500 text-white',
       order: 'order-1',
@@ -118,10 +105,10 @@ function PodiumCard({
     },
     3: {
       height: 'h-12',
-      borderColor: 'border-amber-300/50',
-      bgColor: 'bg-gradient-to-b from-amber-100 to-amber-50',
-      avatarBg: 'bg-amber-100 border-amber-300 text-warning',
-      numBg: 'bg-amber-600 text-white',
+      borderColor: 'border-warning/30',
+      bgColor: 'bg-warning/10',
+      avatarBg: 'bg-warning/10 border-warning/40 text-warning',
+      numBg: 'bg-warning text-zinc-950',
       order: 'order-3',
       icon: null,
     },
@@ -163,75 +150,52 @@ function Row({
   xp,
   xpThisWeek,
   isMe,
-  totalCount,
-  selectedDivision,
 }: {
   rank: number
   name: string
   xp: number
   xpThisWeek: number
   isMe: boolean
-  totalCount: number
-  selectedDivision: Division
 }) {
-  const isPromotionZone = rank <= 3 && xpThisWeek > 0
-  const isDemotionZone =
-    selectedDivision !== 'BRONZE' &&
-    (xpThisWeek === 0 || (rank >= 4 && rank > totalCount - 3))
-
-  // Zebra-stripe pada baris netral (bukan zona kamu/promosi/degradasi) agar
-  // daftar panjang lebih mudah di-scan mata saat scroll.
-  let rowClass = rank % 2 === 0
-    ? 'border-zinc-700 bg-zinc-800/40 hover:bg-zinc-800/60'
-    : 'border-zinc-700 bg-zinc-800/20 hover:bg-zinc-800/60'
-  let zoneBadge = null
-
-  if (isMe) {
-    rowClass = 'border-brand-500/60 bg-brand-100/60 shadow-sm'
-  } else if (isPromotionZone) {
-    // Juara (Emas) = emas/xp; Promosi (divisi lain) = hijau brand.
-    rowClass = selectedDivision === 'GOLD'
-      ? 'border-xp-400/50 bg-xp-100/60 hover:bg-xp-100'
-      : 'border-brand-400/50 bg-brand-100/60 hover:bg-brand-100'
-    zoneBadge = selectedDivision === 'GOLD' ? (
-      <span className="flex items-center gap-0.5 rounded-full bg-xp-100 px-2 py-0.5 text-xs font-black uppercase text-xp-800 border border-xp-300">
-        <Crown size={8} aria-hidden /> Juara
-      </span>
-    ) : (
-      <span className="flex items-center gap-0.5 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-black uppercase text-brand-700 border border-brand-300">
-        <ArrowUp size={8} aria-hidden /> Promosi
-      </span>
-    )
-  } else if (isDemotionZone) {
-    rowClass = 'border-red-300/50 bg-red-100/60 hover:bg-red-100'
-    zoneBadge = (
-      <span className="flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-xs font-black uppercase text-danger border border-red-300">
-        <ArrowDown size={8} aria-hidden /> Degradasi
-      </span>
-    )
-  }
-
+  // Semua baris netral; zona promosi/degradasi ditandai satu garis pemisah
+  // (ZoneDivider) di antara baris, bukan dengan mewarnai tiap baris. Hanya
+  // baris "kamu" yang diberi penekanan.
   return (
-    <li className={`flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors duration-150 ${rowClass}`}>
+    <li
+      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${
+        isMe ? 'border-brand-500/60 bg-brand-500/10' : 'border-transparent'
+      }`}
+    >
       <RankBadge rank={rank} />
 
       <span className="min-w-0 flex-1 truncate">
-        <span className={`block text-sm font-bold leading-tight ${isMe ? 'text-brand-700' : 'text-zinc-100'}`}>
+        <span className={`block text-sm font-bold leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-100'}`}>
           {name}
-          {isMe && <span className="ml-1.5 text-xs font-black uppercase text-brand-text">(kamu)</span>}
+          {isMe && <span className="ml-1.5 text-xs font-black uppercase">(kamu)</span>}
         </span>
-        <span className="flex items-center gap-1 mt-0.5 flex-wrap">
-          <span className="rounded bg-zinc-900/60 border border-zinc-800 px-1.5 py-px text-xs font-black text-zinc-400">
-            Lv {levelForXp(xp)}
-          </span>
-          {zoneBadge}
-        </span>
+        <span className="mt-0.5 block text-xs font-semibold text-zinc-400">Lv {levelForXp(xp)}</span>
       </span>
 
-      <span className="shrink-0 flex items-center gap-1 text-sm font-black tabular-nums text-brand-text">
-        <Zap size={12} className="text-brand-500" aria-hidden />
-        {xpThisWeek.toLocaleString('id-ID')}
+      <span className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-zinc-300">
+        <Zap size={12} className="text-xp-500" aria-hidden />
+        {xpThisWeek.toLocaleString('id-ID')} XP
       </span>
+    </li>
+  )
+}
+
+// Garis pemisah zona di antara baris — satu penanda per zona.
+function ZoneDivider({ kind, label }: { kind: 'promo' | 'demote'; label: string }) {
+  const Icon = kind === 'promo' ? ArrowUp : ArrowDown
+  const color = kind === 'promo' ? 'text-success' : 'text-danger'
+  return (
+    <li role="separator" aria-label={label} className={`flex items-center gap-3 px-2 py-1 ${color}`}>
+      <span className="h-px flex-1 bg-current opacity-30" />
+      <span className="flex items-center gap-1.5 text-xs font-extrabold">
+        <Icon size={14} aria-hidden />
+        {label}
+      </span>
+      <span className="h-px flex-1 bg-current opacity-30" />
     </li>
   )
 }
@@ -298,76 +262,83 @@ export default async function LeaderboardPage({
   const topThree = topUsers.slice(0, 3)
   const restUsers = topUsers.slice(3)
 
+  // Zona degradasi: di luar Perunggu, baris tanpa XP minggu ini atau 3 terbawah.
+  // Karena daftar terurut menurun, zona ini kontigu di ujung — cukup tandai
+  // baris pertamanya.
+  const isDemotion = (rank: number, xpThisWeek: number) =>
+    selectedDivision !== 'BRONZE' &&
+    (xpThisWeek === 0 || (rank >= 4 && rank > topUsers.length - 3))
+  const firstDemotionIdx = restUsers.findIndex((u, i) => isDemotion(i + 4, u.xpThisWeek))
+  const myDivisionIdx = DIVISION_ORDER.indexOf(parseDivision(me.division, 'BRONZE'))
+  const nextDivisionName =
+    selectedDivision === 'GOLD' ? null : DIVISION_META[DIVISION_ORDER[DIVISION_ORDER.indexOf(selectedDivision) + 1]].name
+
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5">
 
-      {/* ── Hero Header ─────────────────────────────────────────── */}
-      <div className={`relative overflow-hidden rounded-3xl border ${meta.headerBorder} ${meta.headerBg} p-5 shadow-sm`}>
-        <div className="relative z-10 flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            {/* Division badge + rank chip */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black uppercase tracking-wider ${meta.badge}`}>
-                {meta.icon}
-                Divisi {meta.name}
-              </span>
-              {me.division === selectedDivision && (
-                <span className="rounded-full bg-brand-100 border border-brand-300/60 px-2.5 py-1 text-xs font-black text-brand-700">
-                  Peringkatmu #{myRank}
-                </span>
-              )}
-            </div>
-
-            <h1 className="font-display text-xl font-extrabold leading-tight text-zinc-100 tracking-tight md:text-2xl">
-              Liga Mingguan Lexora
-            </h1>
-            <p className="text-xs leading-relaxed text-zinc-400 max-w-[240px]">
-              {meta.tagline}
-            </p>
-
-            {/* Countdown */}
-            <div className="mt-1 flex w-max items-center gap-2 rounded-xl bg-zinc-900/50 border border-zinc-700 px-3 py-1.5">
-              <Timer size={12} className="text-brand-500 shrink-0" aria-hidden />
-              <span className="text-xs font-black text-zinc-300 tabular-nums">
-                Berakhir dalam&nbsp;
-                <span className="text-brand-text">{diffDays}h {diffHours}j</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Division badge — elemen LCP di halaman ini, load eager. */}
-          <div className="shrink-0 select-none drop-shadow-lg">
-            <LeagueBadge division={selectedDivision} size={80} priority />
-          </div>
-        </div>
-      </div>
-
-      {/* ── Division Tabs ────────────────────────────────────────── */}
-      <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-zinc-900 p-1.5 border border-zinc-800">
-        {(Object.keys(DIVISION_META) as Division[]).map((div) => {
+      {/* ── Tangga divisi ───────────────────────────────────────────
+          Tiga lencana berurutan: divisi yang dipilih menyala dan besar,
+          divisi di atas divisi-mu yang belum tercapai dikunci (tetap bisa
+          dilihat). Menggantikan tab teks + lencana hero yang dobel. */}
+      <nav aria-label="Divisi liga" className="grid grid-cols-3 items-end gap-2">
+        {DIVISION_ORDER.map((div, i) => {
           const isActive = selectedDivision === div
           const isUserDiv = me.division === div
+          const isLocked = i > myDivisionIdx
           const m = DIVISION_META[div]
           return (
             <Link
               key={div}
               href={`/leaderboard?division=${div.toLowerCase()}`}
-              className={`relative flex flex-col items-center gap-1 rounded-xl py-2.5 border text-center transition duration-150 cursor-pointer ${isActive ? m.activeTab : m.inactiveTab}`}
               aria-current={isActive ? 'page' : undefined}
+              aria-label={`Divisi ${m.name}${isUserDiv ? ', divisimu' : ''}${isLocked ? ', belum tercapai' : ''}`}
+              className="group flex min-h-11 flex-col items-center gap-1.5 rounded-2xl px-1 pb-2 pt-3 transition-colors hover:bg-zinc-800/50 focus-visible:outline-2 focus-visible:outline-brand-500"
             >
-              <span className="flex items-center gap-1">
-                {m.icon}
-                <span className="text-xs font-black tracking-tight">{m.name}</span>
+              <span
+                className={`relative transition-[transform,filter,opacity] duration-200 ease-out ${
+                  isActive ? 'scale-110' : 'opacity-70 group-hover:opacity-100'
+                } ${isLocked ? 'grayscale' : ''}`}
+              >
+                <LeagueBadge division={div} size={isActive ? 64 : 52} priority={isActive} />
+                {isLocked && (
+                  <Lock
+                    size={16}
+                    aria-hidden
+                    className="absolute -bottom-1 -right-1 rounded-full bg-zinc-800 p-0.5 text-zinc-300"
+                  />
+                )}
+              </span>
+              <span className={`text-xs font-black ${isActive ? 'text-zinc-100' : 'text-zinc-400'}`}>
+                {m.name}
               </span>
               {isUserDiv && (
-                <span className="absolute -top-1.5 -right-0.5 flex items-center rounded-full bg-brand-600 px-1.5 py-px text-xs font-black text-on-brand uppercase border border-zinc-900 shadow-sm">
+                <span className="rounded-full bg-brand-600 px-2 py-px text-[11px] font-black uppercase text-on-brand">
                   Divisimu
                 </span>
               )}
             </Link>
           )
         })}
-      </div>
+      </nav>
+
+      {/* ── Judul & status liga ─────────────────────────────────── */}
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-xl font-extrabold leading-tight tracking-tight text-zinc-100 md:text-2xl">
+          Liga {meta.name}
+        </h1>
+        <p className="text-sm leading-relaxed text-zinc-400 text-pretty">{meta.tagline}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex w-max items-center gap-1.5 text-xs font-black tabular-nums text-zinc-300">
+            <Timer size={14} className="shrink-0 text-brand-500" aria-hidden />
+            Berakhir dalam <span className="text-brand-text">{diffDays}h {diffHours}j</span>
+          </span>
+          {me.division === selectedDivision && (
+            <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-1 text-xs font-black text-brand-text">
+              Peringkatmu #{myRank}
+            </span>
+          )}
+        </div>
+      </header>
 
       {topUsers.length === 0 ? (
         <EmptyState
@@ -380,9 +351,7 @@ export default async function LeaderboardPage({
           {/* ── Podium Top 3 ──────────────────────────────────────── */}
           {topThree.length >= 1 && (
             <div className="rounded-3xl border border-zinc-800/80 bg-zinc-900/50 px-4 pb-2 pt-4">
-              <p className="mb-3 text-center text-xs font-black uppercase tracking-widest text-zinc-500">
-                Posisi Teratas Minggu Ini
-              </p>
+              <h2 className="sr-only">Posisi teratas minggu ini</h2>
               <div className="grid grid-cols-3 items-end gap-2">
                 {([2, 1, 3] as const).map((podiumRank) => {
                   const user = topThree[podiumRank - 1]
@@ -408,23 +377,34 @@ export default async function LeaderboardPage({
             </div>
           )}
 
-          {/* ── List rank 4+ ──────────────────────────────────────── */}
-          {restUsers.length > 0 && (
-            <ol className="flex flex-col gap-2" aria-label="Peringkat 4 ke bawah">
-              {restUsers.map((user, index) => (
+          {/* ── Daftar rank 4+ — dengan garis zona promosi/degradasi ── */}
+          <ol className="flex flex-col gap-1" aria-label="Peringkat">
+            {topThree.some((u) => u.xpThisWeek > 0) && (
+              <ZoneDivider
+                kind="promo"
+                label={nextDivisionName ? `Zona promosi · naik ke ${nextDivisionName}` : 'Zona juara'}
+              />
+            )}
+            {restUsers.length === 0 && (
+              <li className="px-2 py-3 text-center text-xs text-zinc-400">
+                Belum ada peserta lain di divisi ini.
+              </li>
+            )}
+            {restUsers.map((user, index) => (
+              <Fragment key={user.id}>
+                {index === firstDemotionIdx && (
+                  <ZoneDivider kind="demote" label="Zona degradasi" />
+                )}
                 <Row
-                  key={user.id}
                   rank={index + 4}
                   name={user.name ?? 'Pelajar'}
                   xp={user.xp}
                   xpThisWeek={user.xpThisWeek}
                   isMe={user.id === me.id}
-                  totalCount={topUsers.length}
-                  selectedDivision={selectedDivision}
                 />
-              ))}
-            </ol>
-          )}
+              </Fragment>
+            ))}
+          </ol>
         </>
       )}
 
@@ -439,8 +419,6 @@ export default async function LeaderboardPage({
               xp={me.xp}
               xpThisWeek={me.xpThisWeek}
               isMe
-              totalCount={topUsers.length + 1}
-              selectedDivision={selectedDivision}
             />
           </ol>
         </>
