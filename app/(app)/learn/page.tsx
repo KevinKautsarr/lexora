@@ -239,7 +239,7 @@ export default async function LearnPage({
 
               {/* Journey diredupkan saat level terkunci — semua node-nya locked. */}
               <div className={isLocked ? 'opacity-60' : undefined}>
-                <JourneyPath units={unitSections} />
+                <JourneyPath units={unitSections} levelCode={level.code} />
               </div>
             </section>
           )

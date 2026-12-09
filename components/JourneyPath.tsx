@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Check, Lock, Star } from 'lucide-react'
+import { ArrowRight, BookA, Check, Lock, Star } from 'lucide-react'
 import { MAX_LESSON_SCORE } from '@/app/(app)/game/scoring'
 
 // ---------------------------------------------------------------------------
@@ -256,35 +256,40 @@ function ConnectorLine() {
 // UnitBanner
 // ---------------------------------------------------------------------------
 
-// Banner unit menempel di atas layar selama unit-nya masih di-scroll (sticky
-// dibatasi oleh <section> induknya, jadi banner unit berikutnya menggantikan
-// yang lama). Isinya menjawab "aku di mana?": nomor unit, judul, dan progres
-// lesson. overflow-x-clip di section tidak membuat scroll container, jadi
-// sticky tetap berfungsi.
+// Banner unit menempel di bawah header stats selama unit-nya masih di-scroll
+// (sticky dibatasi <section> induknya, jadi banner unit berikutnya
+// menggantikan yang lama) — seperti banner Bagian/Unit di Duolingo. Menjawab
+// "aku di mana?": tingkat, unit, judul, dan progres lesson; tombol di kanan
+// membuka Kamus. top-[4rem] di mobile = tinggi header sticky (3.5rem) + celah;
+// overflow-x-clip di section tidak membuat scroll container, jadi sticky aman.
 function UnitBanner({
+  levelCode,
   order,
   title,
   done,
   total,
 }: {
+  levelCode?: string
   order: number
   title: string
   done: number
   total: number
 }) {
   return (
-    <div className="sticky top-2 z-50 mb-2 flex w-full items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 px-5 py-3.5 shadow-[0_2px_8px_rgba(29,38,32,0.25)]">
-      <h2 className="min-w-0 text-base font-extrabold leading-snug text-white text-balance">
-        <span className="text-brand-100">Unit {order}</span>
-        <span aria-hidden className="mx-1.5 text-brand-200">·</span>
-        {title}
-      </h2>
-      <p
-        className="shrink-0 rounded-full bg-black/15 px-2.5 py-1 text-xs font-bold tabular-nums text-white"
-        aria-label={`${done} dari ${total} lesson selesai`}
+    <div className="sticky top-[4rem] z-50 mb-2 flex w-full overflow-hidden rounded-2xl border-b-4 border-brand-700 bg-brand-600 text-white shadow-sm lg:top-2">
+      <div className="min-w-0 flex-1 px-4 py-3">
+        <h2 className="text-base font-extrabold leading-snug text-balance">{title}</h2>
+        <p className="mt-0.5 text-xs font-semibold tabular-nums text-brand-100">
+          {levelCode ? `${levelCode} · ` : ''}Unit {order} · {done}/{total} lesson
+        </p>
+      </div>
+      <Link
+        href="/dictionary"
+        aria-label="Buka Kamus"
+        className="flex w-14 shrink-0 items-center justify-center border-l border-white/25 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
       >
-        {done}/{total}
-      </p>
+        <BookA size={24} aria-hidden />
+      </Link>
     </div>
   )
 }
@@ -293,7 +298,13 @@ function UnitBanner({
 // JourneyPath — exported main component
 // ---------------------------------------------------------------------------
 
-export default function JourneyPath({ units }: { units: UnitSection[] }) {
+export default function JourneyPath({
+  units,
+  levelCode,
+}: {
+  units: UnitSection[]
+  levelCode?: string
+}) {
   // Kartu popover: satu terbuka sekaligus. closingId menahan kartu tetap
   // ter-render selama animasi keluar (pop-out) sebelum unmount.
   const [openLessonId, setOpenLessonId] = useState<string | null>(null)
@@ -368,6 +379,7 @@ export default function JourneyPath({ units }: { units: UnitSection[] }) {
           // horizontal (tujuan aslinya: cegah zigzag bikin scroll samping).
           <section key={unit.id} className="flex flex-col items-center gap-0 overflow-x-clip">
             <UnitBanner
+              levelCode={levelCode}
               order={unit.order}
               title={unit.title}
               done={unit.lessons.filter((l) => l.status === 'completed').length}
