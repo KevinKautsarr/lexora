@@ -35,8 +35,8 @@ function cardClass(
   isSelected: boolean,
 ) {
   if (isMatched)  return `${BASE} invisible pointer-events-none`
-  if (isSuccess)  return `${BASE} border-green-600 bg-green-500/10 text-success border-b-2 translate-y-[2px]`
-  if (isWrong)    return `${BASE} border-red-500 bg-red-500/10 text-danger border-b-2 translate-y-[2px] animate-shake`
+  if (isSuccess)  return `${BASE} border-success bg-success/10 text-success border-b-2 translate-y-[2px]`
+  if (isWrong)    return `${BASE} border-danger bg-danger/10 text-danger border-b-2 translate-y-[2px] animate-shake`
   if (isSelected) return `${BASE} border-brand-500 bg-brand-500/10 text-brand-700 border-b-2 translate-y-[2px]`
   return `${BASE} border-zinc-700 bg-zinc-800 text-zinc-100 hover:border-brand-500/60 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 cursor-pointer`
 }
@@ -137,7 +137,7 @@ export default function MatchSimulation() {
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-3 py-1 font-mono text-sm font-black tabular-nums border transition ${
             timeLeft <= 10
-              ? 'bg-red-500/20 text-danger border-red-500 animate-pulse'
+              ? 'bg-danger/20 text-danger border-danger animate-pulse'
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
           }`}
         >
@@ -151,9 +151,9 @@ export default function MatchSimulation() {
         <div
           className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${
             timeLeft <= 10
-              ? 'bg-gradient-to-r from-red-500 to-rose-600 animate-pulse'
+              ? 'bg-danger animate-pulse'
               : timeLeft <= 25
-              ? 'bg-gradient-to-r from-amber-400 to-amber-500'
+              ? 'bg-xp-400'
               : 'bg-gradient-to-r from-brand-400 to-brand-500'
           }`}
           style={{ width: `${(timeLeft / GAME_DURATION) * 100}%` }}
@@ -164,7 +164,7 @@ export default function MatchSimulation() {
         /* Result screen */
         <div className="flex flex-col items-center gap-4 py-4 text-center">
           <div className={`flex h-14 w-14 items-center justify-center rounded-full text-2xl ${
-            allMatched ? 'bg-brand-500/20' : 'bg-red-500/20'
+            allMatched ? 'bg-brand-500/20' : 'bg-danger/20'
           }`}>
             {allMatched ? <PartyPopper size={22} className="text-brand-text" aria-hidden /> : <Clock size={22} className="text-danger" aria-hidden />}
           </div>

@@ -31,25 +31,16 @@ export default function MobilePathMock() {
         <span className="text-xs font-black text-brand-text uppercase tracking-widest">
           UNIT 1
         </span>
-        <div className="flex items-center gap-1 rounded-full bg-zinc-900 px-2 py-0.5 font-mono text-xs font-bold text-xp-400">
-          <Star size={10} className="fill-xp-400 text-xp-400" />
+        <div className="flex items-center gap-1 rounded-full bg-zinc-900 px-2 py-0.5 text-xs font-bold tabular-nums text-xp-700">
+          <Star size={10} className="fill-xp-500 text-xp-500" />
           <span>160 XP</span>
         </div>
       </div>
 
       {/* Unit Banner — matches real UnitBanner */}
-      <div className="relative mb-3 flex w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2.5 text-center shadow-sm">
-        <div
-          className="absolute inset-0 opacity-15"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 50%, #fff 0%, transparent 55%), radial-gradient(circle at 80% 50%, #fff 0%, transparent 55%)',
-          }}
-        />
-        <div className="relative">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-100">Section 1</p>
-          <p className="mt-0.5 text-sm font-extrabold text-white">Kehidupan Sehari-hari</p>
-        </div>
+      <div className="mb-3 w-full rounded-2xl border-b-4 border-brand-lip bg-brand-600 px-4 py-2.5 text-on-brand shadow-sm">
+        <p className="font-display text-base font-extrabold leading-snug">Kehidupan Sehari-hari</p>
+        <p className="mt-0.5 text-xs font-semibold tabular-nums">A1 · Unit 3 · 1/3 lesson</p>
       </div>
 
       {/* Journey Nodes — zigzag with PNG badges */}
@@ -82,7 +73,7 @@ export default function MobilePathMock() {
                   />
                   {/* Active indicator badge */}
                   {isActive && (
-                    <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-xs font-black animate-pulse">
+                    <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-streak text-xs font-black text-on-streak">
                       !
                     </span>
                   )}

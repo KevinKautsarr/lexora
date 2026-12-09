@@ -57,8 +57,8 @@ export default function AchievementMock({ totalBadges }: { totalBadges: number }
       </div>
 
       {/* Floating count badge */}
-      <div className="absolute -top-3 -right-3 flex items-center gap-1 rounded-xl bg-brand-600 px-2.5 py-1 shadow-md shadow-brand-900/20">
-        <span className="text-xs font-black text-white uppercase tracking-wider">{totalBadges} Badge</span>
+      <div className="absolute -top-3 -right-3 flex items-center gap-1 rounded-xl border-b-2 border-brand-lip bg-brand-600 px-2.5 py-1 shadow-md">
+        <span className="text-xs font-black text-on-brand">{totalBadges} lencana</span>
       </div>
     </div>
   )

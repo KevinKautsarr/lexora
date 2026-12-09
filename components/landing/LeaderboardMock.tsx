@@ -31,7 +31,7 @@ function RankBadge({ rank }: { rank: number }) {
     )
   if (rank === 3)
     return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-warning">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-xp-100 text-xp-800">
         <Medal size={14} aria-label="Peringkat 3" />
       </span>
     )
@@ -52,22 +52,22 @@ const PODIUM_CFG: Record<PodiumRank, {
   1: {
     height: 'h-20', borderColor: 'border-xp-400/60',
     bgColor: 'bg-gradient-to-b from-xp-100 to-xp-50',
-    avatarBg: 'bg-xp-200 border-xp-400 text-xp-700',
-    numBg: 'bg-xp-500 text-white', order: 'order-2',
+    avatarBg: 'bg-xp-200 border-xp-400 text-xp-800',
+    numBg: 'bg-xp-500 text-on-xp', order: 'order-2',
     icon: <Crown size={14} className="text-xp-600 animate-pulse" />,
   },
   2: {
     height: 'h-14', borderColor: 'border-zinc-600/60',
     bgColor: 'bg-gradient-to-b from-zinc-800 to-zinc-900',
     avatarBg: 'bg-zinc-700 border-zinc-600 text-zinc-100',
-    numBg: 'bg-zinc-500 text-white', order: 'order-1',
+    numBg: 'bg-zinc-500 text-zinc-950', order: 'order-1',
     icon: null,
   },
   3: {
-    height: 'h-10', borderColor: 'border-amber-300/50',
-    bgColor: 'bg-gradient-to-b from-amber-100 to-amber-50',
-    avatarBg: 'bg-amber-100 border-amber-300 text-warning',
-    numBg: 'bg-amber-600 text-white', order: 'order-3',
+    height: 'h-10', borderColor: 'border-warning/30',
+    bgColor: 'bg-warning/10',
+    avatarBg: 'bg-warning/10 border-warning/40 text-warning',
+    numBg: 'bg-warning text-on-warning', order: 'order-3',
     icon: null,
   },
 }

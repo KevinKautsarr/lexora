@@ -155,6 +155,7 @@
     --color-xp-200: #4a3d18;
     --color-xp-600: #e0b04a;
     --color-xp-700: #cf9a32;
+    --color-xp-800: #e8c46a;
   }
 }
 
@@ -197,6 +198,7 @@
   --color-xp-200: #4a3d18;
   --color-xp-600: #e0b04a;
   --color-xp-700: #cf9a32;
+  --color-xp-800: #e8c46a;
 }
 
 body {

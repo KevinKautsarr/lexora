@@ -223,8 +223,8 @@ export default async function Home() {
 
             {/* Content right */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start order-1 lg:order-2">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/10 text-streak border border-orange-500/20 mb-5">
-                <Flame size={24} className="fill-orange-500/20" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-streak/10 text-streak border border-streak/20 mb-5">
+                <Flame size={24} className="fill-streak/20" />
               </div>
               <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
                 Bangun Kebiasaan Belajar Harianmu
@@ -318,7 +318,7 @@ export default async function Home() {
             {/* Content right */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start order-1 lg:order-2">
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-warning border border-amber-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-xp-400/10 text-warning border border-xp-400/20">
                   <Medal size={24} />
                 </div>
                 <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-xs font-black text-warning tracking-wider">SISTEM PENCAPAIAN</span>
@@ -363,8 +363,8 @@ export default async function Home() {
             {/* Content left */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-500/10 text-warning border border-yellow-500/20">
-                  <Trophy size={24} className="fill-yellow-500/10" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-xp-400/10 text-warning border border-xp-400/20">
+                  <Trophy size={24} className="fill-xp-400/10" />
                 </div>
                 <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-xs font-black text-warning tracking-wider">LIGA MINGGUAN</span>
               </div>

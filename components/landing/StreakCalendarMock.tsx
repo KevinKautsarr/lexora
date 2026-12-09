@@ -19,7 +19,7 @@ const MAX_FREEZES = 3
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
 const FreezeIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-sky-400" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-freeze" aria-hidden="true">
     <path d="M12 2C12 2 6 8.5 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8.5 12 2 12 2Z" />
   </svg>
 )
@@ -87,13 +87,13 @@ export default function StreakCalendarMock() {
       {/* Header */}
       <div className="mb-4 flex items-center justify-between border-b border-zinc-700/50 pb-3">
         <div className="flex items-center gap-2">
-          <Flame className="text-streak fill-orange-500 animate-pulse" size={20} />
+          <Flame className="text-streak fill-streak animate-pulse" size={20} />
           <div>
             <p className="text-sm font-black text-zinc-100">14 Hari Streak!</p>
-            <p className="text-xs text-zinc-400">Target Harian Tercapai</p>
+            <p className="text-xs text-zinc-300">Target Harian Tercapai</p>
           </div>
         </div>
-        <div className="rounded-lg bg-orange-500/10 px-2.5 py-1 text-xs font-bold text-streak">
+        <div className="rounded-lg bg-streak/10 px-2.5 py-1 text-xs font-bold text-zinc-100">
           Super Konsisten
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function StreakCalendarMock() {
       {/* Streak Freeze indicator */}
       <div className="mb-4">
         <div className="flex items-center gap-3 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-3">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-sky-500/10">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-freeze/10">
             <FreezeIcon />
           </div>
           <div className="min-w-0 flex-1">
@@ -113,13 +113,13 @@ export default function StreakCalendarMock() {
                 {Array.from({ length: MAX_FREEZES }).map((_, i) => (
                   <span
                     key={i}
-                    className={`h-1.5 w-1.5 rounded-full ${i < MOCK_FREEZES ? 'bg-sky-500' : 'bg-zinc-700'}`}
+                    className={`h-1.5 w-1.5 rounded-full ${i < MOCK_FREEZES ? 'bg-freeze' : 'bg-zinc-700'}`}
                   />
                 ))}
               </div>
             </div>
             <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mt-0.5">
-              Streak Freeze
+              Pembeku Streak
             </p>
           </div>
         </div>
@@ -146,11 +146,7 @@ export default function StreakCalendarMock() {
                   return (
                     <div
                       key={sIdx}
-                      className={`absolute top-1/2 h-8 -translate-y-1/2 rounded-full z-0 ${
-                        isCapsule
-                          ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 shadow-lg shadow-orange-600/15'
-                          : 'bg-orange-500 shadow-md shadow-orange-600/20'
-                      }`}
+                      className={`absolute top-1/2 h-8 -translate-y-1/2 rounded-full z-0 bg-streak`}
                       style={{
                         left: isCapsule
                           ? `calc(${leftPct}% + 3px)`
@@ -167,7 +163,7 @@ export default function StreakCalendarMock() {
                   return (
                     <div key={cIdx} className="relative z-10 flex items-center justify-center aspect-square select-none">
                       <span className={`text-xs font-black tabular-nums ${
-                        cell.isActive ? 'text-zinc-950 scale-105' : 'text-zinc-400'
+                        cell.isActive ? 'text-on-streak' : 'text-zinc-400'
                       }`}>
                         {cell.displayLabel}
                       </span>
@@ -183,12 +179,12 @@ export default function StreakCalendarMock() {
       {/* Stats row */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex items-center gap-2.5 rounded-2xl border border-zinc-700/40 bg-zinc-900/30 p-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-xp-400/10 text-xp-400">
+          <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-xp-400/10 text-xp-700">
             <Trophy size={14} />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Level Aktif</p>
-            <p className="text-xs font-black text-zinc-200">Tingkat 1</p>
+            <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Tingkat Aktif</p>
+            <p className="text-xs font-black text-zinc-200">A1 · Pemula</p>
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-zinc-700/40 bg-zinc-900/30 p-2.5">
