@@ -100,14 +100,14 @@ export default function StreakCalendarMock() {
 
       {/* Streak Freeze indicator */}
       <div className="mb-4">
-        <div className="flex items-center gap-3 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-3">
+        <div className="flex items-center gap-3 rounded-2xl bg-freeze/10 p-3">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-freeze/10">
             <FreezeIcon />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-1.5">
               <p className="text-base font-black text-zinc-100 leading-none tabular-nums">
-                {MOCK_FREEZES}<span className="text-zinc-500">/{MAX_FREEZES}</span>
+                {MOCK_FREEZES}<span className="text-zinc-300">/{MAX_FREEZES}</span>
               </p>
               <div className="flex gap-1" aria-hidden="true">
                 {Array.from({ length: MAX_FREEZES }).map((_, i) => (
@@ -118,7 +118,7 @@ export default function StreakCalendarMock() {
                 ))}
               </div>
             </div>
-            <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mt-0.5">
+            <p className="mt-0.5 text-xs font-bold text-zinc-100">
               Pembeku Streak
             </p>
           </div>
@@ -126,9 +126,9 @@ export default function StreakCalendarMock() {
       </div>
 
       {/* Calendar grid */}
-      <div className="rounded-3xl border border-zinc-700 bg-zinc-900/40 p-4 shadow-inner mb-4">
+      <div className="mb-4 pt-1">
         {/* Weekday headers */}
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-400 mb-2">
+        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-300 mb-2">
           {WEEKDAYS.map((d) => <div key={d} className="py-0.5">{d}</div>)}
         </div>
 

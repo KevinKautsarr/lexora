@@ -11,17 +11,11 @@ import LandingFaq from '@/components/landing/LandingFaq'
 import { totalAchievementCount } from '@/lib/achievements'
 
 import {
-  BookOpen,
   Bike,
   Briefcase,
   GraduationCap,
   Microscope,
   Sprout,
-  Flame,
-  Trophy,
-  Smartphone,
-  Medal,
-  Zap,
   ChevronRight,
   ShieldCheck,
   CheckCircle2,
@@ -74,18 +68,12 @@ export default async function Home() {
 
             {/* Content right column */}
             <div className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 flex flex-col justify-center items-center lg:items-start">
-              {/* Promo Badge */}
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3.5 py-1.5 text-xs font-black text-brand-text border border-brand-500/20 mb-6">
-                <Zap size={14} className="fill-brand-600 text-brand-text" />
-                <span>100% GRATIS & TANPA IKLAN</span>
-              </div>
-
-              <h1 className="text-4xl font-black tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl leading-[1.1] max-w-2xl">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-5xl lg:text-6xl leading-[1.1] max-w-2xl">
                 Cara gratis, seru, dan efektif untuk belajar kosakata Bahasa Inggris!
               </h1>
               
               <p className="mt-6 text-base md:text-lg text-zinc-300 max-w-xl leading-relaxed">
-                Tingkatkan perbendaharaan kata kamu lewat metode terstruktur, gamifikasi menyenangkan, dan latihan praktis yang membuat belajar menjadi kebiasaan harian.
+                Tingkatkan perbendaharaan kata kamu lewat metode terstruktur, gamifikasi menyenangkan, dan latihan praktis yang membuat belajar menjadi kebiasaan harian. Gratis dan tanpa iklan.
               </p>
 
               {/* Action Buttons */}
@@ -111,55 +99,25 @@ export default async function Home() {
         </div>
       </header>
 
-      {/* Categories Banner — Marquee Ticker */}
-      <section className="bg-zinc-800/50 py-6 border-b border-zinc-700/30 overflow-hidden">
-        <style>{`
-          @keyframes marquee {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .marquee-track {
-            animation: marquee 28s linear infinite;
-            will-change: transform;
-          }
-          .marquee-track:hover {
-            animation-play-state: paused;
-          }
-        `}</style>
-
-        <p className="text-center text-xs font-black text-zinc-400 uppercase tracking-widest mb-4">
-          JELAJAHI TINGKATAN KOSAKATA (CEFR)
-        </p>
-
-        {/* Fade mask kiri-kanan */}
-        <div className="relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10 bg-gradient-to-r from-zinc-800/50 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 z-10 bg-gradient-to-l from-zinc-800/50 to-transparent" />
-
-          <div className="flex overflow-hidden">
-            <div className="marquee-track flex shrink-0 gap-3.5 px-2">
-              {/* Set asli */}
-              {topics.map((topic, i) => (
-                <div
-                  key={`a-${i}`}
-                  className="flex shrink-0 items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-900/40 px-4 py-2.5 text-sm font-bold text-zinc-200 whitespace-nowrap hover:bg-zinc-800 hover:border-brand-500 transition-colors cursor-default"
-                >
-                  <topic.icon size={16} className="shrink-0 text-brand-text" aria-hidden />
-                  <span>{topic.name}</span>
-                </div>
-              ))}
-              {/* Duplikat untuk seamless loop */}
-              {topics.map((topic, i) => (
-                <div
-                  key={`b-${i}`}
-                  className="flex shrink-0 items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-900/40 px-4 py-2.5 text-sm font-bold text-zinc-200 whitespace-nowrap hover:bg-zinc-800 hover:border-brand-500 transition-colors cursor-default"
-                >
-                  <topic.icon size={16} className="shrink-0 text-brand-text" aria-hidden />
-                  <span>{topic.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Tangga CEFR — daftar statis berurutan (bukan marquee berjalan):
+          urutan tingkat adalah informasinya, jadi harus bisa dibaca sekali
+          pandang dan tidak bergerak sendiri. */}
+      <section aria-labelledby="cefr-heading" className="border-b border-zinc-700/30 bg-zinc-800/50 py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="cefr-heading" className="text-center font-display text-lg font-extrabold text-zinc-100">
+            Lima tingkat kosakata, dari A1 sampai C1
+          </h2>
+          <ol className="mt-5 flex flex-wrap justify-center gap-2.5">
+            {topics.map((topic) => (
+              <li
+                key={topic.name}
+                className="flex items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-900/40 px-4 py-2.5 text-sm font-bold text-zinc-200"
+              >
+                <topic.icon size={16} className="shrink-0 text-brand-text" aria-hidden />
+                {topic.name}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -171,13 +129,10 @@ export default async function Home() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Content left */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-500 border border-brand-500/20 mb-5">
-                <BookOpen size={24} />
-              </div>
-              <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
                 Belajar Aktif dengan Mode Cocok Kata
               </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg">
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
                 Menghafal kosakata secara pasif sangat membosankan dan cepat lupa. Latih kecepatan berpikir kamu dengan mencocokkan kata Bahasa Inggris dan artinya secara cepat di bawah tekanan waktu!
               </p>
               
@@ -223,13 +178,10 @@ export default async function Home() {
 
             {/* Content right */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start order-1 lg:order-2">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-streak/10 text-streak border border-streak/20 mb-5">
-                <Flame size={24} className="fill-streak/20" />
-              </div>
-              <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
                 Bangun Kebiasaan Belajar Harianmu
               </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg">
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
                 Setiap hari kamu menyelesaikan minimal satu pelajaran, kamu akan menjaga api streak harian tetap menyala. Sistem streak memotivasimu untuk tetap konsisten, sehingga hasil belajar lebih maksimal.
               </p>
 
@@ -265,13 +217,10 @@ export default async function Home() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Content left */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-500 border border-brand-500/20 mb-5">
-                <Smartphone size={24} />
-              </div>
-              <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
                 Belajar di Mana Saja, Kapan Saja
               </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg">
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
                 Tidak ada batasan perangkat. Baik kamu menggunakan laptop di meja kerja, tablet di ruang tamu, maupun smartphone saat berada di transportasi umum, Lexora selalu memberikan pengalaman belajar yang mulus.
               </p>
 
@@ -317,16 +266,10 @@ export default async function Home() {
 
             {/* Content right */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start order-1 lg:order-2">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-xp-400/10 text-warning border border-xp-400/20">
-                  <Medal size={24} />
-                </div>
-                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-xs font-black text-warning tracking-wider">SISTEM PENCAPAIAN</span>
-              </div>
-              <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
-                {totalBadges} Badge Menantimu
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
+                {totalBadges} Lencana Menantimu
               </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg">
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
                 Setiap streak, lesson, XP, gems, dan kemenangan liga yang kamu kumpulkan otomatis terekam jadi pencapaian. Lihat progresmu kapan saja di halaman profil — tanpa perlu menunggu apa pun.
               </p>
 
@@ -362,16 +305,10 @@ export default async function Home() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Content left */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-xp-400/10 text-warning border border-xp-400/20">
-                  <Trophy size={24} className="fill-xp-400/10" />
-                </div>
-                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-xs font-black text-warning tracking-wider">LIGA MINGGUAN</span>
-              </div>
-              <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
-                Papan Peringkat Global
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
+                Liga Mingguan: dari Perunggu ke Emas
               </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg">
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
                 Kumpulkan XP dari setiap pelajaran yang kamu selesaikan dan lihat posisimu di papan peringkat global. Bersaing di divisi Perunggu, Perak, dan Emas — naik divisi tiap minggu kalau kamu masuk 3 besar!
               </p>
 
@@ -413,7 +350,7 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center mb-12">
             <Mascot pose="thinking" size={90} className="mb-3 animate-float-slow" />
-            <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl">
               Pertanyaan yang Sering Diajukan
             </h2>
             <p className="mt-4 text-xs md:text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
@@ -430,7 +367,7 @@ export default async function Home() {
         <div className="absolute inset-x-0 bottom-0 top-1/2 bg-brand-900/10 pointer-events-none"></div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center relative z-10 flex flex-col items-center">
-          <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-5xl leading-tight">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-5xl leading-tight">
             Mulai Kuasai Bahasa Inggris Bersama Lexora
           </h2>
           <p className="mt-4 text-sm md:text-base text-zinc-400 max-w-lg leading-relaxed">
