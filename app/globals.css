@@ -215,7 +215,7 @@ summary {
 /* Bounce lembut untuk node lesson yang sedang ditempuh (Journey). Naik-turun
    8px, ease-in-out — cukup untuk mengundang klik tanpa meluber & menabrak
    elemen sekitar. Dihormati oleh blok prefers-reduced-motion di bawah. */
-@keyframes node-bounce {
+@keyframes node-float {
   0%,
   100% {
     transform: translateY(0);
@@ -224,8 +224,8 @@ summary {
     transform: translateY(-8px);
   }
 }
-.animate-node-bounce {
-  animation: node-bounce 1.6s ease-in-out infinite;
+.animate-node-float {
+  animation: node-float 1.6s ease-in-out infinite;
 }
 
 /* Cincin "radar" di sekeliling node lesson aktif — melebar & memudar,
@@ -244,7 +244,7 @@ summary {
   animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* Kartu popover node Journey — masuk dengan spring kecil (overshoot) dari
+/* Kartu popover node Journey — masuk dengan ease-out eksponensial dari
    arah node, keluar cepat memudar. Centering (-50%) ikut di keyframe karena
    transform animasi menimpa transform utility. */
 @keyframes journey-card-in {
@@ -268,7 +268,7 @@ summary {
   }
 }
 .journey-card-in {
-  animation: journey-card-in 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: journey-card-in 220ms cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 .journey-card-out {
   animation: journey-card-out 150ms ease-in both;
@@ -291,7 +291,7 @@ summary {
   100% { transform: scale(1); }
 }
 .animate-success-pop {
-  animation: success-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: success-pop 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 @keyframes pulse-red {
   0%, 100% { opacity: 1; border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
@@ -350,19 +350,19 @@ summary {
 }
 
 /* Floating animation for landing page elements */
-@keyframes bounce-slow {
+@keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-8px) rotate(5deg); }
 }
-@keyframes bounce-slower {
+@keyframes float-slower {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-12px) rotate(-5deg); }
 }
-.animate-bounce-slow {
-  animation: bounce-slow 3.2s ease-in-out infinite;
+.animate-float-slow {
+  animation: float-slow 3.2s ease-in-out infinite;
 }
-.animate-bounce-slower {
-  animation: bounce-slower 4s ease-in-out infinite;
+.animate-float-slower {
+  animation: float-slower 4s ease-in-out infinite;
 }
 
 /* Tailwind v4 preflight mengembalikan cursor tombol ke default; kembalikan

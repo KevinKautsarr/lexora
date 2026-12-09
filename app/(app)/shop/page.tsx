@@ -132,8 +132,8 @@ export default async function ShopPage() {
           aria-labelledby="booster-heading"
           className="flex flex-col rounded-3xl border border-zinc-700/60 bg-zinc-800/40 p-5"
         >
-          <div className="relative mb-4 flex h-28 items-center justify-center rounded-2xl border border-purple-500/20 bg-gradient-to-b from-purple-500/15 to-purple-500/5">
-            <div className="relative h-16 w-16 select-none drop-shadow-[0_6px_16px_rgba(139,92,246,0.4)]">
+          <div className="relative mb-4 flex h-28 items-center justify-center rounded-2xl border border-booster/25 bg-booster/10">
+            <div className="relative h-16 w-16 select-none drop-shadow-[0_6px_12px_rgba(0,0,0,0.25)]">
               <Image
                 src="/icons-flat/128/booster-potion-2x.png"
                 alt=""
@@ -142,7 +142,7 @@ export default async function ShopPage() {
                 className="object-contain"
               />
             </div>
-            <span className="absolute left-2.5 top-2.5 rounded-full border border-purple-500/30 bg-purple-500/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-booster">
+            <span className="absolute left-2.5 top-2.5 rounded-full border border-booster/30 bg-booster/10 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-booster">
               {BOOSTER_DURATION_MINUTES} menit
             </span>
           </div>

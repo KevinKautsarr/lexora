@@ -66,7 +66,7 @@ export default function MobilePathMock() {
                 className="flex flex-col items-center"
                 style={{ transform: `translateX(${offset}px)` }}
               >
-                <div className={`relative h-14 w-14 select-none ${isActive ? 'animate-node-bounce' : ''}`}>
+                <div className={`relative h-14 w-14 select-none ${isActive ? 'animate-node-float' : ''}`}>
                   <Image
                     src={badge}
                     alt={lesson.title}

@@ -141,7 +141,7 @@ export default function MatchSimulation() {
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
           }`}
         >
-          <span className={timeLeft <= 10 ? 'animate-bounce' : ''}>⏱️</span>
+          <span className={timeLeft <= 10 ? 'animate-pulse' : ''}>⏱️</span>
           {timeLeft}s
         </div>
       </div>

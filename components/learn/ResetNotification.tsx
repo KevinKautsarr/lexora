@@ -76,7 +76,7 @@ export default function ResetNotification({
       mascot: 'trophy' as const,
       gradient: 'from-yellow-500/20 to-amber-500/10 border-yellow-500/30 shadow-yellow-500/5',
       badgeColor: 'bg-yellow-500/10 text-warning border-yellow-500/20',
-      icon: <Trophy className="text-warning animate-bounce" size={16} />,
+      icon: <Trophy className="text-warning" size={16} />,
       buttonColor: 'bg-yellow-600 hover:bg-yellow-500 shadow-yellow-950/20',
     },
     stayed: {
@@ -107,7 +107,7 @@ export default function ResetNotification({
         </button>
 
         <div className="flex flex-col items-center text-center mt-4">
-          <div className="relative mb-6 select-none animate-bounce-slow">
+          <div className="relative mb-6 select-none animate-float-slow">
             <div className="absolute -inset-2 rounded-full bg-zinc-800/50 blur-xl opacity-60"></div>
             <Mascot pose={config.mascot} size={110} className="relative z-10" />
           </div>

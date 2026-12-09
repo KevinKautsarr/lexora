@@ -439,7 +439,7 @@ export default function MatchMadness({
           role="timer"
           aria-label={`Sisa waktu: ${timeLeft} detik`}
         >
-          <Timer size={16} className={timeLeft <= 10 ? 'animate-bounce' : ''} aria-hidden />
+          <Timer size={16} className={timeLeft <= 10 ? 'animate-pulse text-danger' : ''} aria-hidden />
           {timeLeft}s
         </div>
       </div>

@@ -65,7 +65,7 @@ export default async function Home() {
                 </div>
 
                 {/* Floating speech bubble for Hero Mascot */}
-                <div className="absolute -top-15 -right-4 z-20 bg-zinc-800/70 rounded-2xl px-3.5 py-2 text-xs font-black text-zinc-100 shadow-lg max-w-[150px] text-pretty animate-bounce-slow backdrop-blur-sm">
+                <div className="absolute -top-15 -right-4 z-20 bg-zinc-800/70 rounded-2xl px-3.5 py-2 text-xs font-black text-zinc-100 shadow-lg max-w-[150px] text-pretty animate-float-slow backdrop-blur-sm">
                   Hi! Aku Lexi, yuk mulai belajarmu!
                   <div className="absolute left-8 bottom-[-5px] h-2.5 w-2.5 rotate-45 bg-zinc-800/70"></div>
                 </div>
@@ -412,7 +412,7 @@ export default async function Home() {
       <section id="faq" className="bg-zinc-800/20 py-20 border-t border-b border-zinc-700/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center mb-12">
-            <Mascot pose="thinking" size={90} className="mb-3 animate-bounce-slow" />
+            <Mascot pose="thinking" size={90} className="mb-3 animate-float-slow" />
             <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl">
               Pertanyaan yang Sering Diajukan
             </h2>
@@ -456,13 +456,13 @@ export default async function Home() {
 
             {/* Floating Assets around Mascot */}
             {/* Left float: key */}
-            <div className="absolute left-1/4 top-1/4 -translate-y-4 -translate-x-2 animate-bounce-slow text-warning drop-shadow-md">
+            <div className="absolute left-1/4 top-1/4 -translate-y-4 -translate-x-2 animate-float-slow text-warning drop-shadow-md">
               <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v3h3v-3h3v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
               </svg>
             </div>
             {/* Right float: treasure chest */}
-            <div className="absolute right-1/4 top-1/4 -translate-y-2 translate-x-4 animate-bounce-slower text-streak drop-shadow-md">
+            <div className="absolute right-1/4 top-1/4 -translate-y-2 translate-x-4 animate-float-slower text-streak drop-shadow-md">
               <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M20 6H4V4h16v2zm-2 3H6v8h12V9zm2-2H4v11c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V7z"/>
               </svg>

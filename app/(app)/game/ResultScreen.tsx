@@ -123,7 +123,7 @@ export default function ResultScreen({
           <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl bg-zinc-900/60 p-3 shadow-inner sm:h-36 sm:w-36 sm:p-4">
             <Mascot xp={finalXp} mood={allMatched ? 'cheer' : 'sad'} size={96} />
             {allMatched && (
-              <span className="absolute -right-2 -top-2 flex h-8 w-8 animate-bounce items-center justify-center rounded-full bg-brand-600 text-on-brand shadow-md">
+              <span className="absolute -right-2 -top-2 flex h-8 w-8 animate-float-slow items-center justify-center rounded-full bg-brand-600 text-on-brand shadow-md">
                 <PartyPopper size={16} aria-hidden />
               </span>
             )}

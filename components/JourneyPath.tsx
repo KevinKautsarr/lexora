@@ -217,7 +217,7 @@ function SingleNode({
           mengundang klik. Bounce di wrapper (translateY) supaya tidak bentrok
           dengan hover:scale-110 di node (elemen berbeda). Wrapper terpisah dari
           div terluar yang memegang translateX offset zigzag. */}
-      <div className={isActiveLessonNode ? 'animate-node-bounce' : undefined}>
+      <div className={isActiveLessonNode ? 'animate-node-float' : undefined}>
         <button
           type="button"
           onClick={onToggle}
