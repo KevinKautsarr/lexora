@@ -51,7 +51,7 @@ export default function ErrorPage({
       </div>
 
       {error.digest && (
-        <p className="mt-2 text-[10px] font-mono text-zinc-600">
+        <p className="mt-2 text-xs font-mono text-zinc-600">
           Kode error: {error.digest}
         </p>
       )}

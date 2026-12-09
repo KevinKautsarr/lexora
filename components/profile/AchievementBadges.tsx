@@ -74,12 +74,12 @@ function Badge({ a }: { a: Achievement }) {
           <p className={`text-sm font-black leading-tight ${a.earned ? 'text-zinc-100' : 'text-zinc-400'}`}>
             {a.label}
           </p>
-          <p className="mt-0.5 text-[11px] leading-tight text-zinc-500">{a.description}</p>
+          <p className="mt-0.5 text-xs leading-tight text-zinc-500">{a.description}</p>
         </div>
       </div>
 
       {a.earned ? (
-        <span className={`self-start rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wide ${c.iconBg} ${c.icon}`}>
+        <span className={`self-start rounded-full px-2 py-0.5 text-xs font-black uppercase tracking-wide ${c.iconBg} ${c.icon}`}>
           Selesai
         </span>
       ) : (
@@ -87,7 +87,7 @@ function Badge({ a }: { a: Achievement }) {
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-700/60">
             <div className={`h-full rounded-full ${c.bar} opacity-70`} style={{ width: `${pct}%` }} />
           </div>
-          <span className="mt-1 block text-[10px] font-bold tabular-nums text-zinc-500">{pct}%</span>
+          <span className="mt-1 block text-xs font-bold tabular-nums text-zinc-500">{pct}%</span>
         </div>
       )}
     </li>
@@ -117,7 +117,7 @@ export default function AchievementBadges({ categories }: { categories: Achievem
               <h3 className="text-xs font-black uppercase tracking-widest text-zinc-500">
                 {cat.title}
               </h3>
-              <span className="text-[10px] font-bold tabular-nums text-zinc-600">
+              <span className="text-xs font-bold tabular-nums text-zinc-600">
                 {catEarned}/{cat.items.length}
               </span>
             </div>

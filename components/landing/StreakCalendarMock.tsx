@@ -90,10 +90,10 @@ export default function StreakCalendarMock() {
           <Flame className="text-streak fill-orange-500 animate-pulse" size={20} />
           <div>
             <h4 className="text-sm font-black text-zinc-100">14 Hari Streak!</h4>
-            <p className="text-[10px] text-zinc-400">Target Harian Tercapai</p>
+            <p className="text-xs text-zinc-400">Target Harian Tercapai</p>
           </div>
         </div>
-        <div className="rounded-lg bg-orange-500/10 px-2.5 py-1 text-[10px] font-bold text-streak">
+        <div className="rounded-lg bg-orange-500/10 px-2.5 py-1 text-xs font-bold text-streak">
           Super Konsisten
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function StreakCalendarMock() {
                 ))}
               </div>
             </div>
-            <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider mt-0.5">
+            <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mt-0.5">
               Streak Freeze
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function StreakCalendarMock() {
       {/* Calendar grid */}
       <div className="rounded-3xl border border-zinc-700 bg-zinc-900/40 p-4 shadow-inner mb-4">
         {/* Weekday headers */}
-        <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-black text-zinc-600 mb-2">
+        <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-600 mb-2">
           {WEEKDAYS.map((d) => <div key={d} className="py-0.5">{d}</div>)}
         </div>
 
@@ -187,7 +187,7 @@ export default function StreakCalendarMock() {
             <Trophy size={14} />
           </div>
           <div>
-            <p className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider">Level Aktif</p>
+            <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Level Aktif</p>
             <p className="text-xs font-black text-zinc-200">Tingkat 1</p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function StreakCalendarMock() {
             <Award size={14} />
           </div>
           <div>
-            <p className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider">Akurasi</p>
+            <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Akurasi</p>
             <p className="text-xs font-black text-zinc-200">96.8%</p>
           </div>
         </div>

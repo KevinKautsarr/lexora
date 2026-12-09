@@ -53,7 +53,7 @@ export default function BoosterCountdown({ expiryAt, multiplier }: BoosterCountd
           className="object-contain"
         />
       </div>
-      <span className="text-[10px] font-black text-purple-300 tabular-nums">
+      <span className="text-xs font-black text-purple-300 tabular-nums">
         {multiplier}x · {timeLeft} tersisa
       </span>
     </div>

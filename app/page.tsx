@@ -122,7 +122,7 @@ export default async function Home() {
           }
         `}</style>
 
-        <p className="text-center text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-4">
+        <p className="text-center text-xs font-black text-zinc-400 uppercase tracking-widest mb-4">
           JELAJAHI TINGKATAN KOSAKATA (CEFR)
         </p>
 
@@ -316,7 +316,7 @@ export default async function Home() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-warning border border-amber-500/20">
                   <Medal size={24} />
                 </div>
-                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-[9px] font-black text-warning tracking-wider">SISTEM PENCAPAIAN</span>
+                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-xs font-black text-warning tracking-wider">SISTEM PENCAPAIAN</span>
               </div>
               <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
                 {totalBadges} Badge Menantimu
@@ -361,7 +361,7 @@ export default async function Home() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-500/10 text-warning border border-yellow-500/20">
                   <Trophy size={24} className="fill-yellow-500/10" />
                 </div>
-                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-[9px] font-black text-warning tracking-wider">LIGA MINGGUAN</span>
+                <span className="rounded-lg bg-zinc-800 border border-zinc-700/80 px-2.5 py-1 text-xs font-black text-warning tracking-wider">LIGA MINGGUAN</span>
               </div>
               <h2 className="text-3xl font-black tracking-tight text-zinc-100 sm:text-4xl leading-tight">
                 Papan Peringkat Global
@@ -474,7 +474,7 @@ export default async function Home() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-zinc-900 pb-8 mb-8">
             <div className="flex items-center gap-2">
               <span className="text-lg font-black tracking-wider text-zinc-300">LEXORA</span>
-              <span className="text-[10px] font-bold bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded text-zinc-400">
+              <span className="text-xs font-bold bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded text-zinc-400">
                 v1.0.0
               </span>
             </div>
@@ -485,7 +485,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <p>&copy; {new Date().getFullYear()} Lexora. Hak Cipta Dilindungi.</p>
             <div className="flex items-center gap-1.5 text-zinc-400 font-bold">
               <ShieldCheck size={14} className="text-brand-500" />

@@ -112,7 +112,7 @@ export default function ResetNotification({
             <Mascot pose={config.mascot} size={110} className="relative z-10" />
           </div>
 
-          <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[10px] font-black uppercase tracking-wider border mb-4 ${config.badgeColor}`}>
+          <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-black uppercase tracking-wider border mb-4 ${config.badgeColor}`}>
             {config.icon}
             <span>Divisi {getDivisionName(currentDivision)}</span>
           </div>

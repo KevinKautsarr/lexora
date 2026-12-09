@@ -176,13 +176,13 @@ export default function MatchSimulation() {
                 <span className="flex items-center gap-1 text-xl font-black text-brand-500">
                   <Zap size={16} /> +{score}
                 </span>
-                <span className="text-[10px] font-bold text-zinc-500 uppercase">XP</span>
+                <span className="text-xs font-bold text-zinc-500 uppercase">XP</span>
               </div>
               <div className="flex flex-col items-center rounded-2xl bg-zinc-900/50 px-4 py-2 border border-zinc-700">
                 <span className="flex items-center gap-1 text-xl font-black text-zinc-100">
                   <Target size={16} className="text-brand-500" /> {matchedIds.size}/{TOTAL_PAIRS}
                 </span>
-                <span className="text-[10px] font-bold text-zinc-500 uppercase">Pasangan</span>
+                <span className="text-xs font-bold text-zinc-500 uppercase">Pasangan</span>
               </div>
             </div>
           </div>
@@ -196,7 +196,7 @@ export default function MatchSimulation() {
       ) : (
         <>
           {!started && (
-            <div className="mb-3 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-[10px] font-black uppercase tracking-wider text-brand-400">
+            <div className="mb-3 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-xs font-black uppercase tracking-wider text-brand-400">
               👆 Klik kartu untuk memulai!
             </div>
           )}

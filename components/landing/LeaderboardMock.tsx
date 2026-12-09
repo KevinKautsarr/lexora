@@ -80,14 +80,14 @@ function PodiumCard({ rank, name, xpWeek }: { rank: PodiumRank; name: string; xp
       <div className={`flex h-10 w-10 items-center justify-center rounded-2xl border-2 text-sm font-black ${c.avatarBg}`}>
         {name.slice(0, 2).toUpperCase()}
       </div>
-      <p className="max-w-[70px] truncate text-center text-[11px] font-black text-zinc-700 leading-tight">
+      <p className="max-w-[70px] truncate text-center text-xs font-black text-zinc-700 leading-tight">
         {name}
       </p>
-      <p className="flex items-center gap-0.5 text-[10px] font-bold tabular-nums text-brand-600">
+      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-600">
         <Zap size={9} /> {xpWeek.toLocaleString('id-ID')}
       </p>
       <div className={`${c.height} w-full rounded-t-xl border border-b-0 ${c.borderColor} ${c.bgColor} flex items-start justify-center pt-1.5`}>
-        <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-black ${c.numBg}`}>
+        <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-black ${c.numBg}`}>
           {rank}
         </span>
       </div>
@@ -122,7 +122,7 @@ export default function LeaderboardMock() {
 
       {/* Podium top 3 */}
       <div className="rounded-3xl border border-zinc-800/80 bg-zinc-900/50 px-3 pb-2 pt-3">
-        <p className="mb-2 text-center text-[10px] font-black uppercase tracking-widest text-zinc-500">
+        <p className="mb-2 text-center text-xs font-black uppercase tracking-widest text-zinc-500">
           Posisi Teratas Minggu Ini
         </p>
         <div className="grid grid-cols-3 items-end gap-1.5">
@@ -145,7 +145,7 @@ export default function LeaderboardMock() {
             <RankBadge rank={u.rank} />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-bold text-zinc-100">{u.name}</span>
-              <span className="rounded bg-zinc-900/60 border border-zinc-800 px-1.5 py-px text-[9px] font-black text-zinc-400">
+              <span className="rounded bg-zinc-900/60 border border-zinc-800 px-1.5 py-px text-xs font-black text-zinc-400">
                 Lv {Math.floor(u.xp / 500) + 1}
               </span>
             </span>
@@ -160,7 +160,7 @@ export default function LeaderboardMock() {
       {/* Promotion zone note */}
       <div className="flex items-center gap-2 rounded-xl border border-brand-400/40 bg-brand-100/40 px-3 py-2">
         <ArrowUp size={13} className="text-brand-600 shrink-0" />
-        <p className="text-[10px] font-bold text-brand-700">
+        <p className="text-xs font-bold text-brand-700">
           Top 3 dengan XP tertinggi minggu ini naik divisi!
         </p>
       </div>

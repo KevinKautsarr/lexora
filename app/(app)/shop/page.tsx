@@ -63,7 +63,7 @@ export default async function ShopPage() {
             <h1 className="font-display text-2xl font-extrabold tracking-tight text-zinc-100">
               Toko
             </h1>
-            <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-zinc-500">
               Saldo kamu
             </p>
             <p className="text-4xl font-black leading-tight tabular-nums text-success">
@@ -101,10 +101,10 @@ export default async function ShopPage() {
         >
           <div className="relative mb-4 flex h-28 items-center justify-center rounded-2xl border border-sky-500/20 bg-gradient-to-b from-sky-500/15 to-sky-500/5">
             <Snowflake size={52} className="text-sky-400 drop-shadow-[0_6px_16px_rgba(56,189,248,0.4)]" aria-hidden />
-            <span className="absolute left-2.5 top-2.5 rounded-full border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-sky-400">
+            <span className="absolute left-2.5 top-2.5 rounded-full border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-sky-400">
               Langka
             </span>
-            <span className="absolute right-2.5 top-2.5 rounded-full border border-zinc-600/60 bg-zinc-900/70 px-2 py-0.5 text-[10px] font-black tabular-nums text-zinc-300">
+            <span className="absolute right-2.5 top-2.5 rounded-full border border-zinc-600/60 bg-zinc-900/70 px-2 py-0.5 text-xs font-black tabular-nums text-zinc-300">
               {user.streakFreezes}/{MAX_FREEZES}
             </span>
           </div>
@@ -142,7 +142,7 @@ export default async function ShopPage() {
                 className="object-contain"
               />
             </div>
-            <span className="absolute left-2.5 top-2.5 rounded-full border border-purple-500/30 bg-purple-500/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-purple-400">
+            <span className="absolute left-2.5 top-2.5 rounded-full border border-purple-500/30 bg-purple-500/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-purple-400">
               {BOOSTER_DURATION_MINUTES} menit
             </span>
           </div>

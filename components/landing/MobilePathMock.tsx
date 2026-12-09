@@ -28,10 +28,10 @@ export default function MobilePathMock() {
 
       {/* Screen Header */}
       <div className="mb-3 mt-3 flex items-center justify-between border-b border-zinc-800/80 pb-2">
-        <span className="text-[10px] font-black text-brand-500 uppercase tracking-widest">
+        <span className="text-xs font-black text-brand-500 uppercase tracking-widest">
           UNIT 1
         </span>
-        <div className="flex items-center gap-1 rounded-full bg-zinc-900 px-2 py-0.5 font-mono text-[9px] font-bold text-xp-400">
+        <div className="flex items-center gap-1 rounded-full bg-zinc-900 px-2 py-0.5 font-mono text-xs font-bold text-xp-400">
           <Star size={10} className="fill-xp-400 text-xp-400" />
           <span>160 XP</span>
         </div>
@@ -47,7 +47,7 @@ export default function MobilePathMock() {
           }}
         />
         <div className="relative">
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-100">Section 1</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-100">Section 1</p>
           <h4 className="mt-0.5 text-sm font-extrabold text-white">Kehidupan Sehari-hari</h4>
         </div>
       </div>
@@ -87,7 +87,7 @@ export default function MobilePathMock() {
                     </span>
                   )}
                 </div>
-                <span className={`mt-1 text-[9px] font-extrabold uppercase tracking-wider ${
+                <span className={`mt-1 text-xs font-extrabold uppercase tracking-wider ${
                   isActive ? 'text-brand-400' : lesson.status === 'completed' ? 'text-zinc-400' : 'text-zinc-600'
                 }`}>
                   {lesson.title}
@@ -106,7 +106,7 @@ export default function MobilePathMock() {
       {/* Floating Badge */}
       <div className="absolute bottom-6 -right-6 flex items-center gap-1.5 rounded-2xl border border-zinc-700 bg-zinc-800 p-2 shadow-lg">
         <Sparkles size={14} className="text-xp-400" />
-        <span className="text-[9px] font-extrabold text-zinc-200">Responsive UI</span>
+        <span className="text-xs font-extrabold text-zinc-200">Responsive UI</span>
       </div>
     </div>
   )

@@ -50,7 +50,7 @@ export default function GoalsHeroRing({
           <span className="font-display text-3xl font-extrabold leading-none tabular-nums text-zinc-100">
             {goalsDone}<span className="text-zinc-500">/{totalGoals}</span>
           </span>
-          <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <span className="mt-0.5 text-xs font-bold uppercase tracking-wider text-zinc-500">
             Goal
           </span>
         </div>

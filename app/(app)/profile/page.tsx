@@ -113,23 +113,23 @@ export default async function ProfilePage() {
             {cefr && (
               <div className="mb-1 shrink-0 flex flex-col items-center rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2">
                 <span className="text-xs font-black text-brand-300">{cefr.code}</span>
-                <span className="text-[9px] font-bold text-brand-500 uppercase">{cefr.name.split(' ')[0]}</span>
+                <span className="text-xs font-bold text-brand-500 uppercase">{cefr.name.split(' ')[0]}</span>
               </div>
             )}
           </div>
 
           {/* Meta info */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-wide ${divisionColor}`}>
+            <span className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-black uppercase tracking-wide ${divisionColor}`}>
               <LeagueBadge division={user.division as Division} size={16} className="shrink-0" />
               Liga {divisionLabel}
             </span>
             {user.goldWins > 0 && (
-              <span className="flex items-center gap-1 rounded-full border border-yellow-500/25 bg-yellow-500/10 px-2.5 py-1 text-[10px] font-black uppercase text-warning">
+              <span className="flex items-center gap-1 rounded-full border border-yellow-500/25 bg-yellow-500/10 px-2.5 py-1 text-xs font-black uppercase text-warning">
                 🏆 {user.goldWins}× Juara Emas
               </span>
             )}
-            <span className="ml-auto flex items-center gap-1 text-[10px] text-zinc-500">
+            <span className="ml-auto flex items-center gap-1 text-xs text-zinc-500">
               <Calendar size={10} aria-hidden />
               Bergabung {joinedAt}
             </span>
@@ -151,7 +151,7 @@ export default async function ProfilePage() {
             <dd className="text-3xl font-black tabular-nums text-streak leading-none">
               {user.streak}
             </dd>
-            <dt className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Streak</dt>
+            <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">Streak</dt>
           </div>
 
           {/* Total XP */}
@@ -162,7 +162,7 @@ export default async function ProfilePage() {
             <dd className="text-3xl font-black tabular-nums text-brand-400 leading-none">
               {user.xp.toLocaleString('id-ID')}
             </dd>
-            <dt className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Total XP</dt>
+            <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">Total XP</dt>
           </div>
 
           {/* Gems — menggantikan "Level CEFR" yang duplikat dengan badge di kartu identitas */}
@@ -173,7 +173,7 @@ export default async function ProfilePage() {
             <dd className="text-3xl font-black tabular-nums text-success leading-none">
               {user.gems.toLocaleString('id-ID')}
             </dd>
-            <dt className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Gems</dt>
+            <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">Gems</dt>
           </div>
 
           {/* Longest Streak */}
@@ -184,7 +184,7 @@ export default async function ProfilePage() {
             <dd className="text-3xl font-black tabular-nums text-purple-400 leading-none">
               {user.longestStreak}
             </dd>
-            <dt className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Streak Terbaik</dt>
+            <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">Streak Terbaik</dt>
           </div>
         </dl>
       </section>

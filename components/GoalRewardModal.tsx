@@ -94,7 +94,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
 
         {/* Goal labels */}
         <div className="relative z-10 flex flex-col gap-1.5 w-full">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-400">
             Goal Selesai! 🎯
           </p>
           <div className="flex flex-col gap-1">
@@ -155,7 +155,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
                 <p className="text-2xl font-black text-warning leading-none tabular-nums">
                   +{totalGems}
                 </p>
-                <p className="text-[11px] font-bold text-zinc-500">Gems diperoleh</p>
+                <p className="text-xs font-bold text-zinc-500">Gems diperoleh</p>
               </div>
             </div>
 
@@ -178,7 +178,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
                   <p className="text-2xl font-black text-purple-700 leading-none">
                     {boosterReward.boosterMultiplier}x EXP
                   </p>
-                  <p className="text-[11px] font-bold text-zinc-500">
+                  <p className="text-xs font-bold text-zinc-500">
                     Booster aktif {boosterReward.boosterDurationMinutes} menit
                   </p>
                 </div>

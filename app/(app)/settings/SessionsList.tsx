@@ -89,12 +89,12 @@ export default function SessionsList({
                 <p className="flex items-center gap-2 text-sm font-bold text-zinc-100">
                   <span className="truncate">{label}</span>
                   {s.isCurrent && (
-                    <span className="shrink-0 rounded-full bg-brand-500/15 border border-brand-500/30 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-brand-600">
+                    <span className="shrink-0 rounded-full bg-brand-500/15 border border-brand-500/30 px-2 py-0.5 text-xs font-black uppercase tracking-wide text-brand-600">
                       Perangkat ini
                     </span>
                   )}
                 </p>
-                <p className="truncate text-[11px] text-zinc-500">
+                <p className="truncate text-xs text-zinc-500">
                   {displayIp(s.ipAddress) ? `${displayIp(s.ipAddress)} · ` : ''}Masuk{' '}
                   {formatWhen(s.createdAt)}
                 </p>

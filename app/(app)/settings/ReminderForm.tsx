@@ -59,7 +59,7 @@ export default function ReminderForm({
         </select>
       </label>
 
-      <p className="text-[11px] leading-relaxed text-zinc-500">
+      <p className="text-xs leading-relaxed text-zinc-500">
         Pengingat muncul di dalam aplikasi saat kamu membuka Lexora setelah jam ini, kalau
         streak-mu belum aman hari itu.
       </p>

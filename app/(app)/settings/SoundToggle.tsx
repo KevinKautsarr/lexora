@@ -30,7 +30,7 @@ export default function SoundToggle() {
         </div>
         <div>
           <p className="text-sm font-bold text-zinc-100">Efek Suara</p>
-          <p className="text-[11px] text-zinc-500">
+          <p className="text-xs text-zinc-500">
             Nada saat jawaban benar, salah, menang, dan hadiah.
           </p>
         </div>

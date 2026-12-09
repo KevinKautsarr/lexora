@@ -86,22 +86,22 @@ export default async function PracticePage() {
               <div className="flex flex-col items-center gap-1 rounded-2xl bg-zinc-900/50 p-3 text-center">
                 <BookOpen size={16} className="text-brand-500" aria-hidden />
                 <dd className="text-xl font-black tabular-nums text-zinc-100">{completedLessons.length}</dd>
-                <dt className="text-[10px] font-bold text-zinc-500">Lesson Selesai</dt>
+                <dt className="text-xs font-bold text-zinc-500">Lesson Selesai</dt>
               </div>
               <div className="flex flex-col items-center gap-1 rounded-2xl bg-zinc-900/50 p-3 text-center">
                 <Dumbbell size={16} className="text-brand-500" aria-hidden />
                 <dd className="text-xl font-black tabular-nums text-zinc-100">{PRACTICE_PAIRS}</dd>
-                <dt className="text-[10px] font-bold text-zinc-500">Pasangan Kata</dt>
+                <dt className="text-xs font-bold text-zinc-500">Pasangan Kata</dt>
               </div>
               <div className="flex flex-col items-center gap-1 rounded-2xl bg-zinc-900/50 p-3 text-center">
                 <Zap size={16} className="text-xp-400" aria-hidden />
                 <dd className="text-xl font-black tabular-nums text-zinc-100">{user.xp.toLocaleString('id-ID')}</dd>
-                <dt className="text-[10px] font-bold text-zinc-500">Total XP</dt>
+                <dt className="text-xs font-bold text-zinc-500">Total XP</dt>
               </div>
               <div className="flex flex-col items-center gap-1 rounded-2xl bg-zinc-900/50 p-3 text-center">
                 <Target size={16} className="text-brand-500" aria-hidden />
                 <dd className="text-xl font-black tabular-nums text-zinc-100">{currentLevel}</dd>
-                <dt className="text-[10px] font-bold text-zinc-500">Level Lexi</dt>
+                <dt className="text-xs font-bold text-zinc-500">Level Lexi</dt>
               </div>
 
             </dl>

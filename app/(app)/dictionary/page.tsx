@@ -130,7 +130,7 @@ export default async function DictionaryPage({
                 {level.code}
               </span>
               <span
-                className={`text-[9px] font-bold tabular-nums ${
+                className={`text-xs font-bold tabular-nums ${
                   isActive ? 'text-white/85' : 'text-zinc-500'
                 }`}
               >

@@ -58,7 +58,7 @@ export default async function LessonGamePage({
           Journey
         </Link>
         <div className="text-right">
-          <p className="text-[10px] font-black uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-black uppercase tracking-widest text-brand-500">
             {lesson.unit.level.code} · {lesson.unit.level.name}
           </p>
           <p className="text-xs font-semibold text-zinc-400">{lesson.unit.title}</p>
@@ -72,7 +72,7 @@ export default async function LessonGamePage({
         <aside className="flex flex-col gap-4">
           {/* Lesson identity card */}
           <section className="rounded-3xl border border-zinc-700 bg-zinc-800/50 p-5 shadow-sm">
-            <div className="mb-3 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-brand-500">
+            <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-500">
               <Layers size={12} aria-hidden />
               {lesson.unit.level.code}
             </div>
@@ -83,12 +83,12 @@ export default async function LessonGamePage({
               <div className="flex flex-col items-center gap-1 rounded-2xl bg-zinc-900/50 p-3 text-center">
                 <BookOpen size={15} className="text-brand-500" aria-hidden />
                 <span className="text-lg font-black tabular-nums text-zinc-100">{lesson.words.length}</span>
-                <span className="text-[10px] font-bold text-zinc-500">Kata</span>
+                <span className="text-xs font-bold text-zinc-500">Kata</span>
               </div>
               <div className="flex flex-col items-center gap-1 rounded-2xl bg-zinc-900/50 p-3 text-center">
                 <Target size={15} className="text-brand-500" aria-hidden />
                 <span className="text-lg font-black tabular-nums text-zinc-100">{lesson.words.length * 2}</span>
-                <span className="text-[10px] font-bold text-zinc-500">Pasangan</span>
+                <span className="text-xs font-bold text-zinc-500">Pasangan</span>
               </div>
             </div>
           </section>
@@ -96,7 +96,7 @@ export default async function LessonGamePage({
           {/* Decorative Mascot Card */}
           <section className="hidden lg:flex flex-col items-center justify-center rounded-3xl border border-zinc-700 bg-zinc-800/50 p-6 shadow-sm min-h-[180px] gap-2 select-none">
             <Mascot pose="flexible" size={120} />
-            <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Flexible Learner</span>
+            <span className="text-xs font-black uppercase tracking-widest text-zinc-400">Flexible Learner</span>
           </section>
         </aside>
 

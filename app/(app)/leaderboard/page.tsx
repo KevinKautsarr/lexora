@@ -138,17 +138,17 @@ function PodiumCard({
       >
         {name.slice(0, 2).toUpperCase()}
       </div>
-      <p className={`max-w-[76px] truncate text-center text-[11px] font-black leading-tight ${isMe ? 'text-brand-600' : 'text-zinc-700'}`}>
+      <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-600' : 'text-zinc-700'}`}>
         {name}
-        {isMe && <span className="block text-[9px] font-bold text-brand-500">(kamu)</span>}
+        {isMe && <span className="block text-xs font-bold text-brand-500">(kamu)</span>}
       </p>
-      <p className="flex items-center gap-0.5 text-[10px] font-bold tabular-nums text-brand-600">
+      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-600">
         <Zap size={9} aria-hidden />
         {xpThisWeek.toLocaleString('id-ID')}
       </p>
       {/* Pedestal bar */}
       <div className={`${c.height} w-full rounded-t-xl border border-b-0 ${c.borderColor} ${c.bgColor} flex items-start justify-center pt-2`}>
-        <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-black ${c.numBg}`}>
+        <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-black ${c.numBg}`}>
           {rank}
         </span>
       </div>
@@ -194,18 +194,18 @@ function Row({
       ? 'border-xp-400/50 bg-xp-100/60 hover:bg-xp-100'
       : 'border-brand-400/50 bg-brand-100/60 hover:bg-brand-100'
     zoneBadge = selectedDivision === 'GOLD' ? (
-      <span className="flex items-center gap-0.5 rounded-full bg-xp-100 px-2 py-0.5 text-[9px] font-black uppercase text-xp-800 border border-xp-300">
+      <span className="flex items-center gap-0.5 rounded-full bg-xp-100 px-2 py-0.5 text-xs font-black uppercase text-xp-800 border border-xp-300">
         <Crown size={8} aria-hidden /> Juara
       </span>
     ) : (
-      <span className="flex items-center gap-0.5 rounded-full bg-brand-100 px-2 py-0.5 text-[9px] font-black uppercase text-brand-700 border border-brand-300">
+      <span className="flex items-center gap-0.5 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-black uppercase text-brand-700 border border-brand-300">
         <ArrowUp size={8} aria-hidden /> Promosi
       </span>
     )
   } else if (isDemotionZone) {
     rowClass = 'border-red-300/50 bg-red-100/60 hover:bg-red-100'
     zoneBadge = (
-      <span className="flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-black uppercase text-danger border border-red-300">
+      <span className="flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-xs font-black uppercase text-danger border border-red-300">
         <ArrowDown size={8} aria-hidden /> Degradasi
       </span>
     )
@@ -218,10 +218,10 @@ function Row({
       <span className="min-w-0 flex-1 truncate">
         <span className={`block text-sm font-bold leading-tight ${isMe ? 'text-brand-700' : 'text-zinc-100'}`}>
           {name}
-          {isMe && <span className="ml-1.5 text-[10px] font-black uppercase text-brand-500">(kamu)</span>}
+          {isMe && <span className="ml-1.5 text-xs font-black uppercase text-brand-500">(kamu)</span>}
         </span>
         <span className="flex items-center gap-1 mt-0.5 flex-wrap">
-          <span className="rounded bg-zinc-900/60 border border-zinc-800 px-1.5 py-px text-[9px] font-black text-zinc-400">
+          <span className="rounded bg-zinc-900/60 border border-zinc-800 px-1.5 py-px text-xs font-black text-zinc-400">
             Lv {levelForXp(xp)}
           </span>
           {zoneBadge}
@@ -307,12 +307,12 @@ export default async function LeaderboardPage({
           <div className="flex flex-col gap-2">
             {/* Division badge + rank chip */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider ${meta.badge}`}>
+              <span className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black uppercase tracking-wider ${meta.badge}`}>
                 {meta.icon}
                 Divisi {meta.name}
               </span>
               {me.division === selectedDivision && (
-                <span className="rounded-full bg-brand-100 border border-brand-300/60 px-2.5 py-1 text-[10px] font-black text-brand-700">
+                <span className="rounded-full bg-brand-100 border border-brand-300/60 px-2.5 py-1 text-xs font-black text-brand-700">
                   Peringkatmu #{myRank}
                 </span>
               )}
@@ -328,7 +328,7 @@ export default async function LeaderboardPage({
             {/* Countdown */}
             <div className="mt-1 flex w-max items-center gap-2 rounded-xl bg-zinc-900/50 border border-zinc-700 px-3 py-1.5">
               <Timer size={12} className="text-brand-500 shrink-0" aria-hidden />
-              <span className="text-[10px] font-black text-zinc-300 tabular-nums">
+              <span className="text-xs font-black text-zinc-300 tabular-nums">
                 Berakhir dalam&nbsp;
                 <span className="text-brand-400">{diffDays}h {diffHours}j</span>
               </span>
@@ -380,7 +380,7 @@ export default async function LeaderboardPage({
           {/* ── Podium Top 3 ──────────────────────────────────────── */}
           {topThree.length >= 1 && (
             <div className="rounded-3xl border border-zinc-800/80 bg-zinc-900/50 px-4 pb-2 pt-4">
-              <p className="mb-3 text-center text-[10px] font-black uppercase tracking-widest text-zinc-500">
+              <p className="mb-3 text-center text-xs font-black uppercase tracking-widest text-zinc-500">
                 Posisi Teratas Minggu Ini
               </p>
               <div className="grid grid-cols-3 items-end gap-2">

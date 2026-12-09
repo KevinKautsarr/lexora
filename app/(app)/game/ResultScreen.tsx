@@ -146,7 +146,7 @@ export default function ResultScreen({
                 <Zap size={28} className="text-xp-500" aria-hidden />
                 +{finalScore}
               </span>
-              <span className="mt-0.5 text-[10px] font-black uppercase tracking-wider text-zinc-500">
+              <span className="mt-0.5 text-xs font-black uppercase tracking-wider text-zinc-500">
                 XP Diperoleh
               </span>
             </>
@@ -156,7 +156,7 @@ export default function ResultScreen({
                 <Target size={28} className="text-brand-500 animate-pulse" aria-hidden />
                 {finalScore}
               </span>
-              <span className="mt-0.5 text-[10px] font-black uppercase tracking-wider text-zinc-500">
+              <span className="mt-0.5 text-xs font-black uppercase tracking-wider text-zinc-500">
                 Skor Latihan
               </span>
             </>
@@ -170,14 +170,14 @@ export default function ResultScreen({
             <dd className="text-lg font-black tabular-nums text-zinc-100">
               {correctCount}/{totalMatches}
             </dd>
-            <dt className="text-[11px] font-bold text-zinc-500">Pasangan</dt>
+            <dt className="text-xs font-bold text-zinc-500">Pasangan</dt>
           </div>
           <div className="flex flex-col items-center gap-1 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4 shadow-sm">
             <span className="text-lg" aria-hidden>
               🎯
             </span>
             <dd className="text-lg font-black tabular-nums text-zinc-100">{accuracyPct}%</dd>
-            <dt className="text-[11px] font-bold text-zinc-500">Akurasi</dt>
+            <dt className="text-xs font-bold text-zinc-500">Akurasi</dt>
           </div>
         </dl>
 
@@ -189,7 +189,7 @@ export default function ResultScreen({
               <span className="font-semibold text-brand-500">
                 Tersimpan · Total XP {submit.result.totalXp.toLocaleString('id-ID')}
                 {submit.result.completed && submit.result.xpGain < submit.result.score && (
-                  <span className="mt-0.5 block font-normal text-zinc-500 text-[11px]">
+                  <span className="mt-0.5 block font-normal text-zinc-500 text-xs">
                     Pernah selesai — XP diperoleh 25%
                   </span>
                 )}

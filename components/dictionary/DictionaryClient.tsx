@@ -85,7 +85,7 @@ export default function DictionaryClient({ units }: { units: DictionaryUnit[] })
             </button>
           )}
         </div>
-        <p aria-live="polite" className="mt-1.5 px-1 text-[11px] font-bold tabular-nums text-zinc-500">
+        <p aria-live="polite" className="mt-1.5 px-1 text-xs font-bold tabular-nums text-zinc-500">
           {totalWords.toLocaleString('id-ID')} kata{searching ? ' ditemukan' : ''}
         </p>
       </div>
@@ -143,7 +143,7 @@ export default function DictionaryClient({ units }: { units: DictionaryUnit[] })
                 <span className="min-w-0 flex-1 truncate text-sm font-black text-zinc-100">
                   {unit.title}
                 </span>
-                <span className="shrink-0 rounded-full bg-zinc-900/60 border border-zinc-700/50 px-2 py-0.5 text-[10px] font-bold tabular-nums text-zinc-400">
+                <span className="shrink-0 rounded-full bg-zinc-900/60 border border-zinc-700/50 px-2 py-0.5 text-xs font-bold tabular-nums text-zinc-400">
                   {unit.words.length} kata
                 </span>
                 <ChevronDown

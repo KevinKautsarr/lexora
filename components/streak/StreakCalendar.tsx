@@ -195,7 +195,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                 ))}
               </div>
             </div>
-            <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mt-1">
+            <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mt-1">
               Streak Freeze
             </p>
           </div>

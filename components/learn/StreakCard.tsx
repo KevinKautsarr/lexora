@@ -40,7 +40,7 @@ export default async function StreakCard() {
           <p className={`text-2xl font-black tabular-nums ${streak > 0 ? 'text-streak' : 'text-zinc-500'}`}>
             {streak} Hari
           </p>
-          <p className="text-[10px] font-semibold text-zinc-400">
+          <p className="text-xs font-semibold text-zinc-400">
             {isInDanger ? 'Belajar hari ini untuk jaga streak!' : 'Streak kamu aman hari ini!'}
           </p>
         </div>
@@ -48,7 +48,7 @@ export default async function StreakCard() {
 
       {/* Longest streak */}
       <div className="flex items-center justify-between rounded-lg bg-zinc-900/30 px-3 py-2 border border-zinc-800/50">
-        <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Rekor Terbaik</span>
+        <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Rekor Terbaik</span>
         <span className="flex items-center gap-1 text-sm font-black text-zinc-200">
           <Flame size={14} className="text-streak" aria-hidden />
           {longestStreak}

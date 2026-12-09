@@ -205,7 +205,7 @@ function SingleNode({
           (kartu popover muncul di bawah, jadi keduanya tak pernah tabrakan). */}
       {isActiveLessonNode && (
         <span
-          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 -translate-x-1/2 rounded-full border-b-2 border-brand-700 bg-brand-500 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-white shadow-md"
+          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 -translate-x-1/2 rounded-full border-b-2 border-brand-700 bg-brand-500 px-3 py-1 text-xs font-black uppercase tracking-wide text-white shadow-md"
           aria-hidden="true"
         >
           Mulai

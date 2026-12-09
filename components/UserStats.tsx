@@ -77,7 +77,7 @@ export default async function UserStats() {
           >
             {icon}
             <span className={`text-lg font-black tabular-nums ${color}`}>{value}</span>
-            <span className="text-[10px] font-semibold text-zinc-500">{label}</span>
+            <span className="text-xs font-semibold text-zinc-500">{label}</span>
           </div>
         ))}
       </div>

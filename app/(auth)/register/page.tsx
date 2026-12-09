@@ -203,7 +203,7 @@ export default function RegisterPage() {
           </button>
 
           {/* Separator OR */}
-          <div className="flex items-center gap-3 my-1 text-zinc-400 text-[10px] font-extrabold uppercase tracking-widest select-none">
+          <div className="flex items-center gap-3 my-1 text-zinc-400 text-xs font-extrabold uppercase tracking-widest select-none">
             <span className="h-px flex-1 bg-zinc-700/60" />
             ATAU
             <span className="h-px flex-1 bg-zinc-700/60" />
@@ -215,7 +215,7 @@ export default function RegisterPage() {
               type="button"
               disabled={googleLoading}
               onClick={handleGoogle}
-              className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-2xl border border-zinc-700/60 bg-zinc-950/80 hover:bg-zinc-950 transition-colors text-[10px] font-black tracking-wider text-zinc-100 hover:text-brand-600 disabled:opacity-60 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-2xl border border-zinc-700/60 bg-zinc-950/80 hover:bg-zinc-950 transition-colors text-xs font-black tracking-wider text-zinc-100 hover:text-brand-600 disabled:opacity-60 cursor-pointer"
             >
               {googleLoading ? (
                 <span

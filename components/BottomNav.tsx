@@ -22,7 +22,7 @@ function NavLink({
       aria-label={item.label}
       aria-current={active ? 'page' : undefined}
       onClick={onNavigate}
-      className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-semibold transition-colors ${
+      className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-semibold transition-colors ${
         active ? 'text-brand-600' : 'text-zinc-500 hover:text-zinc-300'
       }`}
     >
@@ -145,7 +145,7 @@ export default function BottomNav() {
               aria-haspopup="dialog"
               aria-expanded={moreOpen}
               aria-controls={sheetId}
-              className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-semibold transition-colors cursor-pointer ${
+              className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 moreOpen || overflowActive
                   ? 'text-brand-600'
                   : 'text-zinc-500 hover:text-zinc-300'

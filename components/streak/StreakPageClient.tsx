@@ -101,7 +101,7 @@ export default function StreakPageClient({
                 <Trophy size={18} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[9px] font-black text-zinc-500 uppercase tracking-wider">
+                <p className="text-xs font-black text-zinc-500 uppercase tracking-wider">
                   Level Aktif
                 </p>
                 <p className="text-sm font-black text-zinc-200">{currentLevel}</p>
@@ -114,7 +114,7 @@ export default function StreakPageClient({
                 <Award size={18} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[9px] font-black text-zinc-500 uppercase tracking-wider">
+                <p className="text-xs font-black text-zinc-500 uppercase tracking-wider">
                   Akurasi
                 </p>
                 <p className="text-sm font-black text-zinc-200">{accuracyPercent}</p>
@@ -124,7 +124,7 @@ export default function StreakPageClient({
 
           {/* Rekor Terbaik */}
           <section className="rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4 flex items-center justify-between shadow-sm transition-[transform,border-color,background-color] duration-300 hover:border-orange-500/30 hover:bg-orange-500/5 hover:-translate-y-0.5">
-            <span className="text-[10px] font-black uppercase tracking-wider text-zinc-500">
+            <span className="text-xs font-black uppercase tracking-wider text-zinc-500">
               Rekor Streak Terbaik
             </span>
             <span className="flex items-center gap-1.5 text-sm font-black text-zinc-300">
@@ -181,7 +181,7 @@ export default function StreakPageClient({
                   <span className={`min-w-0 flex-1 truncate text-sm font-bold ${isMe ? 'text-brand-700' : 'text-zinc-200'}`}>
                     {displayName}
                     {isMe && (
-                      <span className="ml-1.5 text-[10px] font-black uppercase text-brand-500">
+                      <span className="ml-1.5 text-xs font-black uppercase text-brand-500">
                         (kamu)
                       </span>
                     )}

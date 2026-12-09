@@ -21,9 +21,9 @@ export default function AchievementMock({ totalBadges }: { totalBadges: number }
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h3 className="text-sm font-black text-zinc-100 tracking-tight">Pencapaian</h3>
-          <p className="text-[10px] font-bold text-zinc-500">Progres belajarmu, terekam otomatis</p>
+          <p className="text-xs font-bold text-zinc-500">Progres belajarmu, terekam otomatis</p>
         </div>
-        <span className="rounded-full bg-brand-500/15 border border-brand-500/30 px-2.5 py-1 text-[10px] font-black text-brand-400 tabular-nums">
+        <span className="rounded-full bg-brand-500/15 border border-brand-500/30 px-2.5 py-1 text-xs font-black text-brand-400 tabular-nums">
           {totalEarned}/{totalBadges}
         </span>
       </div>
@@ -43,7 +43,7 @@ export default function AchievementMock({ totalBadges }: { totalBadges: number }
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-zinc-200">{c.label}</span>
-                  <span className="text-[10px] font-bold tabular-nums text-zinc-500">
+                  <span className="text-xs font-bold tabular-nums text-zinc-500">
                     {c.earned}/{c.total}
                   </span>
                 </div>
@@ -58,7 +58,7 @@ export default function AchievementMock({ totalBadges }: { totalBadges: number }
 
       {/* Floating count badge */}
       <div className="absolute -top-3 -right-3 flex items-center gap-1 rounded-xl bg-brand-600 px-2.5 py-1 shadow-md shadow-brand-900/20">
-        <span className="text-[9px] font-black text-white uppercase tracking-wider">{totalBadges} Badge</span>
+        <span className="text-xs font-black text-white uppercase tracking-wider">{totalBadges} Badge</span>
       </div>
     </div>
   )
