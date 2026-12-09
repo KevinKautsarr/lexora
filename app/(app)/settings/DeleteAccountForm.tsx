@@ -45,7 +45,7 @@ export default function DeleteAccountForm({
           onChange={(e) => setTyped(e.target.value)}
           placeholder={email}
           aria-label="Ketik email untuk konfirmasi hapus akun"
-          className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-danger"
+          className="min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-danger"
         />
       </label>
 
@@ -59,7 +59,7 @@ export default function DeleteAccountForm({
             autoComplete="current-password"
             placeholder="••••••••"
             aria-label="Password untuk konfirmasi hapus akun"
-            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-danger"
+            className="min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-danger"
           />
         </label>
       )}
@@ -73,7 +73,7 @@ export default function DeleteAccountForm({
       <button
         type="submit"
         disabled={!matches || pending}
-        className="self-start rounded-xl border-b-4 border-black/25 bg-danger px-5 py-2.5 text-sm font-black text-on-danger transition-[transform,background-color] hover:brightness-110 active:translate-y-0.5 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:border-b-4 disabled:active:translate-y-0 cursor-pointer"
+        className="self-start min-h-11 rounded-xl border-b-4 border-black/25 bg-danger px-5 py-2.5 text-sm font-black text-on-danger transition-[transform,background-color] hover:brightness-110 active:translate-y-0.5 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:border-b-4 disabled:active:translate-y-0 cursor-pointer"
       >
         {pending ? 'Menghapus…' : 'Hapus akun permanen'}
       </button>

@@ -116,7 +116,7 @@ export default function SessionsList({
                 autoComplete="current-password"
                 placeholder="••••••••"
                 aria-label="Password untuk konfirmasi keluar dari perangkat lain"
-                className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
+                className="min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
               />
             </label>
           )}
@@ -135,7 +135,7 @@ export default function SessionsList({
           <button
             type="submit"
             disabled={pending}
-            className="flex items-center justify-center gap-2 self-start rounded-xl border border-zinc-700 bg-zinc-800/60 px-4 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-danger/40 hover:bg-danger/8 hover:text-danger disabled:opacity-50 cursor-pointer"
+            className="flex items-center justify-center gap-2 self-start min-h-11 rounded-xl border border-zinc-700 bg-zinc-800/60 px-4 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-danger/40 hover:bg-danger/8 hover:text-danger disabled:opacity-50 cursor-pointer"
           >
             <LogOut size={16} aria-hidden />
             {pending ? 'Mengeluarkan…' : `Keluar dari ${otherCount} perangkat lain`}

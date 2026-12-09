@@ -20,7 +20,7 @@ export default function NameForm({ currentName }: { currentName: string }) {
           maxLength={50}
           autoComplete="name"
           defaultValue={currentName}
-          className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
+          className="min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
         />
       </label>
 
@@ -38,7 +38,7 @@ export default function NameForm({ currentName }: { currentName: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
+        className="self-start min-h-11 rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
       >
         {pending ? 'Menyimpan…' : 'Simpan Nama'}
       </button>

@@ -41,7 +41,7 @@ export default function SoundToggle() {
         aria-checked={!muted}
         aria-label="Aktifkan efek suara"
         onClick={toggle}
-        className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors duration-200 cursor-pointer ${
+        className={`relative h-7 w-12 shrink-0 rounded-full border before:absolute before:-inset-2 before:content-[''] transition-colors duration-200 cursor-pointer ${
           muted
             ? 'border-zinc-600 bg-zinc-700/60'
             : 'border-brand-500/50 bg-brand-500'

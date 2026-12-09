@@ -73,7 +73,7 @@ export default async function ShopPage() {
             {/* Sumber gems = ajakan bertindak, bukan catatan kaki */}
             <Link
               href="/goals"
-              className="mt-2 inline-flex items-center gap-1 rounded-lg text-xs font-bold text-brand-text transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
+              className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-lg text-xs font-bold text-brand-text transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
             >
               Dapat hingga 80 gems/hari dari Goal Harian
               <ArrowRight size={12} aria-hidden />

@@ -49,7 +49,7 @@ export default function ReminderForm({
           value={hour}
           onChange={(e) => setHour(Number(e.target.value))}
           disabled={!enabled}
-          className="w-max rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500 disabled:opacity-50"
+          className="w-max min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500 disabled:opacity-50"
         >
           {HOURS.map((h) => (
             <option key={h} value={h}>
@@ -78,7 +78,7 @@ export default function ReminderForm({
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50 cursor-pointer"
+        className="self-start min-h-11 rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50 cursor-pointer"
       >
         {pending ? 'Menyimpan…' : 'Simpan Pengingat'}
       </button>

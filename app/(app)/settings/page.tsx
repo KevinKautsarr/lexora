@@ -42,7 +42,7 @@ export default async function SettingsPage() {
         <Link
           href="/profile"
           aria-label="Kembali ke profil"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-800/50 text-zinc-400 transition-colors hover:border-brand-500/40 hover:text-brand-700"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-800/50 text-zinc-400 transition-colors hover:border-brand-500/40 hover:text-brand-700"
         >
           <ArrowLeft size={18} aria-hidden />
         </Link>

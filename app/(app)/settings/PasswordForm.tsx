@@ -41,7 +41,7 @@ export default function PasswordForm() {
           autoComplete="current-password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
-          className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
+          className="min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
         />
       </label>
 
@@ -54,7 +54,7 @@ export default function PasswordForm() {
           autoComplete="new-password"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
+          className="min-h-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-zinc-100 focus:border-brand-500"
         />
       </label>
 
@@ -72,7 +72,7 @@ export default function PasswordForm() {
       <button
         type="submit"
         disabled={loading}
-        className="self-start rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
+        className="self-start min-h-11 rounded-xl bg-brand-600 px-5 py-2 font-semibold text-on-brand transition-colors hover:bg-brand-700 disabled:opacity-50"
       >
         {loading ? 'Mengganti…' : 'Ganti Password'}
       </button>
