@@ -103,7 +103,7 @@ export default function DictionaryClient({ units }: { units: DictionaryUnit[] })
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="mt-1 rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2 text-xs font-black text-brand-500 transition-colors hover:bg-brand-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 cursor-pointer"
+            className="mt-1 rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2 text-xs font-black text-brand-text transition-colors hover:bg-brand-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 cursor-pointer"
           >
             Hapus pencarian
           </button>
@@ -180,7 +180,7 @@ export default function DictionaryClient({ units }: { units: DictionaryUnit[] })
                             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 active:scale-95 cursor-pointer ${
                               speaking
                                 ? 'border-brand-600 bg-brand-600 text-on-brand shadow-sm'
-                                : 'border-brand-500/25 bg-brand-500/10 text-brand-500 hover:bg-brand-500/20'
+                                : 'border-brand-500/25 bg-brand-500/10 text-brand-text hover:bg-brand-500/20'
                             }`}
                           >
                             <Volume2 size={17} aria-hidden />

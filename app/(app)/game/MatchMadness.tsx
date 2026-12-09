@@ -417,7 +417,7 @@ export default function MatchMadness({
 
       {!gameStarted && (
         <div 
-          className="mb-4 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-4 py-3 text-center text-xs font-black uppercase tracking-wider text-brand-400"
+          className="mb-4 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-4 py-3 text-center text-xs font-black uppercase tracking-wider text-brand-text"
           role="alert"
         >
           👆 Klik salah satu kartu untuk memulai!
@@ -448,7 +448,7 @@ export default function MatchMadness({
       </div>
 
       <p className="mt-5 text-center text-xs font-semibold text-zinc-500 bg-zinc-900/40 py-2 rounded-xl border border-zinc-800/60">
-        Cocok: <span className="font-black text-brand-500">{correctCount}</span>/{totalMatches}
+        Cocok: <span className="font-black text-brand-text">{correctCount}</span>/{totalMatches}
         {remainingInQueue > 0 && ` · ${remainingInQueue} menunggu`}
       </p>
     </div>

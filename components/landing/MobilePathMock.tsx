@@ -28,7 +28,7 @@ export default function MobilePathMock() {
 
       {/* Screen Header */}
       <div className="mb-3 mt-3 flex items-center justify-between border-b border-zinc-800/80 pb-2">
-        <span className="text-xs font-black text-brand-500 uppercase tracking-widest">
+        <span className="text-xs font-black text-brand-text uppercase tracking-widest">
           UNIT 1
         </span>
         <div className="flex items-center gap-1 rounded-full bg-zinc-900 px-2 py-0.5 font-mono text-xs font-bold text-xp-400">
@@ -88,7 +88,7 @@ export default function MobilePathMock() {
                   )}
                 </div>
                 <span className={`mt-1 text-xs font-extrabold uppercase tracking-wider ${
-                  isActive ? 'text-brand-400' : lesson.status === 'completed' ? 'text-zinc-400' : 'text-zinc-600'
+                  isActive ? 'text-brand-text' : lesson.status === 'completed' ? 'text-zinc-400' : 'text-zinc-600'
                 }`}>
                   {lesson.title}
                 </span>

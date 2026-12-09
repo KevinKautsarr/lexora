@@ -168,12 +168,12 @@ export default function MatchSimulation() {
             {allMatched ? '🎉' : '⏰'}
           </div>
           <div>
-            <p className={`text-lg font-black ${allMatched ? 'text-brand-500' : 'text-danger'}`}>
+            <p className={`text-lg font-black ${allMatched ? 'text-brand-text' : 'text-danger'}`}>
               {allMatched ? 'Luar Biasa!' : 'Waktu Habis'}
             </p>
             <div className="mt-2 flex items-center justify-center gap-3">
               <div className="flex flex-col items-center rounded-2xl bg-zinc-900/50 px-4 py-2 border border-zinc-700">
-                <span className="flex items-center gap-1 text-xl font-black text-brand-500">
+                <span className="flex items-center gap-1 text-xl font-black text-brand-text">
                   <Zap size={16} /> +{score}
                 </span>
                 <span className="text-xs font-bold text-zinc-500 uppercase">XP</span>
@@ -246,7 +246,7 @@ export default function MatchSimulation() {
 
           {/* Score footer */}
           <p className="mt-3 text-center text-xs font-semibold text-zinc-500 bg-zinc-900/40 py-1.5 rounded-xl border border-zinc-800/60">
-            Cocok: <span className="font-black text-brand-500">{matchedIds.size}</span>/{TOTAL_PAIRS}
+            Cocok: <span className="font-black text-brand-text">{matchedIds.size}</span>/{TOTAL_PAIRS}
           </p>
         </>
       )}

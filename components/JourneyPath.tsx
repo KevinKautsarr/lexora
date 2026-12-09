@@ -75,7 +75,7 @@ function NodeCard({
       </p>
 
       {isCompleted ? (
-        <p className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-brand-400">
+        <p className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-brand-text">
           {isPerfect ? '★ Skor sempurna!' : '✓ Lesson ini sudah selesai'}
         </p>
       ) : isLocked ? (

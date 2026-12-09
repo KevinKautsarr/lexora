@@ -106,7 +106,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-bold text-zinc-100">7. Kontak</h2>
             <p>
               Lihat juga{' '}
-              <Link href="/terms" className="font-semibold text-brand-500 underline hover:text-brand-400">
+              <Link href="/terms" className="font-semibold text-brand-text underline hover:text-brand-700">
                 Ketentuan Layanan
               </Link>{' '}
               kami untuk informasi selengkapnya.

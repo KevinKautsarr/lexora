@@ -75,7 +75,7 @@ export default function ScrollToggleButton() {
       className="fixed bottom-20 right-4 z-50 lg:bottom-8 lg:right-[336px]
                  flex h-12 w-12 items-center justify-center
                  rounded-2xl border border-zinc-700 bg-zinc-800/90
-                 text-brand-500 shadow-xl backdrop-blur-md
+                 text-brand-text shadow-xl backdrop-blur-md
                  transition-all hover:bg-zinc-700 active:scale-95
                  cursor-pointer focus:outline-none"
       aria-label="Scroll ke pelajaran aktif"

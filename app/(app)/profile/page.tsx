@@ -112,8 +112,8 @@ export default async function ProfilePage() {
             {/* CEFR badge */}
             {cefr && (
               <div className="mb-1 shrink-0 flex flex-col items-center rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2">
-                <span className="text-xs font-black text-brand-300">{cefr.code}</span>
-                <span className="text-xs font-bold text-brand-500 uppercase">{cefr.name.split(' ')[0]}</span>
+                <span className="text-xs font-black text-brand-text">{cefr.code}</span>
+                <span className="text-xs font-bold text-brand-text uppercase">{cefr.name.split(' ')[0]}</span>
               </div>
             )}
           </div>
@@ -159,7 +159,7 @@ export default async function ProfilePage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20">
               <Zap size={20} className="text-brand-400" aria-hidden />
             </div>
-            <dd className="text-3xl font-black tabular-nums text-brand-400 leading-none">
+            <dd className="text-3xl font-black tabular-nums text-brand-text leading-none">
               {user.xp.toLocaleString('id-ID')}
             </dd>
             <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">Total XP</dt>

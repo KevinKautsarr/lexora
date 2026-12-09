@@ -130,7 +130,7 @@ export default function ResultScreen({
           </div>
           <h2
             className={`font-display text-3xl font-extrabold tracking-tight ${
-              allMatched ? 'text-brand-500' : 'text-danger'
+              allMatched ? 'text-brand-text' : 'text-danger'
             }`}
           >
             {allMatched ? 'Luar Biasa!' : 'Waktu Habis'}
@@ -142,7 +142,7 @@ export default function ResultScreen({
         <div className="flex flex-col items-center rounded-2xl bg-zinc-900/50 px-6 py-3 border border-zinc-700/40 min-w-[140px] shadow-sm">
           {isLesson ? (
             <>
-              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-500 animate-pulse">
+              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text animate-pulse">
                 <Zap size={28} className="text-xp-500" aria-hidden />
                 +{finalScore}
               </span>
@@ -152,7 +152,7 @@ export default function ResultScreen({
             </>
           ) : (
             <>
-              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-500 animate-pulse">
+              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text animate-pulse">
                 <Target size={28} className="text-brand-500 animate-pulse" aria-hidden />
                 {finalScore}
               </span>
@@ -186,7 +186,7 @@ export default function ResultScreen({
           <p className="min-h-[1.25rem] text-xs" aria-live="polite">
             {saving && <span className="text-zinc-500 animate-pulse">Menyimpan skor...</span>}
             {submit.status === 'saved' && (
-              <span className="font-semibold text-brand-500">
+              <span className="font-semibold text-brand-text">
                 Tersimpan · Total XP {submit.result.totalXp.toLocaleString('id-ID')}
                 {submit.result.completed && submit.result.xpGain < submit.result.score && (
                   <span className="mt-0.5 block font-normal text-zinc-500 text-xs">

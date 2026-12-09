@@ -18,7 +18,7 @@ export default function NotFound() {
 
         {/* Heading */}
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-black uppercase tracking-widest text-brand-500">
+          <span className="text-xs font-black uppercase tracking-widest text-brand-text">
             Halaman Tidak Ditemukan
           </span>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-zinc-100">

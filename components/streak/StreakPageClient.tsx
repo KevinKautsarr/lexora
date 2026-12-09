@@ -181,7 +181,7 @@ export default function StreakPageClient({
                   <span className={`min-w-0 flex-1 truncate text-sm font-bold ${isMe ? 'text-brand-700' : 'text-zinc-200'}`}>
                     {displayName}
                     {isMe && (
-                      <span className="ml-1.5 text-xs font-black uppercase text-brand-500">
+                      <span className="ml-1.5 text-xs font-black uppercase text-brand-text">
                         (kamu)
                       </span>
                     )}

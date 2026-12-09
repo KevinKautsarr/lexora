@@ -58,7 +58,7 @@ export default async function LessonGamePage({
           Journey
         </Link>
         <div className="text-right">
-          <p className="text-xs font-black uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-black uppercase tracking-widest text-brand-text">
             {lesson.unit.level.code} · {lesson.unit.level.name}
           </p>
           <p className="text-xs font-semibold text-zinc-400">{lesson.unit.title}</p>
@@ -72,7 +72,7 @@ export default async function LessonGamePage({
         <aside className="flex flex-col gap-4">
           {/* Lesson identity card */}
           <section className="rounded-3xl border border-zinc-700 bg-zinc-800/50 p-5 shadow-sm">
-            <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-500">
+            <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-text">
               <Layers size={12} aria-hidden />
               {lesson.unit.level.code}
             </div>

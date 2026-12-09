@@ -255,7 +255,7 @@ export default async function LearnPage({
             }}
           />
           <div className="flex flex-col gap-2 text-center sm:text-left z-10">
-            <span className="w-max mx-auto sm:mx-0 rounded-full bg-brand-500/10 px-3 py-1 text-xs font-black uppercase tracking-wider text-brand-500">
+            <span className="w-max mx-auto sm:mx-0 rounded-full bg-brand-500/10 px-3 py-1 text-xs font-black uppercase tracking-wider text-brand-text">
               Target Berikutnya
             </span>
             <h2 className="text-xl font-black text-zinc-100">Siap Naik ke Level Selanjutnya?</h2>

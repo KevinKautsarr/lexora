@@ -140,7 +140,7 @@ function PodiumCard({
       </div>
       <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-700'}`}>
         {name}
-        {isMe && <span className="block text-xs font-bold text-brand-500">(kamu)</span>}
+        {isMe && <span className="block text-xs font-bold text-brand-text">(kamu)</span>}
       </p>
       <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-text">
         <Zap size={9} aria-hidden />
@@ -218,7 +218,7 @@ function Row({
       <span className="min-w-0 flex-1 truncate">
         <span className={`block text-sm font-bold leading-tight ${isMe ? 'text-brand-700' : 'text-zinc-100'}`}>
           {name}
-          {isMe && <span className="ml-1.5 text-xs font-black uppercase text-brand-500">(kamu)</span>}
+          {isMe && <span className="ml-1.5 text-xs font-black uppercase text-brand-text">(kamu)</span>}
         </span>
         <span className="flex items-center gap-1 mt-0.5 flex-wrap">
           <span className="rounded bg-zinc-900/60 border border-zinc-800 px-1.5 py-px text-xs font-black text-zinc-400">
@@ -330,7 +330,7 @@ export default async function LeaderboardPage({
               <Timer size={12} className="text-brand-500 shrink-0" aria-hidden />
               <span className="text-xs font-black text-zinc-300 tabular-nums">
                 Berakhir dalam&nbsp;
-                <span className="text-brand-400">{diffDays}h {diffHours}j</span>
+                <span className="text-brand-text">{diffDays}h {diffHours}j</span>
               </span>
             </div>
           </div>

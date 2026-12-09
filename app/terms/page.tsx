@@ -99,7 +99,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-bold text-zinc-100">8. Kontak</h2>
             <p>
               Ada pertanyaan seputar ketentuan ini? Lihat juga{' '}
-              <Link href="/privacy" className="font-semibold text-brand-500 underline hover:text-brand-400">
+              <Link href="/privacy" className="font-semibold text-brand-text underline hover:text-brand-700">
                 Kebijakan Privasi
               </Link>{' '}
               kami.

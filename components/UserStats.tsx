@@ -61,7 +61,7 @@ export default async function UserStats() {
       label: 'Level',
       value: levelForXp(user.xp),
       icon: <Star size={18} className="text-brand-500" aria-hidden />,
-      color: 'text-brand-500',
+      color: 'text-brand-text',
       ariaLabel: `Level ${levelForXp(user.xp)}`,
     },
   ]
