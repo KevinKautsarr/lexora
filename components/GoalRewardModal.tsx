@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { GoalReward } from '@/app/(app)/game/actions'
 import { playSfx } from '@/lib/sfx'
@@ -95,12 +96,12 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
         {/* Goal labels */}
         <div className="relative z-10 flex flex-col gap-1.5 w-full">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-warning">
-            Goal Selesai! 🎯
+            Goal Selesai!
           </p>
           <div className="flex flex-col gap-1">
             {rewards.map((r) => (
               <p key={r.goalId} className="text-xs font-bold text-zinc-300">
-                ✓ {r.label}
+                <Check size={12} className="mr-1 inline text-success" aria-hidden />{r.label}
               </p>
             ))}
           </div>
@@ -195,7 +196,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
             className="reward-fly relative z-10 w-full min-h-[52px] rounded-2xl border-b-4 border-amber-700 bg-amber-500 px-6 py-3.5 text-base font-black text-zinc-900 transition-[transform,background-color] duration-150 hover:bg-amber-400 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             style={{ animationDelay: '0.2s' }}
           >
-            Klaim Hadiah! ✨
+            Klaim Hadiah!
           </button>
         )}
       </div>

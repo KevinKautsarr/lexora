@@ -27,7 +27,7 @@ export default async function OnboardingPage() {
         <header className="text-center">
           <Mascot pose="wave" size={100} className="mx-auto mb-3" />
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-zinc-100">
-            Selamat datang{user.name ? `, ${user.name}` : ''}! 👋
+            Selamat datang{user.name ? `, ${user.name}` : ''}!
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             Dari tingkat mana kamu mau mulai belajar? Tingkat di bawah pilihanmu

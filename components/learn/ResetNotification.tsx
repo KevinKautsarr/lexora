@@ -53,7 +53,7 @@ export default function ResetNotification({
   // Visual assets configuration based on type
   const config = {
     promoted: {
-      title: 'Selamat! Kamu Naik Kelas! 🚀',
+      title: 'Selamat! Kamu Naik Kelas!',
       desc: `Hebat banget! Berkat konsistensi belajarmu minggu lalu, kamu naik ke Divisi ${getDivisionName(currentDivision)}. Terus pertahankan prestasimu!`,
       mascot: 'graduation' as const,
       gradient: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30',
@@ -62,7 +62,7 @@ export default function ResetNotification({
       buttonColor: 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-950/20',
     },
     demoted: {
-      title: 'Yah, Kamu Turun Divisi 😢',
+      title: 'Yah, Kamu Turun Divisi',
       desc: `Minggu lalu kamu kurang aktif sehingga turun ke Divisi ${getDivisionName(currentDivision)}. Jangan berkecil hati, ayo lebih giat belajar minggu ini untuk naik kembali!`,
       mascot: 'confused' as const,
       gradient: 'from-rose-500/20 to-zinc-900/10 border-rose-500/30',
@@ -71,7 +71,7 @@ export default function ResetNotification({
       buttonColor: 'bg-rose-600 hover:bg-rose-500 shadow-rose-950/20',
     },
     champion: {
-      title: 'Juara Divisi Emas! 🏆',
+      title: 'Juara Divisi Emas!',
       desc: 'Luar biasa! Kamu berhasil menjuarai dan mempertahankan posisi puncak di Divisi Emas. Kamu adalah pembelajar legendaris Lexora!',
       mascot: 'trophy' as const,
       gradient: 'from-yellow-500/20 to-amber-500/10 border-yellow-500/30 shadow-yellow-500/5',
@@ -80,7 +80,7 @@ export default function ResetNotification({
       buttonColor: 'bg-yellow-600 hover:bg-yellow-500 shadow-yellow-950/20',
     },
     stayed: {
-      title: 'Kamu Bertahan di Divisi! ⚡',
+      title: 'Kamu Bertahan di Divisi!',
       desc: `Kerja bagus! Kamu berhasil mempertahankan posisi di Divisi ${getDivisionName(currentDivision)}. Ayo tingkatkan belajarmu agar bisa naik ke tingkat berikutnya!`,
       mascot: 'wave' as const,
       gradient: 'from-brand-500/20 to-zinc-900/10 border-brand-500/30',

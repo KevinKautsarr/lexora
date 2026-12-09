@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { RotateCcw, Target, Zap } from 'lucide-react'
+import { Clock, PartyPopper, RotateCcw, Target, Zap } from 'lucide-react'
 
 interface Card {
   id: string
@@ -131,7 +131,8 @@ export default function MatchSimulation() {
       {/* Header — matches real game */}
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-base font-black text-zinc-100 flex items-center gap-1.5">
-          ⚡ Match Madness
+          <Zap size={16} className="text-brand-500" aria-hidden />
+          Match Madness
         </h3>
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-3 py-1 font-mono text-sm font-black tabular-nums border transition-all ${
@@ -165,7 +166,7 @@ export default function MatchSimulation() {
           <div className={`flex h-14 w-14 items-center justify-center rounded-full text-2xl ${
             allMatched ? 'bg-brand-500/20' : 'bg-red-500/20'
           }`}>
-            {allMatched ? '🎉' : '⏰'}
+            {allMatched ? <PartyPopper size={22} className="text-brand-text" aria-hidden /> : <Clock size={22} className="text-danger" aria-hidden />}
           </div>
           <div>
             <p className={`text-lg font-black ${allMatched ? 'text-brand-text' : 'text-danger'}`}>
@@ -197,7 +198,7 @@ export default function MatchSimulation() {
         <>
           {!started && (
             <div className="mb-3 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-xs font-black uppercase tracking-wider text-brand-text">
-              👆 Klik kartu untuk memulai!
+              Klik kartu untuk memulai!
             </div>
           )}
 

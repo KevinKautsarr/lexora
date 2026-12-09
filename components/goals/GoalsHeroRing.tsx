@@ -59,7 +59,7 @@ export default function GoalsHeroRing({
       {/* Teks + countdown */}
       <div className="min-w-0 flex-1">
         <h2 className="font-display text-xl font-extrabold tracking-tight text-zinc-100 sm:text-2xl">
-          {allDone ? 'Semua goal tuntas! 🎉' : 'Goal hari ini'}
+          {allDone ? 'Semua goal tuntas!' : 'Goal hari ini'}
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-zinc-400">
           {allDone

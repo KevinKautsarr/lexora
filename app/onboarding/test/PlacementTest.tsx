@@ -194,7 +194,7 @@ export default function PlacementTest({
         <Mascot pose="confused" size={100} className="mb-2" />
       )}
       <h1 className="text-xl font-bold text-zinc-100">
-        {result.passed ? 'Lulus! 🎉' : 'Belum lulus'}
+        {result.passed ? 'Lulus!' : 'Belum lulus'}
       </h1>
       <p className="text-4xl font-black text-zinc-100">
         {result.score}

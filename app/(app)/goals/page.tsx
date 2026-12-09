@@ -161,7 +161,7 @@ export default async function GoalsPage() {
           />
           <div className="relative">
             <h2 className="font-display text-xl font-extrabold tracking-tight text-brand-700">
-              Semua goal selesai! 🎉
+              Semua goal selesai!
             </h2>
             <p className="mt-1 text-sm font-medium text-brand-text">
               Hadiah harian sudah kamu klaim. Sampai jumpa besok!

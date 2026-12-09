@@ -1,4 +1,4 @@
-import { Flame, Zap, TrendingUp, Calendar, Settings, Gem } from 'lucide-react'
+import { Flame, Trophy, Zap, TrendingUp, Calendar, Settings, Gem } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getCurrentCefrLevel } from '@/lib/cefr'
@@ -126,7 +126,7 @@ export default async function ProfilePage() {
             </span>
             {user.goldWins > 0 && (
               <span className="flex items-center gap-1 rounded-full border border-yellow-500/25 bg-yellow-500/10 px-2.5 py-1 text-xs font-black uppercase text-warning">
-                🏆 {user.goldWins}× Juara Emas
+                <Trophy size={12} aria-hidden /> {user.goldWins}× Juara Emas
               </span>
             )}
             <span className="ml-auto flex items-center gap-1 text-xs text-zinc-500">

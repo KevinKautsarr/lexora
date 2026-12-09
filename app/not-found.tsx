@@ -22,7 +22,7 @@ export default function NotFound() {
             Halaman Tidak Ditemukan
           </span>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-zinc-100">
-            Waduh, 404! 🦖
+            Waduh, 404!
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400 text-pretty">
             Lexi sudah mencari ke mana-mana, tapi halaman yang kamu cari tidak bisa ditemukan atau telah dipindahkan.

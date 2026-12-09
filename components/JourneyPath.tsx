@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Lock } from 'lucide-react'
+import { ArrowRight, Check, Lock, Star } from 'lucide-react'
 import { MAX_LESSON_SCORE } from '@/app/(app)/game/scoring'
 
 // ---------------------------------------------------------------------------
@@ -76,7 +76,8 @@ function NodeCard({
 
       {isCompleted ? (
         <p className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-brand-text">
-          {isPerfect ? '★ Skor sempurna!' : '✓ Lesson ini sudah selesai'}
+          {isPerfect ? <Star size={12} aria-hidden /> : <Check size={12} aria-hidden />}
+          {isPerfect ? 'Skor sempurna!' : 'Lesson ini sudah selesai'}
         </p>
       ) : isLocked ? (
         <p className="mt-1 text-xs text-zinc-500">

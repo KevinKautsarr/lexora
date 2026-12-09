@@ -12,6 +12,11 @@ import { totalAchievementCount } from '@/lib/achievements'
 
 import {
   BookOpen,
+  Bike,
+  Briefcase,
+  GraduationCap,
+  Microscope,
+  Sprout,
   Flame,
   Trophy,
   Smartphone,
@@ -32,11 +37,11 @@ export default async function Home() {
 
   // Levels & Topics supported by Lexora (CEFR scale matching DB seed)
   const topics = [
-    { name: 'A1 Pemula (Salam, Keluarga, Rumah)', icon: '🌱' },
-    { name: 'A2 Dasar (Hobi, Transportasi, Belanja)', icon: '🚲' },
-    { name: 'B1 Menengah (Kerja, Teknologi, Lingkungan)', icon: '💼' },
-    { name: 'B2 Menengah Atas (Ekonomi, Bisnis, Pikiran)', icon: '🔬' },
-    { name: 'C1 Mahir (Akademik, Idiom, Politik)', icon: '🎓' },
+    { name: 'A1 Pemula (Salam, Keluarga, Rumah)', icon: Sprout },
+    { name: 'A2 Dasar (Hobi, Transportasi, Belanja)', icon: Bike },
+    { name: 'B1 Menengah (Kerja, Teknologi, Lingkungan)', icon: Briefcase },
+    { name: 'B2 Menengah Atas (Ekonomi, Bisnis, Pikiran)', icon: Microscope },
+    { name: 'C1 Mahir (Akademik, Idiom, Politik)', icon: GraduationCap },
   ]
 
   return (
@@ -61,7 +66,7 @@ export default async function Home() {
 
                 {/* Floating speech bubble for Hero Mascot */}
                 <div className="absolute -top-15 -right-4 z-20 bg-zinc-800/70 rounded-2xl px-3.5 py-2 text-xs font-black text-zinc-100 shadow-lg max-w-[150px] text-pretty animate-bounce-slow backdrop-blur-sm">
-                  Hi! Aku Lexi, yuk mulai belajarmu! 🦖
+                  Hi! Aku Lexi, yuk mulai belajarmu!
                   <div className="absolute left-8 bottom-[-5px] h-2.5 w-2.5 rotate-45 bg-zinc-800/70"></div>
                 </div>
               </div>
@@ -139,7 +144,7 @@ export default async function Home() {
                   key={`a-${i}`}
                   className="flex shrink-0 items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-900/40 px-4 py-2.5 text-sm font-bold text-zinc-200 whitespace-nowrap hover:bg-zinc-800 hover:border-brand-500 transition-colors cursor-default"
                 >
-                  <span>{topic.icon}</span>
+                  <topic.icon size={16} className="shrink-0 text-brand-text" aria-hidden />
                   <span>{topic.name}</span>
                 </div>
               ))}
@@ -149,7 +154,7 @@ export default async function Home() {
                   key={`b-${i}`}
                   className="flex shrink-0 items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-900/40 px-4 py-2.5 text-sm font-bold text-zinc-200 whitespace-nowrap hover:bg-zinc-800 hover:border-brand-500 transition-colors cursor-default"
                 >
-                  <span>{topic.icon}</span>
+                  <topic.icon size={16} className="shrink-0 text-brand-text" aria-hidden />
                   <span>{topic.name}</span>
                 </div>
               ))}
@@ -248,7 +253,7 @@ export default async function Home() {
                 <Mascot pose="streak-keeper" size={60} className="shrink-0" />
                 <div className="relative bg-zinc-800/50 rounded-2xl px-4 py-3 text-xs font-bold text-zinc-300 shadow-lg">
                   <div className="absolute left-[-6px] top-6 h-3 w-3 rotate-45 bg-zinc-800/50"></div>
-                  Jaga nyala api streak kita setiap hari agar belajarmu makin konsisten! 🔥
+                  Jaga nyala api streak kita setiap hari agar belajarmu makin konsisten!
                 </div>
               </div>
             </div>
@@ -290,7 +295,7 @@ export default async function Home() {
                 <Mascot pose="flexible" size={60} className="shrink-0" />
                 <div className="relative bg-zinc-800/50 rounded-2xl px-4 py-3 text-xs font-bold text-zinc-300 shadow-lg">
                   <div className="absolute left-[-6px] top-6 h-3 w-3 rotate-45 bg-zinc-800/50"></div>
-                  Aku akan setia menemanimu belajar lewat HP, tablet, maupun laptop kapan pun kamu mau! 📱
+                  Aku akan setia menemanimu belajar lewat HP, tablet, maupun laptop kapan pun kamu mau!
                 </div>
               </div>
             </div>
@@ -345,7 +350,7 @@ export default async function Home() {
                 <Mascot pose="trophy" size={60} className="shrink-0" />
                 <div className="relative bg-zinc-800/50 rounded-2xl px-4 py-3 text-xs font-bold text-zinc-300 shadow-lg">
                   <div className="absolute left-[-6px] top-6 h-3 w-3 rotate-45 bg-zinc-800/50"></div>
-                  Makin rajin belajar, makin banyak badge yang kamu buka! 🏅
+                  Makin rajin belajar, makin banyak badge yang kamu buka!
                 </div>
               </div>
             </div>
@@ -390,7 +395,7 @@ export default async function Home() {
                 <Mascot pose="medal" size={60} className="shrink-0" />
                 <div className="relative bg-zinc-800/50 rounded-2xl px-4 py-3 text-xs font-bold text-zinc-300 shadow-lg">
                   <div className="absolute left-[-6px] top-6 h-3 w-3 rotate-45 bg-zinc-800/50"></div>
-                  Kumpulkan XP sebanyak-banyaknya dari setiap pelajaran dan mari rebut posisi puncak papan skor! 🏆
+                  Kumpulkan XP sebanyak-banyaknya dari setiap pelajaran dan mari rebut posisi puncak papan skor!
                 </div>
               </div>
             </div>
