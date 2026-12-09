@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, BookA, Check, Lock, Star } from 'lucide-react'
+import { ArrowRight, BookA, Check, ChevronDown, Lock, Star } from 'lucide-react'
 import { MAX_LESSON_SCORE } from '@/app/(app)/game/scoring'
+import { UnitScenery } from '@/components/JourneyScenery'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -125,11 +126,14 @@ function SingleNode({
   offset,
   cardState,
   onToggle,
+  unitProgress,
 }: {
   lesson: LessonNode
   offset: number
   cardState: CardState
   onToggle: () => void
+  /** 0–1: porsi lesson unit ini yang selesai — dipakai cincin node aktif. */
+  unitProgress: number
 }) {
   // Semua node bisa diklik — node terkunci pun membuka kartu (berisi status
   // "Terkunci" + cara membukanya). Penting untuk mobile: tak ada hover di sana.
@@ -159,20 +163,22 @@ function SingleNode({
   // hanya muncul setelah unit tuntas — memberi rasa "hadiah".
 
   const isActiveLessonNode = lesson.isFrontmost && lesson.status === 'unlocked'
-  const nodeClasses = `relative block h-[72px] w-[72px] cursor-pointer select-none transition-transform duration-200 ${
+  // Hierarki ukuran: node yang harus ditekan SEKARANG paling besar (88px,
+  // bercincin progres unit); node selesai biasa lebih kecil & tenang (64px)
+  // supaya emasnya tidak mengalahkan node aktif; trophy & locked tetap 72px.
+  const isPlainCompleted =
+    lesson.status === 'completed' && !(lesson.isLastInUnit || isPerfect)
+  const size = isActiveLessonNode ? 88 : isPlainCompleted ? 64 : 72
+  const nodeClasses = `relative block cursor-pointer select-none transition-transform duration-200 ${
     isLocked ? 'opacity-90 hover:scale-105' : 'hover:scale-110'
-  } ${
-    isActiveLessonNode
-      ? 'drop-shadow-[0_0_12px_color-mix(in_oklch,var(--color-brand-500)_55%,transparent)]'
-      : ''
   }`
 
   const nodeImage = (
     <Image
       src={badge}
       alt=""
-      width={72}
-      height={72}
+      width={size}
+      height={size}
       className="h-full w-full object-contain drop-shadow-sm"
       priority={isActiveLessonNode}
     />
@@ -192,14 +198,28 @@ function SingleNode({
       }`}
       style={{ transform: `translateX(${offset}px)` }}
     >
-      {/* Cincin pulsa "radar" di sekeliling node aktif — mengundang perhatian
-          tanpa perlu teks tambahan. Berhenti otomatis untuk reduced-motion
-          lewat blok global di globals.css. */}
+      {/* Cincin progres unit di sekeliling node aktif — penanda "tekan ini"
+          yang sekaligus memberi status (berapa lesson unit ini sudah beres). */}
       {isActiveLessonNode && (
-        <span
-          className="absolute inset-0 -z-10 animate-ping-slow rounded-full bg-brand-500/30"
+        <svg
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 -rotate-90"
+          width={116}
+          height={116}
+          viewBox="0 0 116 116"
           aria-hidden="true"
-        />
+        >
+          <circle cx="58" cy="58" r="52" fill="none" strokeWidth="8" className="stroke-zinc-700" />
+          <circle
+            cx="58"
+            cy="58"
+            r="52"
+            fill="none"
+            strokeWidth="8"
+            strokeLinecap="round"
+            className="stroke-brand-500"
+            strokeDasharray={`${Math.max(unitProgress, 0.04) * 2 * Math.PI * 52} ${2 * Math.PI * 52}`}
+          />
+        </svg>
       )}
 
       {/* Chip "MULAI" mengambang di atas node aktif — penanda persisten
@@ -225,6 +245,7 @@ function SingleNode({
           aria-expanded={isOpen}
           aria-haspopup="dialog"
           className={nodeClasses}
+          style={{ width: size, height: size }}
         >
           {nodeImage}
         </button>
@@ -256,40 +277,85 @@ function ConnectorLine() {
 // UnitBanner
 // ---------------------------------------------------------------------------
 
+export type UnitState = 'done' | 'active' | 'locked'
+
 // Banner unit menempel di bawah header stats selama unit-nya masih di-scroll
 // (sticky dibatasi <section> induknya, jadi banner unit berikutnya
 // menggantikan yang lama) — seperti banner Bagian/Unit di Duolingo. Menjawab
-// "aku di mana?": tingkat, unit, judul, dan progres lesson; tombol di kanan
-// membuka Kamus. top-[4rem] di mobile = tinggi header sticky (3.5rem) + celah;
-// overflow-x-clip di section tidak membuat scroll container, jadi sticky aman.
+// "aku di mana?" + status: unit selesai tenang dengan centang, unit terkunci
+// redup dengan gembok, unit yang sedang ditempuh penuh warna. Unit selesai/
+// terkunci diciutkan; ketuk banner untuk membuka nodenya. Pembungkus sticky
+// berlatar zinc-900 + pt-2 menutup celah antara header (3.5rem) dan banner,
+// supaya konten tidak terlihat lewat di sela keduanya.
+const BANNER_TONE: Record<UnitState, string> = {
+  active: 'border-brand-lip bg-brand-600 text-on-brand',
+  done: 'border-zinc-700 bg-zinc-800 text-zinc-100',
+  locked: 'border-zinc-700/60 bg-zinc-800/50 text-zinc-400',
+}
+
 function UnitBanner({
   levelCode,
   order,
   title,
   done,
   total,
+  state,
+  collapsible,
+  expanded,
+  onToggle,
 }: {
   levelCode?: string
   order: number
   title: string
   done: number
   total: number
+  state: UnitState
+  collapsible: boolean
+  expanded: boolean
+  onToggle: () => void
 }) {
+  const meta = (
+    <>
+      <h2 className="flex items-center gap-1.5 font-display text-lg font-extrabold leading-snug text-balance">
+        {state === 'done' && <Check size={18} strokeWidth={3} className="shrink-0 text-success" aria-hidden />}
+        {state === 'locked' && <Lock size={16} className="shrink-0" aria-hidden />}
+        {title}
+      </h2>
+      <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold tabular-nums">
+        {levelCode ? `${levelCode} · ` : ''}Unit {order} · {done}/{total} lesson
+        {collapsible && (
+          <ChevronDown
+            size={14}
+            aria-hidden
+            className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
+          />
+        )}
+      </p>
+    </>
+  )
   return (
-    <div className="sticky top-[4rem] z-50 mb-2 flex w-full overflow-hidden rounded-2xl border-b-4 border-brand-lip bg-brand-600 text-on-brand shadow-sm lg:top-2">
-      <div className="min-w-0 flex-1 px-4 py-3">
-        <h2 className="text-base font-extrabold leading-snug text-balance">{title}</h2>
-        <p className="mt-0.5 text-xs font-semibold tabular-nums text-on-brand">
-          {levelCode ? `${levelCode} · ` : ''}Unit {order} · {done}/{total} lesson
-        </p>
+    <div className={`${state === 'active' || expanded ? 'sticky top-[3.5rem] lg:top-0' : ''} z-50 mb-2 w-full bg-zinc-900 pt-2`}>
+      <div className={`flex w-full overflow-hidden rounded-2xl border-b-4 shadow-sm ${BANNER_TONE[state]}`}>
+        {collapsible ? (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            className="min-w-0 flex-1 px-4 py-3 text-left transition-colors hover:bg-black/5"
+          >
+            {meta}
+          </button>
+        ) : (
+          <div className="min-w-0 flex-1 px-4 py-3">{meta}</div>
+        )}
+        <Link
+          href="/dictionary"
+          aria-label="Buka Kamus"
+          className="flex w-14 shrink-0 items-center justify-center border-l border-current/20 transition-colors hover:bg-black/5"
+        >
+          <BookA size={24} aria-hidden />
+        </Link>
       </div>
-      <Link
-        href="/dictionary"
-        aria-label="Buka Kamus"
-        className="flex w-14 shrink-0 items-center justify-center border-l border-white/25 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
-      >
-        <BookA size={24} aria-hidden />
-      </Link>
     </div>
   )
 }
@@ -310,6 +376,18 @@ export default function JourneyPath({
   const [openLessonId, setOpenLessonId] = useState<string | null>(null)
   const [closingLessonId, setClosingLessonId] = useState<string | null>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Unit selesai/terkunci diciutkan secara default — jalur tak lagi puluhan
+  // ribu piksel node yang tak bisa/tak perlu ditekan. Set ini berisi unit yang
+  // user buka manual.
+  const [openedUnits, setOpenedUnits] = useState<Set<string>>(() => new Set())
+  function toggleUnit(id: string) {
+    setOpenedUnits((cur) => {
+      const next = new Set(cur)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
 
   function closeCard() {
     setOpenLessonId((cur) => {
@@ -362,15 +440,29 @@ export default function JourneyPath({
     }
   }, [openLessonId])
 
-  // Flatten to compute global index for zigzag
-  let globalIndex = 0
+  // Indeks global awal tiap unit untuk zigzag yang menyambung antar unit —
+  // dihitung di muka (bukan dimutasi saat render) supaya urutan tetap stabil
+  // walau unit diciutkan.
+  const unitStarts = units.reduce<number[]>((acc, u, i) => {
+    acc.push(i === 0 ? 0 : acc[i - 1] + units[i - 1].lessons.length)
+    return acc
+  }, [])
 
   // pb kecil di bawah memberi ruang untuk bounce node terakhir (naik-turun 8px)
   // supaya tidak menabrak header level berikutnya.
   return (
-    <div className="flex flex-col gap-12 pb-4">
-      {units.map((unit) => {
-        const unitStartIndex = globalIndex
+    <div className="flex flex-col gap-6 pb-4">
+      {units.map((unit, unitIdx) => {
+        const doneCount = unit.lessons.filter((l) => l.status === 'completed').length
+        const state: UnitState =
+          doneCount === unit.lessons.length
+            ? 'done'
+            : unit.lessons.every((l) => l.status === 'locked')
+              ? 'locked'
+              : 'active'
+        const collapsible = state !== 'active'
+        const expanded = !collapsible || openedUnits.has(unit.id)
+        const unitProgress = unit.lessons.length ? doneCount / unit.lessons.length : 0
 
         return (
           // overflow-x-CLIP, bukan -hidden: hidden memaksa sumbu Y ikut
@@ -382,54 +474,60 @@ export default function JourneyPath({
               levelCode={levelCode}
               order={unit.order}
               title={unit.title}
-              done={unit.lessons.filter((l) => l.status === 'completed').length}
+              done={doneCount}
               total={unit.lessons.length}
+              state={state}
+              collapsible={collapsible}
+              expanded={expanded}
+              onToggle={() => toggleUnit(unit.id)}
             />
 
-            {/* Node + connector column, centered. w-full + max-w so it never
-                forces horizontal scroll on narrow phones; caps at 280px.
-                pt-10 memberi ruang untuk chip "MULAI" di atas node pertama;
-                pb memberi napas setelah node terakhir sebelum section berikutnya. */}
-            <div
-              className="flex w-full flex-col items-center pt-10 pb-4"
-              style={{ maxWidth: CONTAINER_WIDTH }}
-            >
-              {unit.lessons.map((lesson, lessonIdx) => {
-                const myOffset = getOffset(globalIndex)
-                const nextOffset =
-                  lessonIdx < unit.lessons.length - 1
-                    ? getOffset(globalIndex + 1)
-                    : null
+            {expanded && (
+              <div className="relative w-full">
+                <UnitScenery index={unitIdx} />
+                {/* Node + connector column, centered. w-full + max-w so it never
+                    forces horizontal scroll on narrow phones; caps at 280px.
+                    pt-10 memberi ruang untuk chip "MULAI" di atas node pertama. */}
+                <div
+                  className="relative mx-auto flex w-full flex-col items-center pt-10 pb-4"
+                  style={{ maxWidth: CONTAINER_WIDTH }}
+                >
+                  {unit.lessons.map((lesson, lessonIdx) => {
+                    const globalIndex = unitStarts[unitIdx] + lessonIdx
+                    const myOffset = getOffset(globalIndex)
+                    const nextOffset =
+                      lessonIdx < unit.lessons.length - 1
+                        ? getOffset(globalIndex + 1)
+                        : null
 
-                globalIndex++
+                    const cardState: CardState =
+                      openLessonId === lesson.id
+                        ? 'open'
+                        : closingLessonId === lesson.id
+                          ? 'closing'
+                          : null
 
-                const cardState: CardState =
-                  openLessonId === lesson.id
-                    ? 'open'
-                    : closingLessonId === lesson.id
-                      ? 'closing'
-                      : null
+                    return (
+                      <div key={lesson.id} className="flex w-full flex-col items-center">
+                        <SingleNode
+                          lesson={lesson}
+                          offset={myOffset}
+                          cardState={cardState}
+                          onToggle={() => toggleCard(lesson.id)}
+                          unitProgress={unitProgress}
+                        />
 
-                return (
-                  <div key={lesson.id} className="flex flex-col items-center w-full">
-                    <SingleNode
-                      lesson={lesson}
-                      offset={myOffset}
-                      cardState={cardState}
-                      onToggle={() => toggleCard(lesson.id)}
-                    />
-
-                    {/* Spacer antar node (garis penghubung dihilangkan) */}
-                    {nextOffset !== null && <ConnectorLine />}
-                  </div>
-                )
-              })}
-            </div>
+                        {/* Spacer antar node (garis penghubung dihilangkan) */}
+                        {nextOffset !== null && <ConnectorLine />}
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </section>
         )
 
-        // suppress unused variable warning — globalIndex is mutated in closure
-        void unitStartIndex
       })}
     </div>
   )

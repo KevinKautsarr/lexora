@@ -180,63 +180,48 @@ export default async function LearnPage({
 
           return (
             <section key={level.id} aria-label={`Tingkat ${level.code} — ${level.name}`}>
+              {/* Pembatas tingkat — garis + kode CEFR + nama, bukan kartu
+                  formulir. Menandai "babak baru" perjalanan di antara banner
+                  unit tanpa bersaing dengan banner itu sendiri. */}
               <header
                 aria-disabled={isLocked ? 'true' : undefined}
-                className={`mb-4 rounded-2xl border px-4 py-3 sm:px-5 sm:py-4 ${
-                  isActive
-                    ? 'border-brand-600 bg-brand-100'
-                    : isLocked
-                      ? 'border-zinc-700 bg-zinc-800/30'
-                      : 'border-zinc-800 bg-zinc-800/40'
-                }`}
+                className="mb-4 flex flex-col items-center gap-1.5 text-center"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex w-full items-center gap-3">
+                  <span className="h-px flex-1 bg-zinc-700" aria-hidden />
                   <span
-                    className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-sm font-black ${
+                    className={`flex items-center gap-1 rounded-lg px-2 py-0.5 text-sm font-black ${
                       isActive
-                        ? 'bg-brand-500 text-brand-950'
+                        ? 'bg-brand-600 text-on-brand'
                         : isLocked
-                          ? 'bg-zinc-700/60 text-zinc-400'
-                          : 'bg-zinc-700 text-zinc-200'
+                          ? 'bg-zinc-800 text-zinc-400'
+                          : 'bg-zinc-800 text-zinc-100'
                     }`}
                   >
-                    {isLocked && <Lock size={13} aria-hidden />}
+                    {isLocked && <Lock size={12} aria-hidden />}
                     {level.code}
                   </span>
                   <h2
-                    className={`text-lg font-bold ${
+                    className={`font-display text-xl font-extrabold ${
                       isLocked ? 'text-zinc-400' : 'text-zinc-100'
                     }`}
                   >
                     {level.name}
                   </h2>
-                  {isActive && (
-                    <span className="ml-auto rounded-full bg-brand-500/15 px-3 py-1 text-xs font-bold text-zinc-100">
-                      Sedang ditempuh
-                    </span>
-                  )}
-                  {isFreelyOpen && (
-                    <span className="ml-auto rounded-full bg-zinc-700/60 px-3 py-1 text-xs font-semibold text-zinc-400">
-                      Terbuka bebas
-                    </span>
-                  )}
-                  {isLocked && (
-                    <span className="ml-auto flex items-center gap-1 rounded-full bg-zinc-700/40 px-3 py-1 text-xs font-semibold text-zinc-500">
-                      <Lock size={11} aria-hidden />
-                      Terkunci
-                    </span>
-                  )}
+                  <span className="h-px flex-1 bg-zinc-700" aria-hidden />
                 </div>
-                <p
-                  className={`mt-1 hidden text-sm sm:block ${isLocked ? 'text-zinc-500' : 'text-zinc-400'}`}
-                >
+                <p className="text-xs font-semibold text-zinc-400">
+                  {isActive
+                    ? 'Sedang ditempuh'
+                    : isFreelyOpen
+                      ? 'Terbuka bebas'
+                      : isLocked
+                        ? `Selesaikan tingkat sebelumnya untuk membuka ${level.code}`
+                        : 'Selesai'}
+                </p>
+                <p className="hidden max-w-prose text-sm text-zinc-400 text-pretty sm:block">
                   {level.description}
                 </p>
-                {isLocked && (
-                  <p className="mt-2 text-xs font-medium text-zinc-500">
-                    Selesaikan tingkat sebelumnya untuk membuka {level.code}.
-                  </p>
-                )}
               </header>
 
               {/* Journey diredupkan saat level terkunci — semua node-nya locked. */}
