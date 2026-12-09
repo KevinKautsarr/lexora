@@ -4,6 +4,7 @@ import { Suspense, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Key, ShieldCheck } from 'lucide-react'
+import AuthField from '../AuthField'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
 
@@ -19,6 +20,7 @@ function ResetPasswordForm() {
 
   const [done, setDone] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [confirmError, setConfirmError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const errorRef = useRef<HTMLParagraphElement>(null)
 
@@ -30,12 +32,15 @@ function ResetPasswordForm() {
     const confirm = String(form.get('confirm') ?? '')
 
     if (newPassword !== confirm) {
-      setError('Konfirmasi password tidak sama')
-      requestAnimationFrame(() => errorRef.current?.focus())
+      setError(null)
+      setConfirmError('Konfirmasi password tidak sama')
+      const field = e.currentTarget.elements.namedItem('confirm') as HTMLInputElement | null
+      field?.focus()
       return
     }
 
     setError(null)
+    setConfirmError(null)
     setLoading(true)
     const { error } = await authClient.resetPassword({ newPassword, token })
     setLoading(false)
@@ -100,32 +105,8 @@ function ResetPasswordForm() {
       )}
 
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3.5">
-        <div className="relative flex items-center">
-          <Key className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-          <input
-            type="password"
-            name="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            aria-label="Password baru"
-            placeholder="Password baru…"
-            className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-          />
-        </div>
-        <div className="relative flex items-center">
-          <Key className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-          <input
-            type="password"
-            name="confirm"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            aria-label="Ulangi password baru"
-            placeholder="Ulangi password baru…"
-            className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-          />
-        </div>
+        <AuthField label="Password baru" icon={Key} name="password" type="password" autoComplete="new-password" placeholder="Password baru…" minLength={8} />
+        <AuthField label="Ulangi password baru" icon={Key} name="confirm" type="password" error={confirmError} onChange={() => confirmError && setConfirmError(null)} autoComplete="new-password" placeholder="Ulangi password baru…" minLength={8} />
 
         <button
           type="submit"

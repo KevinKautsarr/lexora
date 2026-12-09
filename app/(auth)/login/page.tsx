@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Mail, Key } from 'lucide-react'
+import AuthField from '../AuthField'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage, oauthErrorMessage } from '@/lib/auth-errors'
 
@@ -101,34 +102,10 @@ export default function LoginPage() {
 
         <div className="flex flex-col gap-3.5">
           {/* Email field */}
-          <div className="relative flex items-center">
-            <Mail className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-            <input
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              inputMode="email"
-              spellCheck={false}
-              aria-label="Email"
-              placeholder="email@example.com…"
-              className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-            />
-          </div>
+          <AuthField label="Email" icon={Mail} name="email" type="email" autoComplete="email" inputMode="email" placeholder="email@example.com…" spellCheck={false} />
 
           {/* Password field */}
-          <div className="relative flex items-center">
-            <Key className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-            <input
-              type="password"
-              name="password"
-              required
-              autoComplete="current-password"
-              aria-label="Password"
-              placeholder="••••••••…"
-              className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-            />
-          </div>
+          <AuthField label="Password" icon={Key} name="password" type="password" autoComplete="current-password" placeholder="••••••••…" />
 
           {/* Log in Button */}
           <button

@@ -3,11 +3,13 @@
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { User, Mail, Key, MailCheck } from 'lucide-react'
+import AuthField from '../AuthField'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
 
 export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null)
+  const [confirmError, setConfirmError] = useState<string | null>(null)
   const [registered, setRegistered] = useState(false)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
@@ -40,12 +42,15 @@ export default function RegisterPage() {
     const confirm = String(form.get('confirm') ?? '')
 
     if (password !== confirm) {
-      setError('Konfirmasi password tidak sama')
-      requestAnimationFrame(() => errorRef.current?.focus())
+      setError(null)
+      setConfirmError('Konfirmasi password tidak sama')
+      const field = e.currentTarget.elements.namedItem('confirm') as HTMLInputElement | null
+      field?.focus()
       return
     }
 
     setError(null)
+    setConfirmError(null)
     setLoading(true)
     // callbackURL = tujuan tautan verifikasi di email; setelah klik, user
     // langsung ter-login (autoSignInAfterVerification) dan mendarat di sana.
@@ -127,65 +132,16 @@ export default function RegisterPage() {
 
         <div className="flex flex-col gap-3.5">
           {/* Name field */}
-          <div className="relative flex items-center">
-            <User className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-            <input
-              type="text"
-              name="name"
-              required
-              autoComplete="name"
-              maxLength={50}
-              aria-label="Nama lengkap"
-              placeholder="Nama lengkap…"
-              className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-            />
-          </div>
+          <AuthField label="Nama lengkap" icon={User} name="name" type="text" autoComplete="name" placeholder="Nama lengkap…" maxLength={50} />
 
           {/* Email field */}
-          <div className="relative flex items-center">
-            <Mail className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-            <input
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              inputMode="email"
-              spellCheck={false}
-              aria-label="Email"
-              placeholder="email@example.com…"
-              className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-            />
-          </div>
+          <AuthField label="Email" icon={Mail} name="email" type="email" autoComplete="email" inputMode="email" placeholder="email@example.com…" spellCheck={false} />
 
           {/* Password field */}
-          <div className="relative flex items-center">
-            <Key className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-            <input
-              type="password"
-              name="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              aria-label="Password"
-              placeholder="Password (min. 8 karakter)…"
-              className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-            />
-          </div>
+          <AuthField label="Password" icon={Key} name="password" type="password" autoComplete="new-password" placeholder="Password (min. 8 karakter)…" minLength={8} />
 
           {/* Konfirmasi password — mencegah typo yang mengunci user dari akunnya */}
-          <div className="relative flex items-center">
-            <Key className="absolute left-4 text-zinc-400 pointer-events-none" size={18} />
-            <input
-              type="password"
-              name="confirm"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              aria-label="Ulangi password"
-              placeholder="Ulangi password…"
-              className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-950/60 py-3.5 pl-12 pr-4 text-sm text-zinc-100 placeholder-zinc-400 transition-colors focus:border-brand-500/80 focus:ring-1 focus:ring-brand-500/80 focus-visible:outline-none"
-            />
-          </div>
+          <AuthField label="Ulangi password" icon={Key} name="confirm" type="password" error={confirmError} onChange={() => confirmError && setConfirmError(null)} autoComplete="new-password" placeholder="Ulangi password…" minLength={8} />
 
           {/* Register Button */}
           <button

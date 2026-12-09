@@ -7,7 +7,7 @@ export const metadata = { title: 'Masuk atau Daftar' }
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-900 p-4 font-sans antialiased select-none">
+    <main className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-900 p-4 font-sans antialiased select-none">
       <h1 className="sr-only">Masuk atau daftar ke Lexora</h1>
       {/* Decorative backdrop shapes */}
       <div className="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-brand-500/10 blur-3xl pointer-events-none" />
