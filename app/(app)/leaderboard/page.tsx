@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { redirect } from 'next/navigation'
 import { after } from 'next/server'
 import Link from 'next/link'
+import Avatar from '@/components/Avatar'
 import { levelForXp } from '@/lib/level'
 import { prisma } from '@/lib/prisma'
 import { getSessionUser } from '@/lib/session'
@@ -41,26 +42,10 @@ const DIVISION_ORDER: Division[] = ['BRONZE', 'SILVER', 'GOLD']
 
 // Division type diekspor dari @/lib/division untuk konsistensi validasi.
 
-// ── Rank badge ───────────────────────────────────────────────────
+// ── Rank number ──────────────────────────────────────────────────
+// Medali hanya di podium (yang sudah mengumpulkan XP); di daftar cukup angka,
+// supaya peringkat 3 dengan 0 XP tidak tampak seperti juara.
 function RankBadge({ rank }: { rank: number }) {
-  if (rank === 1)
-    return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-xp-100 text-xp-800">
-        <Crown size={14} aria-label="Peringkat 1" />
-      </span>
-    )
-  if (rank === 2)
-    return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-700 text-zinc-100">
-        <Medal size={14} aria-label="Peringkat 2" />
-      </span>
-    )
-  if (rank === 3)
-    return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-warning/10 text-warning">
-        <Medal size={14} aria-label="Peringkat 3" />
-      </span>
-    )
   return (
     <span className="flex h-7 w-7 items-center justify-center text-sm font-black text-zinc-400 tabular-nums">
       {rank}
@@ -92,7 +77,7 @@ function PodiumCard({
       avatarBg: 'bg-xp-200 border-xp-400 text-xp-700',
       numBg: 'bg-xp-500 text-on-xp',
       order: 'order-2',
-      icon: <Crown size={16} className="text-xp-600 animate-pulse" aria-hidden />,
+      icon: <Crown size={16} className="text-xp-600" aria-hidden />,
     },
     2: {
       height: 'h-16',
@@ -118,19 +103,17 @@ function PodiumCard({
   return (
     <div className={`flex flex-col items-center gap-1.5 ${c.order}`}>
       {c.icon}
-      <div
-        className={`flex h-11 w-11 items-center justify-center rounded-2xl border-2 text-sm font-black ${c.avatarBg} ${
-          isMe ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-zinc-900' : ''
-        }`}
-      >
-        {name.slice(0, 2).toUpperCase()}
-      </div>
+      <Avatar
+        name={name}
+        size={rank === 1 ? 56 : 48}
+        className={isMe ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-zinc-900' : ''}
+      />
       <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-400'}`}>
         {name}
         {isMe && <span className="block text-xs font-bold text-brand-text">(kamu)</span>}
       </p>
-      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-text">
-        <Zap size={9} aria-hidden />
+      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-xp-700">
+        <Zap size={12} className="text-xp-500" fill="currentColor" aria-hidden />
         {xpThisWeek.toLocaleString('id-ID')}
       </p>
       {/* Pedestal bar */}
@@ -167,6 +150,7 @@ function Row({
       }`}
     >
       <RankBadge rank={rank} />
+      <Avatar name={name} size={40} />
 
       <span className="min-w-0 flex-1 truncate">
         <span className={`block text-sm font-bold leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-100'}`}>
@@ -176,8 +160,8 @@ function Row({
         <span className="mt-0.5 block text-xs font-semibold text-zinc-400">Lv {levelForXp(xp)}</span>
       </span>
 
-      <span className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-zinc-300">
-        <Zap size={12} className="text-xp-500" aria-hidden />
+      <span className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-xp-700">
+        <Zap size={14} className="text-xp-500" fill="currentColor" aria-hidden />
         {xpThisWeek.toLocaleString('id-ID')} XP
       </span>
     </li>
@@ -259,16 +243,20 @@ export default async function LeaderboardPage({
   const diffHours = Math.max(0, Math.floor((diffMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000)))
 
   const meta = DIVISION_META[selectedDivision]
-  const topThree = topUsers.slice(0, 3)
-  const restUsers = topUsers.slice(3)
+  // Podium hanya untuk yang benar-benar mengumpulkan XP minggu ini — di awal
+  // minggu semua 0 XP, dan memahkotai "juara 0 XP" terasa hampa. Pedestal
+  // kosong menunggu sampai ada yang belajar.
+  const topThree = topUsers.slice(0, 3).filter((u) => u.xpThisWeek > 0)
+  const restUsers = topUsers.slice(topThree.length)
+  const restStart = topThree.length + 1
 
   // Zona degradasi: di luar Perunggu, baris tanpa XP minggu ini atau 3 terbawah.
   // Karena daftar terurut menurun, zona ini kontigu di ujung — cukup tandai
   // baris pertamanya.
   const isDemotion = (rank: number, xpThisWeek: number) =>
     selectedDivision !== 'BRONZE' &&
-    (xpThisWeek === 0 || (rank >= 4 && rank > topUsers.length - 3))
-  const firstDemotionIdx = restUsers.findIndex((u, i) => isDemotion(i + 4, u.xpThisWeek))
+    (xpThisWeek === 0 || (rank > 3 && rank > topUsers.length - 3))
+  const firstDemotionIdx = restUsers.findIndex((u, i) => isDemotion(i + restStart, u.xpThisWeek))
   const myDivisionIdx = DIVISION_ORDER.indexOf(parseDivision(me.division, 'BRONZE'))
   const nextDivisionName =
     selectedDivision === 'GOLD' ? null : DIVISION_META[DIVISION_ORDER[DIVISION_ORDER.indexOf(selectedDivision) + 1]].name
@@ -312,7 +300,7 @@ export default async function LeaderboardPage({
                 {m.name}
               </span>
               {isUserDiv && (
-                <span className="rounded-full bg-brand-600 px-2 py-px text-[11px] font-black uppercase text-on-brand">
+                <span className="rounded-full bg-brand-600 px-2 py-px text-xs font-black text-on-brand">
                   Divisimu
                 </span>
               )}
@@ -332,7 +320,9 @@ export default async function LeaderboardPage({
             <Timer size={14} className="shrink-0 text-brand-500" aria-hidden />
             Berakhir dalam <span className="text-brand-text">{diffDays}h {diffHours}j</span>
           </span>
-          {me.division === selectedDivision && (
+          {/* Peringkat ditulis di sini hanya kalau baris "kamu" tidak ada di
+              daftar; kalau ada, baris yang disorot sudah menjawabnya. */}
+          {me.division === selectedDivision && !inTop && (
             <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-1 text-xs font-black text-brand-text">
               Peringkatmu #{myRank}
             </span>
@@ -349,7 +339,6 @@ export default async function LeaderboardPage({
       ) : (
         <>
           {/* ── Podium Top 3 ──────────────────────────────────────── */}
-          {topThree.length >= 1 && (
             <div className="rounded-3xl border border-zinc-800/80 bg-zinc-900/50 px-4 pb-2 pt-4">
               <h2 className="sr-only">Posisi teratas minggu ini</h2>
               <div className="grid grid-cols-3 items-end gap-2">
@@ -375,14 +364,13 @@ export default async function LeaderboardPage({
                 })}
               </div>
             </div>
-          )}
 
-          {/* ── Daftar rank 4+ — dengan garis zona promosi/degradasi ── */}
+          {/* ── Daftar peringkat berikutnya — dengan garis zona promosi/degradasi ── */}
           <ol className="flex flex-col gap-1" aria-label="Peringkat">
             {topThree.some((u) => u.xpThisWeek > 0) && (
               <ZoneDivider
                 kind="promo"
-                label={nextDivisionName ? `Zona promosi · naik ke ${nextDivisionName}` : 'Zona juara'}
+                label={nextDivisionName ? `Top 3 naik ke Liga ${nextDivisionName}` : 'Top 3 juara Liga Emas'}
               />
             )}
             {restUsers.length === 0 && (
@@ -396,7 +384,7 @@ export default async function LeaderboardPage({
                   <ZoneDivider kind="demote" label="Zona degradasi" />
                 )}
                 <Row
-                  rank={index + 4}
+                  rank={index + restStart}
                   name={user.name ?? 'Pelajar'}
                   xp={user.xp}
                   xpThisWeek={user.xpThisWeek}

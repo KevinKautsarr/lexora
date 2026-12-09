@@ -242,7 +242,17 @@ function SingleNode({
         <button
           type="button"
           onClick={onToggle}
-          aria-label={isLocked ? `${lesson.title} (terkunci)` : lesson.title}
+          aria-label={`${lesson.title}, ${
+            isLocked
+              ? 'terkunci'
+              : isActiveLessonNode
+                ? 'lesson berikutnya'
+                : isPerfect
+                  ? 'selesai sempurna'
+                  : lesson.status === 'completed'
+                    ? 'selesai'
+                    : 'terbuka'
+          }`}
           aria-expanded={isOpen}
           aria-haspopup="dialog"
           className={nodeClasses}
