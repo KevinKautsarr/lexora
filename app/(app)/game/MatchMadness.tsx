@@ -2,10 +2,12 @@
 
 import { startTransition, useEffect, useRef, useState, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
+import { Timer, Zap } from 'lucide-react'
 import { submitScore } from './actions'
 import { GAME_DURATION, REPEATS_PER_WORD, computeScore } from './scoring'
 import { buildQueue, initialSlots, pickReplacement, isValidMatch, type CardInstance } from './queue'
 import MatchCard, { type MatchCardState } from './MatchCard'
+import LeaveGameDialog from './LeaveGameDialog'
 import ResultScreen, { type SubmitState } from './ResultScreen'
 import { playSfx } from '@/lib/sfx'
 
@@ -90,6 +92,36 @@ export default function MatchMadness({
   const correctCount = matchCount
   const allMatched = totalMatches > 0 && correctCount === totalMatches
   const gameOver = allMatched || timeLeft === 0
+
+  // Konfirmasi keluar: saat game berjalan, klik link internal mana pun (tombol
+  // Journey, sidebar, bottom-nav) dicegat dan ditanyakan dulu. Penutupan/refresh
+  // tab ditangani beforeunload. Tombol back browser tidak bisa dicegat dengan
+  // andal di App Router, jadi tidak ditangani.
+  const [pendingHref, setPendingHref] = useState<string | null>(null)
+  const inProgress = gameStarted && !gameOver
+  useEffect(() => {
+    if (!inProgress) return
+    function onClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
+      const url = new URL(a.href, window.location.href)
+      if (url.origin !== window.location.origin) return
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return
+      e.preventDefault()
+      e.stopPropagation()
+      setPendingHref(url.pathname + url.search + url.hash)
+    }
+    function onBeforeUnload(e: BeforeUnloadEvent) {
+      e.preventDefault()
+    }
+    document.addEventListener('click', onClick, true)
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [inProgress])
 
   // Nilai gameOver terkini, dibaca dari dalam callback setTimeout (yang
   // closure-nya bisa stale) untuk mencegah kartu masuk setelah game selesai.
@@ -378,10 +410,26 @@ export default function MatchMadness({
   // Keyframes game (shake/success-pop/pulse-red/confetti) ada di globals.css.
   return (
     <div className="mx-auto w-full max-w-2xl">
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-black text-zinc-100 flex items-center gap-2">
-          ⚡ Match Madness
-        </h1>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="flex items-center gap-2 text-xl font-black text-zinc-100">
+            <Zap size={20} className="shrink-0 text-brand-500" aria-hidden />
+            Match Madness
+          </h1>
+          {/* Satu baris status yang tingginya tetap: petunjuk sebelum mulai,
+              skor sesudahnya. Tidak ada blok yang muncul/hilang, jadi papan
+              tidak melompat dan tetap dekat dengan layar atas di HP. */}
+          <p className="mt-0.5 truncate text-xs font-semibold text-zinc-400">
+            {gameStarted ? (
+              <>
+                Cocok <span className="font-black text-brand-text">{correctCount}</span>/{totalMatches}
+                {remainingInQueue > 0 && ` · ${remainingInQueue} menunggu`}
+              </>
+            ) : (
+              'Ketuk kartu mana saja untuk mulai'
+            )}
+          </p>
+        </div>
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-4 py-1.5 font-mono text-base font-black tracking-tight tabular-nums transition-all border ${
             timeLeft <= 10
@@ -391,12 +439,12 @@ export default function MatchMadness({
           role="timer"
           aria-label={`Sisa waktu: ${timeLeft} detik`}
         >
-          <span className={timeLeft <= 10 ? 'animate-bounce' : ''}>⏱️</span>
+          <Timer size={16} className={timeLeft <= 10 ? 'animate-bounce' : ''} aria-hidden />
           {timeLeft}s
         </div>
       </div>
 
-      <div className="relative mb-6 h-3.5 w-full overflow-hidden rounded-full border border-zinc-700 bg-zinc-900/60 p-[2px] shadow-inner">
+      <div className="relative mb-4 h-3 w-full overflow-hidden rounded-full border border-zinc-700 bg-zinc-900/60 p-[2px] shadow-inner">
         <div
           className={`h-full rounded-full transition-all duration-1000 ease-linear ${
             timeLeft <= 10
@@ -415,13 +463,15 @@ export default function MatchMadness({
         {queueStatusLabel}
       </p>
 
-      {!gameStarted && (
-        <div 
-          className="mb-4 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-4 py-3 text-center text-xs font-black uppercase tracking-wider text-brand-text"
-          role="alert"
-        >
-          👆 Klik salah satu kartu untuk memulai!
-        </div>
+      {pendingHref && inProgress && (
+        <LeaveGameDialog
+          onStay={() => setPendingHref(null)}
+          onLeave={() => {
+            const href = pendingHref
+            setPendingHref(null)
+            router.push(href)
+          }}
+        />
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:gap-4">
@@ -446,11 +496,6 @@ export default function MatchMadness({
           ))}
         </div>
       </div>
-
-      <p className="mt-5 text-center text-xs font-semibold text-zinc-500 bg-zinc-900/40 py-2 rounded-xl border border-zinc-800/60">
-        Cocok: <span className="font-black text-brand-text">{correctCount}</span>/{totalMatches}
-        {remainingInQueue > 0 && ` · ${remainingInQueue} menunggu`}
-      </p>
     </div>
   )
 }
