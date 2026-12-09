@@ -24,7 +24,7 @@ export default function GlobalError({
           padding: 24,
           textAlign: 'center',
           backgroundColor: '#1a231d',
-          color: '#f4f4f5',
+          color: '#e6eed4',
           fontFamily:
             'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
         }}
@@ -40,7 +40,7 @@ export default function GlobalError({
         <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>
           Waduh, ada yang tidak beres
         </h1>
-        <p style={{ margin: 0, maxWidth: 380, fontSize: 14, lineHeight: 1.6, color: '#a1a1aa' }}>
+        <p style={{ margin: 0, maxWidth: 380, fontSize: 14, lineHeight: 1.6, color: '#b6c3a6' }}>
           Terjadi kesalahan pada aplikasi. Coba muat ulang — progres belajarmu
           aman tersimpan.
         </p>
@@ -53,9 +53,9 @@ export default function GlobalError({
             padding: '10px 28px',
             borderRadius: 16,
             border: 'none',
-            borderBottom: '4px solid #4d7c57',
-            backgroundColor: '#6da776',
-            color: '#fff',
+            borderBottom: '4px solid #4f8258',
+            backgroundColor: '#7fae76',
+            color: '#14210f',
             fontSize: 14,
             fontWeight: 800,
             cursor: 'pointer',
@@ -64,7 +64,7 @@ export default function GlobalError({
           Coba lagi
         </button>
         {error.digest && (
-          <p style={{ marginTop: 8, fontSize: 10, fontFamily: 'monospace', color: '#52525b' }}>
+          <p style={{ marginTop: 8, fontSize: 12, fontFamily: 'monospace', color: '#93a385' }}>
             Kode error: {error.digest}
           </p>
         )}

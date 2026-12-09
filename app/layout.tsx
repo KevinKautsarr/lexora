@@ -75,13 +75,15 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LEXORA",
     description: "Belajar kosakata bahasa Inggris dengan cara yang seru",
-    images: ["/favicon-filled-512.png"],
   },
 };
 
-// themeColor matches the dark zinc surface used across the app.
+// themeColor follows the OS scheme: cream surface (light) / dark sage surface (dark).
 export const viewport: Viewport = {
-  themeColor: "#1c1c1e",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#edf1d6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a231d" },
+  ],
 };
 
 export default function RootLayout({
