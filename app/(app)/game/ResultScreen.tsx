@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowRight, Target, Zap } from 'lucide-react'
+import { ArrowRight, Crosshair, PartyPopper, Target, Zap } from 'lucide-react'
 import Mascot from '@/components/Mascot'
 import GoalRewardModal from '@/components/GoalRewardModal'
 import { levelForXp } from '@/lib/level'
@@ -96,7 +96,7 @@ export default function ResultScreen({
             onClose={onCloseRewardModal}
           />
         )}
-      <div className="relative mx-auto flex w-full max-w-sm flex-col items-center gap-6 overflow-hidden rounded-3xl border border-zinc-700 bg-zinc-800/40 p-8 text-center backdrop-blur-md shadow-2xl lg:max-w-lg">
+      <div className="relative mx-auto flex w-full max-w-sm flex-col items-center gap-4 overflow-hidden rounded-3xl border border-zinc-700 bg-zinc-800/40 p-5 text-center sm:gap-6 sm:p-8 backdrop-blur-md shadow-2xl lg:max-w-lg">
         {/* Confetti overlay */}
         {allMatched && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden z-50">
@@ -119,17 +119,17 @@ export default function ResultScreen({
         )}
 
         {/* Mascot Lexi & Header hasil */}
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative flex h-36 w-36 items-center justify-center rounded-3xl bg-zinc-900/60 p-4 shadow-inner">
-            <Mascot xp={finalXp} mood={allMatched ? 'cheer' : 'sad'} size={120} />
+        <div className="flex flex-col items-center gap-2 sm:gap-3">
+          <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl bg-zinc-900/60 p-3 shadow-inner sm:h-36 sm:w-36 sm:p-4">
+            <Mascot xp={finalXp} mood={allMatched ? 'cheer' : 'sad'} size={96} />
             {allMatched && (
               <span className="absolute -right-2 -top-2 flex h-8 w-8 animate-bounce items-center justify-center rounded-full bg-brand-600 text-on-brand shadow-md">
-                🎉
+                <PartyPopper size={16} aria-hidden />
               </span>
             )}
           </div>
           <h2
-            className={`font-display text-3xl font-extrabold tracking-tight ${
+            className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${
               allMatched ? 'text-brand-text' : 'text-danger'
             }`}
           >
@@ -139,11 +139,11 @@ export default function ResultScreen({
         </div>
 
         {/* Skor utama */}
-        <div className="flex flex-col items-center rounded-2xl bg-zinc-900/50 px-6 py-3 border border-zinc-700/40 min-w-[140px] shadow-sm">
+        <div className="flex flex-col items-center rounded-2xl bg-zinc-900/50 px-6 py-2 sm:py-3 border border-zinc-700/40 min-w-[140px] shadow-sm">
           {isLesson ? (
             <>
               <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text animate-pulse">
-                <Zap size={28} className="text-xp-500" aria-hidden />
+                <Zap size={28} className="text-xp-700" aria-hidden />
                 +{finalScore}
               </span>
               <span className="mt-0.5 text-xs font-black uppercase tracking-wider text-zinc-500">
@@ -165,17 +165,15 @@ export default function ResultScreen({
 
         {/* Stat tiles: pasangan & akurasi */}
         <dl className="grid w-full grid-cols-2 gap-3">
-          <div className="flex flex-col items-center gap-1 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4 shadow-sm">
-            <Target size={18} className="text-brand-500" aria-hidden />
+          <div className="flex flex-col items-center gap-0.5 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-3 shadow-sm sm:gap-1 sm:p-4">
+            <Target size={18} className="hidden text-brand-500 sm:block" aria-hidden />
             <dd className="text-lg font-black tabular-nums text-zinc-100">
               {correctCount}/{totalMatches}
             </dd>
             <dt className="text-xs font-bold text-zinc-500">Pasangan</dt>
           </div>
-          <div className="flex flex-col items-center gap-1 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4 shadow-sm">
-            <span className="text-lg" aria-hidden>
-              🎯
-            </span>
+          <div className="flex flex-col items-center gap-0.5 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-3 shadow-sm sm:gap-1 sm:p-4">
+            <Crosshair size={18} className="hidden text-brand-500 sm:block" aria-hidden />
             <dd className="text-lg font-black tabular-nums text-zinc-100">{accuracyPct}%</dd>
             <dt className="text-xs font-bold text-zinc-500">Akurasi</dt>
           </div>
@@ -206,7 +204,7 @@ export default function ResultScreen({
           type="button"
           disabled={saving}
           onClick={onExit}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-500 px-6 py-4 text-base font-black text-zinc-900 transition-all hover:bg-brand-400 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3.5 text-base font-black text-on-brand transition-all hover:bg-brand-700 sm:py-4 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
         >
           Lanjut ke Journey
           <ArrowRight size={20} aria-hidden />
