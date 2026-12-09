@@ -46,6 +46,18 @@ const POSE_MAP: Record<MascotPose, string> = {
   medal: '/assets/dino-medal.png',
 }
 
+// Dua set aset punya pembingkaian berbeda: /assets/dino-* digambar di kanvas
+// dengan banyak ruang kosong (karakter ~60% kanvas), /images/* rapat. Tanpa
+// koreksi, Lexi tampak berganti ukuran (dan terasa seperti karakter lain)
+// antar layar. Skala ini menyamakan tinggi tubuh Lexi di ukuran yang sama.
+const POSE_SCALE: Partial<Record<MascotPose, number>> = {
+  cheer: 1.3,
+  thumbsup: 1.3,
+  sad: 1.3,
+  reading: 1.3,
+  medal: 1.3,
+}
+
 type MascotMood = 'happy' | 'cheer' | 'sad'
 
 export default function Mascot({
@@ -88,6 +100,7 @@ export default function Mascot({
         fill
         sizes={`${size}px`}
         className="object-contain"
+        style={POSE_SCALE[resolvedPose] ? { transform: `scale(${POSE_SCALE[resolvedPose]})` } : undefined}
         priority={priority}
       />
     </div>

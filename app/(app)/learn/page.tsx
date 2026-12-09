@@ -2,7 +2,6 @@ import { Lock, Dumbbell } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { after } from 'next/server'
 import { Suspense } from 'react'
-import Image from 'next/image'
 import { getLevelsWithUnits } from '@/lib/catalog'
 import { prisma } from '@/lib/prisma'
 import {
@@ -22,6 +21,7 @@ import NextLessonCard from '@/components/learn/NextLessonCard'
 import ReminderBanner from '@/components/learn/ReminderBanner'
 import JourneyScenery from '@/components/JourneyScenery'
 import EmptyState from '@/components/EmptyState'
+import Mascot from '@/components/Mascot'
 import { checkAndResetWeeklyLeagueGlobal } from '@/lib/league'
 import ResetNotification from '@/components/learn/ResetNotification'
 
@@ -234,32 +234,19 @@ export default async function LearnPage({
           </div>
         </div>
 
-        {/* End of Journey CTA Banner */}
-        <div className="mt-6 relative overflow-hidden rounded-3xl border border-zinc-700 bg-gradient-to-br from-zinc-800/80 to-zinc-900/80 p-6 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
-          <div className="absolute inset-0 opacity-5 pointer-events-none"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 10% 20%, #fff 0%, transparent 40%)',
-            }}
-          />
-          <div className="flex flex-col gap-2 text-center sm:text-left z-10">
-            <span className="w-max mx-auto sm:mx-0 rounded-full bg-brand-500/10 px-3 py-1 text-xs font-black uppercase tracking-wider text-brand-text">
-              Target Berikutnya
-            </span>
-            <h2 className="text-xl font-black text-zinc-100">Siap Naik ke Level Selanjutnya?</h2>
-            <p className="text-sm text-zinc-400 max-w-md text-pretty">
-              Kumpulkan lebih banyak XP dari lesson dan raih pencapaian baru hari ini! Selesaikan target harian untuk membuka peti hadiah.
+        {/* Puncak perjalanan — penutup jalur: Lexi wisuda + tujuan akhir (C2).
+            Akhir yang tinggi (peak-end), bukan banner promosi generik. */}
+        {levels.length > 0 && (
+          <div className="flex flex-col items-center gap-2 pb-4 pt-2 text-center">
+            <Mascot pose="graduation" size={120} />
+            <h2 className="font-display text-xl font-extrabold text-zinc-100">
+              Puncak perjalanan: {levels[levels.length - 1].code}
+            </h2>
+            <p className="max-w-sm text-sm text-zinc-400 text-pretty">
+              Setiap unit yang kamu selesaikan membawamu selangkah lebih dekat ke sini.
             </p>
           </div>
-          <div className="relative h-28 w-44 shrink-0 z-10 select-none">
-            <Image
-              src="/images/14_footer_cta_gamified-1.png"
-              alt="Hadiah Gamifikasi"
-              fill
-              sizes="176px"
-              className="object-contain"
-            />
-          </div>
-        </div>
+        )}
       </div>
 
       {/* ─── Right Sidebar (hidden < lg) — sticky supaya tetap saat scroll.

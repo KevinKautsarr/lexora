@@ -5,7 +5,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, BookA, Check, ChevronDown, Lock, Star } from 'lucide-react'
 import { MAX_LESSON_SCORE } from '@/app/(app)/game/scoring'
-import { UnitScenery } from '@/components/JourneyScenery'
+import { UnitScenery, lexiSide } from '@/components/JourneyScenery'
+import Mascot, { type MascotPose } from '@/components/Mascot'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -279,6 +280,50 @@ function ConnectorLine() {
 
 export type UnitState = 'done' | 'active' | 'locked'
 
+// Lexi menemani tiap unit di samping jalur (seperti karakter di jalur
+// Duolingo) — sisi bergantian per unit, sejajar dengan node yang zigzag-nya
+// condong ke sisi SEBERANG supaya tidak bertabrakan. Pose mengikuti status
+// unit: membaca di unit yang sedang ditempuh, jempol di unit selesai,
+// berpikir di unit terkunci.
+const LEXI_POSE: Record<UnitState, MascotPose> = {
+  active: 'reading',
+  done: 'thumbsup',
+  locked: 'thinking',
+}
+const ROW_HEIGHT = 112 // ~tinggi node + spacer antar node
+
+function UnitLexi({
+  index,
+  state,
+  lessonCount,
+  startIndex,
+}: {
+  index: number
+  state: UnitState
+  lessonCount: number
+  startIndex: number
+}) {
+  const side = lexiSide(index)
+  // Baris pertama yang node-nya condong ke sisi seberang Lexi.
+  let row = 0
+  for (let i = 0; i < lessonCount; i++) {
+    const off = getOffset(startIndex + i)
+    if ((side === 'left' && off > 0) || (side === 'right' && off < 0)) {
+      row = i
+      break
+    }
+  }
+  return (
+    <div
+      className={`pointer-events-none absolute z-0 ${side === 'left' ? 'left-0' : 'right-0 -scale-x-100'}`}
+      style={{ top: 40 + row * ROW_HEIGHT - 8 }}
+      aria-hidden="true"
+    >
+      <Mascot pose={LEXI_POSE[state]} size={92} />
+    </div>
+  )
+}
+
 // Banner unit menempel di bawah header stats selama unit-nya masih di-scroll
 // (sticky dibatasi <section> induknya, jadi banner unit berikutnya
 // menggantikan yang lama) — seperti banner Bagian/Unit di Duolingo. Menjawab
@@ -485,6 +530,12 @@ export default function JourneyPath({
             {expanded && (
               <div className="relative w-full">
                 <UnitScenery index={unitIdx} />
+                <UnitLexi
+                  index={unitIdx}
+                  state={state}
+                  lessonCount={unit.lessons.length}
+                  startIndex={unitStarts[unitIdx]}
+                />
                 {/* Node + connector column, centered. w-full + max-w so it never
                     forces horizontal scroll on narrow phones; caps at 280px.
                     pt-10 memberi ruang untuk chip "MULAI" di atas node pertama. */}
