@@ -353,15 +353,31 @@ summary {
   100% { transform: translateY(350px) translateX(var(--drift, 40px)) rotate(360deg); opacity: 0; }
 }
 
-/* Respect users who ask for less motion: neutralize animations & transitions. */
+/* Reduced motion = tanpa GERAKAN, bukan tanpa umpan balik. Animasi keyframe
+   (loop, melayang, marquee, confetti) dimatikan; transisi tetap ada tapi hanya
+   untuk properti non-gerak (warna, opasitas, bayangan) dan dipersingkat, jadi
+   hover, status terpilih, dan buka-tutup masih terasa. Perubahan transform/
+   ukuran langsung loncat ke keadaan akhir. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: color, background-color, border-color, outline-color, opacity, box-shadow, fill, stroke !important;
+    transition-duration: 120ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Kartu lesson Journey: muncul/hilang dengan fade saja (tanpa geser/skala). */
+  .journey-card-in {
+    animation: reduced-fade-in 160ms ease-out both !important;
+    transform: translate(-50%, 0) !important;
+  }
+  .journey-card-out {
+    animation: reduced-fade-out 120ms ease-in both !important;
+    transform: translate(-50%, 0) !important;
   }
 
   /* Umpan balik game (salah/benar/timer) tetap harus terlihat: gerakan diganti
@@ -379,6 +395,14 @@ summary {
   }
 }
 
+@keyframes reduced-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes reduced-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes feedback-flash {
   0%, 100% { opacity: 1; }
   25%, 75% { opacity: 0.45; }
