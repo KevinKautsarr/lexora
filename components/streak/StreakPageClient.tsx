@@ -64,7 +64,7 @@ export default function StreakPageClient({
                 {user.streak}
               </span>
               <span className="text-sm font-black text-streak tracking-wide mt-1 uppercase">
-                day streak!
+                hari streak
               </span>
               <p className="mt-2 max-w-[150px] text-xs font-semibold text-zinc-400 leading-snug">
                 {isInDanger
@@ -87,8 +87,7 @@ export default function StreakPageClient({
               <Flame size={20} aria-hidden="true" className="fill-streak" />
             </div>
             <p className="text-xs font-bold text-zinc-300 leading-relaxed">
-              Keep your <span className="text-streak">Perfect Streak</span> by doing a lesson
-              every day!
+              Selesaikan minimal satu lesson setiap hari agar streak-mu terus menyala.
             </p>
           </div>
 
@@ -101,7 +100,7 @@ export default function StreakPageClient({
               </div>
               <div>
                 <p className="text-xs font-black text-zinc-500 uppercase tracking-wider">
-                  Level Aktif
+                  Tingkat Aktif
                 </p>
                 <p className="text-sm font-black text-zinc-200">{currentLevel}</p>
               </div>

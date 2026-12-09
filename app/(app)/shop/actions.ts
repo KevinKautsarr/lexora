@@ -47,7 +47,7 @@ export async function buyStreakFreeze(): Promise<PurchaseState> {
 
   revalidatePath('/shop')
   revalidatePath('/streak')
-  return { ok: true, message: '+1 Streak Freeze! Streak-mu aman satu hari bolong.' }
+  return { ok: true, message: '+1 Pembeku Streak! Streak-mu aman satu hari bolong.' }
 }
 
 /**

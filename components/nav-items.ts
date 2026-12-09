@@ -15,7 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/learn', label: 'Journey', icon: Map },
   { href: '/dictionary', label: 'Kamus', icon: BookA },
   { href: '/leaderboard', label: 'Liga', icon: Trophy },
-  { href: '/goals', label: 'Goals', icon: Flag },
+  { href: '/goals', label: 'Goal', icon: Flag },
   { href: '/streak', label: 'Streak', icon: Flame },
   { href: '/shop', label: 'Toko', icon: ShoppingBag },
   { href: '/profile', label: 'Profil', icon: User },

@@ -19,21 +19,21 @@ type CalendarCell = {
 }
 
 const MONTH_NAMES = [
-  'January',
-  'February',
-  'March',
+  'Januari',
+  'Februari',
+  'Maret',
   'April',
-  'May',
-  'June',
-  'July',
-  'August',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
   'September',
-  'October',
+  'Oktober',
   'November',
-  'December',
+  'Desember',
 ]
 
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+const WEEKDAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
 
 const FreezeIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-freeze text-freeze" aria-hidden="true">
@@ -154,14 +154,14 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrevMonth}
-            aria-label="Previous month"
+            aria-label="Bulan sebelumnya"
             className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/40 text-zinc-400 transition-[background-color,color,transform] duration-200 hover:bg-zinc-800 hover:text-zinc-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer"
           >
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
           <button
             onClick={handleNextMonth}
-            aria-label="Next month"
+            aria-label="Bulan berikutnya"
             className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/40 text-zinc-400 transition-[background-color,color,transform] duration-200 hover:bg-zinc-800 hover:text-zinc-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer"
           >
             <ChevronRight size={16} aria-hidden="true" />
@@ -195,8 +195,9 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                 ))}
               </div>
             </div>
-            <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mt-1">
-              Streak Freeze
+            <p className="mt-1 text-sm font-bold text-zinc-100">Pembeku Streak</p>
+            <p className="text-xs text-zinc-500">
+              Otomatis menambal satu hari yang terlewat supaya streak tidak putus.
             </p>
           </div>
         </div>

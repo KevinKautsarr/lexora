@@ -75,7 +75,7 @@ export default async function ShopPage() {
               href="/goals"
               className="mt-2 inline-flex items-center gap-1 rounded-lg text-xs font-bold text-brand-text transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
             >
-              Dapat hingga 80 gems/hari dari Goals
+              Dapat hingga 80 gems/hari dari Goal Harian
               <ArrowRight size={12} aria-hidden />
             </Link>
           </div>
@@ -110,7 +110,7 @@ export default async function ShopPage() {
           </div>
 
           <h2 id="freeze-heading" className="text-base font-black text-zinc-100">
-            Streak Freeze
+            Pembeku Streak
           </h2>
           <p className="mt-1 flex-1 text-xs leading-relaxed text-zinc-400">
             Menambal satu hari bolong otomatis — streak tetap lanjut walau sehari

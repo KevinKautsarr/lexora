@@ -24,7 +24,7 @@ const QUOTES = [
 ]
 
 
-export const metadata = { title: 'Goals Harian' }
+export const metadata = { title: 'Goal Harian' }
 
 export default async function GoalsPage() {
   const sessionUser = await getSessionUser()
@@ -91,7 +91,7 @@ export default async function GoalsPage() {
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <h1 className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
         <Target size={26} className="text-brand-text" aria-hidden />
-        Daily Goals
+        Goal Harian
       </h1>
 
       {/* ── Hero: ring progres keseluruhan (signature) ── */}
