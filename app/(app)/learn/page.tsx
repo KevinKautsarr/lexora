@@ -123,7 +123,9 @@ export default async function LearnPage({
             Selesaikan lesson pertamamu di bawah ini, lalu coba lagi!
           </div>
         )}
-        <header>
+        {/* Di mobile judul & sapaan disembunyikan (visual saja) supaya jalur
+            belajar langsung terlihat di bawah header stats, seperti Duolingo. */}
+        <header className="sr-only lg:not-sr-only">
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-zinc-100">
             Journey
           </h1>
@@ -180,7 +182,7 @@ export default async function LearnPage({
             <section key={level.id} aria-label={`Tingkat ${level.code} — ${level.name}`}>
               <header
                 aria-disabled={isLocked ? 'true' : undefined}
-                className={`mb-4 rounded-2xl border px-5 py-4 ${
+                className={`mb-4 rounded-2xl border px-4 py-3 sm:px-5 sm:py-4 ${
                   isActive
                     ? 'border-brand-600 bg-brand-100'
                     : isLocked
@@ -226,7 +228,7 @@ export default async function LearnPage({
                   )}
                 </div>
                 <p
-                  className={`mt-1 text-sm ${isLocked ? 'text-zinc-500' : 'text-zinc-400'}`}
+                  className={`mt-1 hidden text-sm sm:block ${isLocked ? 'text-zinc-500' : 'text-zinc-400'}`}
                 >
                   {level.description}
                 </p>
