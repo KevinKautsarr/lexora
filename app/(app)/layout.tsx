@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Sidebar from '@/components/Sidebar'
 import BottomNav from '@/components/BottomNav'
+import MobileStatsBar from '@/components/MobileStatsBar'
+import { Suspense } from 'react'
 import { prisma } from '@/lib/prisma'
 import { getSessionUser } from '@/lib/session'
 
@@ -31,16 +33,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           min-w-0 wajib: flex item punya min-width:auto, jadi tanpa ini konten
           dengan teks panjang (nama/email) melebarkan halaman melewati layar. */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-56">
-        {/* Header hanya di mobile — cuma logo. Stats pindah ke sidebar Journey.
-            Di desktop logo sudah ada di sidebar kiri, jadi header tak diperlukan. */}
-        <header className="flex h-16 items-center border-b border-zinc-800 px-4 sm:px-8 lg:hidden">
+        {/* Header hanya di mobile — logo + bar statistik (streak/XP/gems). Di
+            desktop logo ada di sidebar kiri dan statistik di sidebar kanan
+            Journey, jadi header tak diperlukan. */}
+        <header className="flex h-16 items-center gap-2 border-b border-zinc-800 px-4 sm:px-8 lg:hidden">
           <Link href="/learn" aria-label="LEXORA — beranda" className="flex items-center gap-3">
             <Image src="/logo-full-transparent.png" alt="LEXORA" width={52} height={52} priority className="rounded-xl" />
-            <span className="font-display text-2xl font-extrabold tracking-tight text-zinc-100">LEXORA</span>
+            <span className="hidden font-display text-2xl font-extrabold tracking-tight text-zinc-100 min-[480px]:inline">LEXORA</span>
           </Link>
-
-
-
+          <Suspense fallback={null}>
+            <MobileStatsBar />
+          </Suspense>
         </header>
         {/* pb ekstra di mobile agar konten tidak tertutup BottomNav (56px + safe-area). */}
         <main
