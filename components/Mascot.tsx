@@ -66,6 +66,7 @@ export default function Mascot({
   size = 120,
   className,
   priority = false,
+  eager = false,
 }: {
   pose?: MascotPose
   mood?: MascotMood
@@ -73,6 +74,9 @@ export default function Mascot({
   className?: string
   /** Preload — hanya untuk mascot above-the-fold (hero). */
   priority?: boolean
+  /** Muat langsung tanpa preload — untuk mascot yang MUNGKIN jadi LCP
+   *  tergantung viewport (Next menyarankan loading="eager", bukan preload). */
+  eager?: boolean
   [key: string]: unknown // To swallow props like xp passed by some parents
 }) {
   // If mood is provided, resolve it to an appropriate pose if no specific pose is set
@@ -102,6 +106,7 @@ export default function Mascot({
         className="object-contain"
         style={POSE_SCALE[resolvedPose] ? { transform: `scale(${POSE_SCALE[resolvedPose]})` } : undefined}
         priority={priority}
+        loading={eager && !priority ? 'eager' : undefined}
       />
     </div>
   )

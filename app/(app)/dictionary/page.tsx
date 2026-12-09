@@ -116,22 +116,22 @@ export default async function DictionaryPage({
               aria-current={isActive ? 'page' : undefined}
               className={`flex shrink-0 flex-col items-center rounded-xl border px-4 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 ${
                 isActive
-                  ? 'border-brand-600/60 bg-brand-500 shadow-sm'
+                  ? 'border-brand-800 bg-brand-700 shadow-sm'
                   : 'border-transparent hover:bg-zinc-800/40'
               }`}
             >
-              {/* Solid brand + putih: kontras terjamin di light MAUPUN dark
-                  (brand-100/brand-800 sama-sama gelap di dark mode). */}
+              {/* on-brand di brand-700 lolos AA di kedua tema. brand-500 +
+                  putih hanya 3,4:1, brand-600 pas di batas 4,5:1. */}
               <span
                 className={`text-xs font-black tracking-tight ${
-                  isActive ? 'text-white' : 'text-zinc-300'
+                  isActive ? 'text-on-brand' : 'text-zinc-300'
                 }`}
               >
                 {level.code}
               </span>
               <span
                 className={`text-xs font-bold tabular-nums ${
-                  isActive ? 'text-white/85' : 'text-zinc-500'
+                  isActive ? 'text-on-brand' : 'text-zinc-500'
                 }`}
               >
                 {wordCounts[i].toLocaleString('id-ID')} kata

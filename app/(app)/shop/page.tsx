@@ -54,7 +54,7 @@ export default async function ShopPage() {
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
             background:
-              'radial-gradient(circle at 85% 30%, color-mix(in srgb, #10b981 22%, transparent), transparent 60%)',
+              'radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--color-success) 22%, transparent), transparent 60%)',
           }}
           aria-hidden
         />

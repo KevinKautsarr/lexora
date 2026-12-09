@@ -19,17 +19,19 @@ export type Achievement = {
 }
 
 // Peta kelas warna per aksen — dipisah agar Tailwind bisa mendeteksi kelas
-// statis (tak boleh interpolasi dinamis di class string).
+// statis (tak boleh interpolasi dinamis di class string). `icon` untuk ikon
+// besar; `chip` = pasangan solid bg-x + text-on-x untuk label "Selesai" (teks
+// 12px di atas tint 15% gagal AA untuk beberapa warna).
 const ACCENT: Record<
   Achievement['accent'],
-  { ring: string; iconBg: string; icon: string; bar: string }
+  { ring: string; iconBg: string; icon: string; chip: string; bar: string }
 > = {
-  orange: { ring: 'border-streak/40', iconBg: 'bg-streak/15', icon: 'text-streak', bar: 'bg-streak' },
-  brand: { ring: 'border-brand-500/40', iconBg: 'bg-brand-500/15', icon: 'text-brand-500', bar: 'bg-brand-500' },
-  emerald: { ring: 'border-success/40', iconBg: 'bg-success/15', icon: 'text-success', bar: 'bg-success' },
-  purple: { ring: 'border-booster/40', iconBg: 'bg-booster/15', icon: 'text-booster', bar: 'bg-booster' },
-  xp: { ring: 'border-xp-500/40', iconBg: 'bg-xp-500/15', icon: 'text-xp-600', bar: 'bg-xp-500' },
-  sky: { ring: 'border-freeze/40', iconBg: 'bg-freeze/15', icon: 'text-freeze', bar: 'bg-freeze' },
+  orange: { ring: 'border-streak/40', iconBg: 'bg-streak/15', icon: 'text-streak', chip: 'bg-streak text-on-streak', bar: 'bg-streak' },
+  brand: { ring: 'border-brand-500/40', iconBg: 'bg-brand-500/15', icon: 'text-brand-500', chip: 'bg-brand-700 text-on-brand', bar: 'bg-brand-500' },
+  emerald: { ring: 'border-success/40', iconBg: 'bg-success/15', icon: 'text-success', chip: 'bg-success text-on-success', bar: 'bg-success' },
+  purple: { ring: 'border-booster/40', iconBg: 'bg-booster/15', icon: 'text-booster', chip: 'bg-booster text-on-booster', bar: 'bg-booster' },
+  xp: { ring: 'border-xp-500/40', iconBg: 'bg-xp-500/15', icon: 'text-xp-600', chip: 'bg-xp-500 text-on-xp', bar: 'bg-xp-500' },
+  sky: { ring: 'border-freeze/40', iconBg: 'bg-freeze/15', icon: 'text-freeze', chip: 'bg-freeze text-on-freeze', bar: 'bg-freeze' },
 }
 
 function Badge({ a }: { a: Achievement }) {
@@ -79,7 +81,7 @@ function Badge({ a }: { a: Achievement }) {
       <p className="text-xs leading-snug text-zinc-500">{a.description}</p>
 
       {a.earned ? (
-        <span className={`self-start rounded-full px-2 py-0.5 text-xs font-black uppercase tracking-wide ${c.iconBg} ${c.icon}`}>
+        <span className={`self-start rounded-full px-2 py-0.5 text-xs font-black uppercase tracking-wide ${c.chip}`}>
           Selesai
         </span>
       ) : (

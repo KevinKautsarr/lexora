@@ -307,11 +307,13 @@ function UnitLexi({
   state,
   lessonCount,
   startIndex,
+  eager,
 }: {
   index: number
   state: UnitState
   lessonCount: number
   startIndex: number
+  eager: boolean
 }) {
   const side = lexiSide(index)
   // Baris pertama yang node-nya condong ke sisi seberang Lexi.
@@ -329,7 +331,7 @@ function UnitLexi({
       style={{ top: 40 + row * ROW_HEIGHT - 8 }}
       aria-hidden="true"
     >
-      <Mascot pose={LEXI_POSE[state]} size={92} />
+      <Mascot pose={LEXI_POSE[state]} size={92} eager={eager} />
     </div>
   )
 }
@@ -567,6 +569,9 @@ export default function JourneyPath({
                   state={state}
                   lessonCount={unit.lessons.length}
                   startIndex={unitStarts[unitIdx]}
+                  // Unit yang terbuka saat halaman dimuat ada di layar
+                  // pertama; Lexi-nya sering jadi LCP.
+                  eager={openByDefault}
                 />
                 {/* Node + connector column, centered. w-full + max-w so it never
                     forces horizontal scroll on narrow phones; caps at 280px.

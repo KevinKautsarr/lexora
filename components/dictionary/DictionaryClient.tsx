@@ -72,7 +72,7 @@ export default function DictionaryClient({ units }: { units: DictionaryUnit[] })
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari kata Inggris atau artinya…"
             aria-label="Cari kosakata"
-            className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-800/70 py-3.5 pl-11 pr-11 text-sm font-semibold text-zinc-100 placeholder:text-zinc-500 focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/25"
+            className="w-full rounded-2xl border border-zinc-700/60 bg-zinc-800/70 py-3.5 pl-11 pr-11 text-sm font-semibold text-zinc-100 placeholder:text-zinc-500 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           />
           {query && (
             <button

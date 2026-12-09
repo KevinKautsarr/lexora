@@ -59,7 +59,14 @@ export default function ResultScreen({
   const [confettiParticles, setConfettiParticles] = useState<ConfettiParticle[]>([])
   useEffect(() => {
     if (!allMatched) return
-    const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#ec4899', '#8b5cf6']
+    // Warna dari token tema, supaya confetti ikut palet & mode gelap.
+    const colors = [
+      'var(--color-xp-500)',
+      'var(--color-brand-500)',
+      'var(--color-streak-display)',
+      'var(--color-freeze)',
+      'var(--color-booster)',
+    ]
     const rafId = requestAnimationFrame(() => {
       setConfettiParticles(
         Array.from({ length: 50 }).map((_, i) => ({
