@@ -313,3 +313,27 @@ summary {
 .animate-bounce-slower {
   animation: bounce-slower 4s ease-in-out infinite;
 }
+
+  /* Umpan balik game (salah/benar/timer) tetap harus terlihat: gerakan diganti
+     kedipan opacity/brightness tanpa transform. Hanya animasi dekoratif
+     (bounce, marquee, confetti) yang benar-benar dimatikan. Kelas > `*` di
+     specificity, jadi override ini menang atas aturan global di atas. */
+  .animate-shake {
+    animation: feedback-flash 0.5s ease-in-out 1 both !important;
+  }
+  .animate-success-pop {
+    animation: feedback-glow 0.5s ease-in-out 1 !important;
+  }
+  .animate-pulse-red {
+    animation: pulse-red 2s ease-in-out infinite !important;
+  }
+}
+
+@keyframes feedback-flash {
+  0%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@keyframes feedback-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
