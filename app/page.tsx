@@ -56,7 +56,7 @@ export default async function Home() {
               <div className="relative group pointer-events-none">
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-brand-300 to-brand-500 opacity-20 blur-xl transition duration-1000 group-hover:opacity-30 group-hover:duration-200"></div>
                 <div className="relative flex h-64 w-64 items-center justify-center rounded-full bg-zinc-800/40 border border-zinc-700/60 shadow-inner p-4 backdrop-blur-sm overflow-visible">
-                  <Mascot pose="greeting" size={500} className="transform hover:scale-105 transition-transform duration-300" />
+                  <Mascot pose="greeting" priority size={224} className="transform hover:scale-105 transition-transform duration-300" />
                 </div>
 
                 {/* Floating speech bubble for Hero Mascot */}
