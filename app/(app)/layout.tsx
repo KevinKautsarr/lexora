@@ -36,9 +36,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {/* Header hanya di mobile — logo + bar statistik (streak/XP/gems). Di
             desktop logo ada di sidebar kiri dan statistik di sidebar kanan
             Journey, jadi header tak diperlukan. */}
-        <header className="flex h-16 items-center gap-2 border-b border-zinc-800 px-4 sm:px-8 lg:hidden">
+        <header className="sticky top-0 z-[60] flex h-14 items-center gap-2 border-b border-zinc-800 bg-zinc-900 px-4 sm:px-8 lg:hidden">
           <Link href="/learn" aria-label="LEXORA — beranda" className="flex items-center gap-3">
-            <Image src="/logo-full-transparent.png" alt="LEXORA" width={52} height={52} priority className="rounded-xl" />
+            <Image src="/logo-full-transparent.png" alt="LEXORA" width={40} height={40} priority className="rounded-xl" />
             <span className="hidden font-display text-2xl font-extrabold tracking-tight text-zinc-100 min-[480px]:inline">LEXORA</span>
           </Link>
           <Suspense fallback={null}>
