@@ -49,6 +49,10 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
   const [year, setYear] = useState(now.getUTCFullYear())
   const [month, setMonth] = useState(now.getUTCMonth()) // 0-indexed
 
+  const todayStr = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`
+  // Kalender tidak bisa maju melewati bulan ini — bulan depan selalu kosong.
+  const isCurrentMonthView = year === now.getUTCFullYear() && month === now.getUTCMonth()
+
   // Hari pertama di bulan ini jatuh di hari apa (0 = Minggu, 1 = Senin, dst)
   const startDayOfWeek = new Date(Date.UTC(year, month, 1)).getUTCDay()
 
@@ -62,6 +66,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
   }
 
   const handleNextMonth = () => {
+    if (isCurrentMonthView) return
     if (month === 11) {
       setMonth(0)
       setYear((y) => y + 1)
@@ -148,21 +153,22 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
     <div className="w-full">
       {/* Bulan & Navigasi */}
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-lg font-black text-zinc-100">
+        <h2 className="font-display text-lg font-extrabold text-zinc-100" aria-live="polite">
           {MONTH_NAMES[month]} {year}
-        </h3>
+        </h2>
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrevMonth}
             aria-label="Bulan sebelumnya"
-            className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/40 text-zinc-400 transition-[background-color,color,transform] duration-200 hover:bg-zinc-800 hover:text-zinc-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/40 text-zinc-400 transition-[background-color,color,transform] duration-200 hover:bg-zinc-800 hover:text-zinc-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-zinc-900/40"
           >
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
           <button
             onClick={handleNextMonth}
+            disabled={isCurrentMonthView}
             aria-label="Bulan berikutnya"
-            className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/40 text-zinc-400 transition-[background-color,color,transform] duration-200 hover:bg-zinc-800 hover:text-zinc-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/40 text-zinc-400 transition-[background-color,color,transform] duration-200 hover:bg-zinc-800 hover:text-zinc-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-zinc-900/40"
           >
             <ChevronRight size={16} aria-hidden="true" />
           </button>
@@ -172,7 +178,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
       {/* Streak Freeze — kepemilikan X/3. Freeze auto-pakai menambal streak
           saat bolong; didapat langka dari peti goal harian. */}
       <div className="mb-6">
-        <div className="flex items-center gap-3 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-3.5">
+        <div className="flex items-center gap-3 rounded-2xl bg-freeze/10 p-3.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-freeze/10">
             <FreezeIcon />
           </div>
@@ -204,7 +210,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
       </div>
 
       {/* Calendar Grid Container */}
-      <div className="rounded-3xl border border-zinc-700 bg-zinc-900/40 p-5 shadow-inner">
+      <div className="pt-1">
         {/* Weekday Headers */}
         <div className="grid grid-cols-7 gap-1 text-center text-xs font-black text-zinc-400 mb-3">
           {WEEKDAYS.map((day) => (
@@ -232,11 +238,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                   return (
                     <div
                       key={`seg-${sIndex}`}
-                      className={`absolute top-1/2 h-10 -translate-y-1/2 rounded-full z-0 ${
-                        isCapsule
-                          ? 'bg-gradient-to-r from-xp-400 via-streak to-danger shadow-lg shadow-streak/15'
-                          : 'bg-streak shadow-md shadow-streak/20'
-                      }`}
+                      className={`absolute top-1/2 h-10 -translate-y-1/2 rounded-full z-0 bg-streak`}
                       style={{
                         // Kolom selebar (100/7)% ; inset 4px kiri-kanan untuk kapsul,
                         // dan untuk lingkaran tunggal dibuat lebar = tinggi (h-10 = 40px)
@@ -257,22 +259,37 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                     return <div key={`cell-${cIndex}`} className="aspect-square" />
                   }
 
+                  const isToday = cell.dateStr === todayStr
                   return (
                     <div
                       key={`cell-${cIndex}`}
                       className="relative z-10 flex items-center justify-center aspect-square select-none"
                     >
+                      {/* Hari ini diberi cincin supaya user tahu posisi
+                          "sekarang" di kalender — terutama saat belum latihan. */}
+                      {isToday && (
+                        <span
+                          className={`absolute h-10 w-10 rounded-full border-2 ${
+                            cell.isActive ? 'border-on-streak/60' : 'border-streak'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
                       <span
-                        className={`text-sm font-black tabular-nums transition-[transform,color] duration-300
-                          ${
-                            cell.isActive
-                              ? 'text-on-streak scale-105'
-                              : 'text-zinc-400 hover:text-zinc-300'
-                          }
-                        `}
+                        aria-hidden="true"
+                        className={`text-sm font-black tabular-nums ${
+                          cell.isActive ? 'text-on-streak' : isToday ? 'text-streak' : 'text-zinc-400'
+                        }`}
                       >
                         {cell.displayLabel}
                       </span>
+                      {cell.dayNum !== null && (
+                        <span className="sr-only">
+                          {cell.dayNum} {MONTH_NAMES[month]}
+                          {isToday ? ', hari ini' : ''}
+                          {cell.isActive ? ', latihan' : ''}
+                        </span>
+                      )}
                     </div>
                   )
                 })}
