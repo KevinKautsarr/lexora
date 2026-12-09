@@ -256,21 +256,35 @@ function ConnectorLine() {
 // UnitBanner
 // ---------------------------------------------------------------------------
 
-function UnitBanner({ order, title }: { order: number; title: string }) {
+// Banner unit menempel di atas layar selama unit-nya masih di-scroll (sticky
+// dibatasi oleh <section> induknya, jadi banner unit berikutnya menggantikan
+// yang lama). Isinya menjawab "aku di mana?": nomor unit, judul, dan progres
+// lesson. overflow-x-clip di section tidak membuat scroll container, jadi
+// sticky tetap berfungsi.
+function UnitBanner({
+  order,
+  title,
+  done,
+  total,
+}: {
+  order: number
+  title: string
+  done: number
+  total: number
+}) {
   return (
-    <div className="relative mb-2 flex w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-4 text-center shadow-sm">
-      <div className="absolute inset-0 opacity-15"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 50%, #fff 0%, transparent 55%), radial-gradient(circle at 80% 50%, #fff 0%, transparent 55%)',
-        }}
-      />
-      <div className="relative">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-100">
-          Section {order}
-        </p>
-        <h2 className="mt-0.5 text-lg font-extrabold text-white">{title}</h2>
-      </div>
+    <div className="sticky top-2 z-50 mb-2 flex w-full items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 px-5 py-3.5 shadow-[0_2px_8px_rgba(29,38,32,0.25)]">
+      <h2 className="min-w-0 text-base font-extrabold leading-snug text-white text-balance">
+        <span className="text-brand-100">Unit {order}</span>
+        <span aria-hidden className="mx-1.5 text-brand-200">·</span>
+        {title}
+      </h2>
+      <p
+        className="shrink-0 rounded-full bg-black/15 px-2.5 py-1 text-xs font-bold tabular-nums text-white"
+        aria-label={`${done} dari ${total} lesson selesai`}
+      >
+        {done}/{total}
+      </p>
     </div>
   )
 }
@@ -353,7 +367,12 @@ export default function JourneyPath({ units }: { units: UnitSection[] }) {
           // terakhir yang menjorok ke bawah section. clip hanya memotong
           // horizontal (tujuan aslinya: cegah zigzag bikin scroll samping).
           <section key={unit.id} className="flex flex-col items-center gap-0 overflow-x-clip">
-            <UnitBanner order={unit.order} title={unit.title} />
+            <UnitBanner
+              order={unit.order}
+              title={unit.title}
+              done={unit.lessons.filter((l) => l.status === 'completed').length}
+              total={unit.lessons.length}
+            />
 
             {/* Node + connector column, centered. w-full + max-w so it never
                 forces horizontal scroll on narrow phones; caps at 280px.
