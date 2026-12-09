@@ -524,7 +524,18 @@ export default function JourneyPath({
           // ter-clip (jadi scroll container), memotong kartu popover node
           // terakhir yang menjorok ke bawah section. clip hanya memotong
           // horizontal (tujuan aslinya: cegah zigzag bikin scroll samping).
-          <section key={unit.id} className="flex flex-col items-center gap-0 overflow-x-clip">
+          <section
+            key={unit.id}
+            // Saat kartu popover di unit ini terbuka (atau sedang animasi
+            // keluar), seluruh section diangkat di atas banner sticky unit
+            // berikutnya (z-50) — kalau tidak, kartu terselip di bawah banner.
+            // Tetap di bawah header mobile (z-60).
+            className={`flex flex-col items-center gap-0 overflow-x-clip ${
+              unit.lessons.some((l) => l.id === openLessonId || l.id === closingLessonId)
+                ? 'relative z-[55]'
+                : ''
+            }`}
+          >
             <UnitBanner
               levelCode={levelCode}
               order={unit.order}
