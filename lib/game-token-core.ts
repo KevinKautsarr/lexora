@@ -20,7 +20,10 @@ export function createGameTokenCore(
   return `${now}.${sign(secret, `${userId}.${lessonId}.${now}`)}`
 }
 
-export type GameTokenCheck = { ok: true; elapsedMs: number } | { ok: false }
+// issuedAt = kapan halaman game dirender (ms). submitScore memakainya untuk
+// menolak token yang dibuat sebelum skor terakhir user diterima — token jadi
+// sekali pakai dan sesi main per user harus berurutan.
+export type GameTokenCheck = { ok: true; elapsedMs: number; issuedAt: number } | { ok: false }
 
 /** Verifikasi token & hitung berapa lama sejak game dimulai. */
 export function verifyGameTokenCore(
@@ -43,5 +46,5 @@ export function verifyGameTokenCore(
 
   const elapsedMs = now - ts
   if (elapsedMs < 0 || elapsedMs > MAX_TOKEN_AGE_MS) return { ok: false }
-  return { ok: true, elapsedMs }
+  return { ok: true, elapsedMs, issuedAt: ts }
 }

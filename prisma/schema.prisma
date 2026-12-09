@@ -30,6 +30,9 @@ model User {
   reminderHour     Int       @default(19)    // Jam pengingat (0-23, WIB)
   boosterMultiplier Float     @default(1.0)
   boosterExpiry    DateTime?
+  // Kapan skor game terakhir diterima. Token game yang dibuat sebelum ini
+  // ditolak: token sekali pakai & sesi main per user berurutan.
+  lastScoreAt      DateTime?
   onboarded        Boolean   @default(false)
   startLevelOrder  Int       @default(1)
   createdAt DateTime @default(now())

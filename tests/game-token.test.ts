@@ -14,7 +14,7 @@ describe('game token', () => {
     const t0 = 1_700_000_000_000
     const token = createGameTokenCore(SECRET, USER, LESSON, t0)
     const res = verifyGameTokenCore(SECRET, token, USER, LESSON, t0 + 45_000)
-    expect(res).toEqual({ ok: true, elapsedMs: 45_000 })
+    expect(res).toEqual({ ok: true, elapsedMs: 45_000, issuedAt: t0 })
   })
 
   it('ditolak untuk user berbeda', () => {

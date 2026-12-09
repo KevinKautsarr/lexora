@@ -33,3 +33,33 @@ export function computeScore(
   const bonus = completed ? Math.round(accuracy * MAX_ACCURACY_BONUS) : 0
   return { score: matchPoints + bonus, accuracy, bonus, matchPoints }
 }
+
+// Faktor XP untuk lesson yang sudah pernah dimainkan.
+export const REPLAY_XP_FACTOR = 0.25
+
+/**
+ * Apakah run ini dapat XP penuh? Hanya dua kasus:
+ * - percobaan pertama di lesson ini (belum ada progress), atau
+ * - run yang MENYELESAIKAN lesson untuk pertama kali.
+ * Selain itu (ulang lesson yang sudah selesai, atau gagal lagi di lesson yang
+ * sudah pernah dicoba) dapat REPLAY_XP_FACTOR. Tanpa aturan kedua, berhenti
+ * sengaja satu cocokan sebelum selesai memberi XP penuh tanpa batas.
+ */
+export function isFullXpRun(
+  existing: { completed: boolean } | null,
+  completed: boolean,
+): boolean {
+  if (!existing) return true
+  return completed && !existing.completed
+}
+
+/**
+ * Durasi main minimal yang masuk akal sejak halaman game dirender.
+ * Run yang tidak selesai hanya berakhir saat timer habis, jadi minimal
+ * GAME_DURATION (dikurangi toleransi jitter timer client).
+ */
+export const MIN_COMPLETED_PLAY_MS = 8_000
+const TIMER_SLACK_MS = 2_000
+export function minPlayMs(completed: boolean): number {
+  return completed ? MIN_COMPLETED_PLAY_MS : GAME_DURATION * 1000 - TIMER_SLACK_MS
+}
