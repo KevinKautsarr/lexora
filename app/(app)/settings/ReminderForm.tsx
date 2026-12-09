@@ -68,7 +68,7 @@ export default function ReminderForm({
         <p
           role="status"
           className={`rounded-lg px-3 py-2 text-sm ${
-            state.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-danger'
+            state.ok ? 'bg-brand-100 text-brand-700' : 'bg-danger/10 text-danger'
           }`}
         >
           {state.message}

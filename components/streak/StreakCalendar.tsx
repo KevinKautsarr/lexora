@@ -36,7 +36,7 @@ const MONTH_NAMES = [
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
 const FreezeIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-sky-400 text-sky-400" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-freeze text-freeze" aria-hidden="true">
     <path d="M12 2C12 2 6 8.5 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8.5 12 2 12 2Z" />
   </svg>
 )
@@ -173,7 +173,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
           saat bolong; didapat langka dari peti goal harian. */}
       <div className="mb-6">
         <div className="flex items-center gap-3 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-3.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-500/10">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-freeze/10">
             <FreezeIcon />
           </div>
           <div className="min-w-0 flex-1">
@@ -189,7 +189,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                   <span
                     key={i}
                     className={`h-1.5 w-1.5 rounded-full ${
-                      i < freezes ? 'bg-sky-500' : 'bg-zinc-700'
+                      i < freezes ? 'bg-freeze' : 'bg-zinc-700'
                     }`}
                   />
                 ))}
@@ -233,8 +233,8 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                       key={`seg-${sIndex}`}
                       className={`absolute top-1/2 h-10 -translate-y-1/2 rounded-full z-0 ${
                         isCapsule
-                          ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 shadow-lg shadow-orange-600/15'
-                          : 'bg-orange-500 shadow-md shadow-orange-600/20'
+                          ? 'bg-gradient-to-r from-xp-400 via-streak to-danger shadow-lg shadow-streak/15'
+                          : 'bg-streak shadow-md shadow-streak/20'
                       }`}
                       style={{
                         // Kolom selebar (100/7)% ; inset 4px kiri-kanan untuk kapsul,
@@ -265,7 +265,7 @@ export default function StreakCalendar({ completedDates, streakFreezes }: Streak
                         className={`text-sm font-black tabular-nums transition-[transform,color] duration-300
                           ${
                             cell.isActive
-                              ? 'text-zinc-950 scale-105'
+                              ? 'text-on-streak scale-105'
                               : 'text-zinc-400 hover:text-zinc-300'
                           }
                         `}

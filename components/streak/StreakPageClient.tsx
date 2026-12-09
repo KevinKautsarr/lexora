@@ -83,8 +83,8 @@ export default function StreakPageClient({
 
           {/* Perfect Streak Card */}
           <div className="flex items-center gap-4 rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-streak">
-              <Flame size={20} aria-hidden="true" className="fill-orange-500" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-streak/10 text-streak">
+              <Flame size={20} aria-hidden="true" className="fill-streak" />
             </div>
             <p className="text-xs font-bold text-zinc-300 leading-relaxed">
               Keep your <span className="text-streak">Perfect Streak</span> by doing a lesson
@@ -122,7 +122,7 @@ export default function StreakPageClient({
           </div>
 
           {/* Rekor Terbaik */}
-          <section className="rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4 flex items-center justify-between shadow-sm transition-[transform,border-color,background-color] duration-300 hover:border-orange-500/30 hover:bg-orange-500/5 hover:-translate-y-0.5">
+          <section className="rounded-2xl border border-zinc-700 bg-zinc-900/40 p-4 flex items-center justify-between shadow-sm transition-[transform,border-color,background-color] duration-300 hover:border-streak/30 hover:bg-streak/5 hover:-translate-y-0.5">
             <span className="text-xs font-black uppercase tracking-wider text-zinc-500">
               Rekor Streak Terbaik
             </span>
@@ -171,7 +171,7 @@ export default function StreakPageClient({
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black tabular-nums ${
                       i === 0
-                        ? 'bg-orange-500/15 text-streak'
+                        ? 'bg-streak/15 text-streak'
                         : 'bg-zinc-800 text-zinc-400'
                     }`}
                   >
@@ -186,7 +186,7 @@ export default function StreakPageClient({
                     )}
                   </span>
                   <span className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-streak">
-                    <Flame size={14} aria-hidden className="fill-orange-500/30" />
+                    <Flame size={14} aria-hidden className="fill-streak/30" />
                     {u.streak}
                   </span>
                 </li>

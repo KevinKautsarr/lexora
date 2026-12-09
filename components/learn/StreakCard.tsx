@@ -31,7 +31,7 @@ export default async function StreakCard() {
 
       {/* Current streak — prominently displayed with mascot */}
       <div className={`mb-3 flex items-center gap-4 rounded-xl bg-zinc-900/40 p-3 border ${
-        isInDanger ? 'border-orange-500/30' : 'border-zinc-700/40'
+        isInDanger ? 'border-streak/30' : 'border-zinc-700/40'
       }`}>
         <div className="shrink-0 rounded-lg bg-transparent p-1">
           <Mascot pose={pose} size={56} />

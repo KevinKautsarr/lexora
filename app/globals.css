@@ -42,6 +42,26 @@
   --color-booster: #6b21a8;
   --color-brand-text: #356040; /* brand sbg teks di krem — brand-600 hanya 3.89:1 */
 
+  /* ── Pasangan "isi solid + teks di atasnya". Token status di atas aman
+     sebagai TEKS; saat dipakai sebagai latar solid (bg-streak, bg-success…)
+     teksnya WAJIB text-on-* — di light token gelap → teks terang, di dark
+     token terang → teks gelap. Jangan pakai text-white/text-zinc-950 di atas
+     warna: skala zinc dibalik, zinc-950 di light = krem. */
+  --color-on-streak: #fff8f0;
+  --color-on-success: #f2fbf4;
+  --color-on-danger: #fff5f5;
+  --color-on-booster: #faf5ff;
+  --color-on-warning: #fbf6e6;
+  --color-freeze: #1b6a96; /* es — Streak Freeze */
+  --color-on-freeze: #f0f9ff;
+  --color-on-xp: #2a1d05; /* teks di atas bg-xp-400/500 (dua tema) */
+  /* Angka & ikon streak BESAR (≥24px cukup 3:1) — api yang benar-benar oranye,
+     bukan karat seperti --color-streak yang digelapkan utk teks kecil. */
+  --color-streak-display: #d9480f;
+  /* Tepi bawah tombol/kartu 3D — SELALU lebih gelap dari muka bg-brand-600
+     di kedua tema (brand-700 di dark justru lebih terang). */
+  --color-brand-lip: #40513b;
+
   /* ── XP / Achievement (golden) — DIPISAH dari streak (oranye) ──
      Khusus indikator XP & pencapaian, biar beda kanal dari api/streak.
      500 = emas utama (#E0B04A). Dipakai via bg-xp-*, text-xp-*. */
@@ -120,6 +140,15 @@
     --color-danger: #fca5a5;
     --color-booster: #c4b5fd;
     --color-brand-text: #7fae76;
+    --color-on-streak: #1f0d03;
+    --color-on-success: #062712;
+    --color-on-danger: #2a0707;
+    --color-on-booster: #1e0b38;
+    --color-on-warning: #2a1d05;
+    --color-freeze: #7cc4ea;
+    --color-on-freeze: #04202f;
+    --color-streak-display: #fb923c;
+    --color-brand-lip: #4e7a4b;
     /* XP: shade terang (sbg bg) digelapkan; teks diterangkan. */
     --color-xp-50: #2a2410;
     --color-xp-100: #322a12;
@@ -154,6 +183,15 @@
   --color-danger: #fca5a5;
   --color-booster: #c4b5fd;
   --color-brand-text: #7fae76;
+  --color-on-streak: #1f0d03;
+  --color-on-success: #062712;
+  --color-on-danger: #2a0707;
+  --color-on-booster: #1e0b38;
+  --color-on-warning: #2a1d05;
+  --color-freeze: #7cc4ea;
+  --color-on-freeze: #04202f;
+  --color-streak-display: #fb923c;
+  --color-brand-lip: #4e7a4b;
   --color-xp-50: #2a2410;
   --color-xp-100: #322a12;
   --color-xp-200: #4a3d18;

@@ -211,7 +211,7 @@ export default async function LearnPage({
                     {level.name}
                   </h2>
                   {isActive && (
-                    <span className="ml-auto rounded-full bg-brand-500/15 px-3 py-1 text-xs font-bold text-brand-text">
+                    <span className="ml-auto rounded-full bg-brand-500/15 px-3 py-1 text-xs font-bold text-zinc-100">
                       Sedang ditempuh
                     </span>
                   )}

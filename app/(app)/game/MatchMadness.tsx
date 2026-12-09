@@ -433,7 +433,7 @@ export default function MatchMadness({
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-4 py-1.5 font-mono text-base font-black tracking-tight tabular-nums transition border ${
             timeLeft <= 10
-              ? 'bg-red-500/20 text-danger border-red-500 animate-pulse-red'
+              ? 'bg-danger/20 text-danger border-danger animate-pulse-red'
               : 'bg-zinc-800 border-zinc-700 text-zinc-300'
           }`}
           role="timer"
@@ -448,9 +448,9 @@ export default function MatchMadness({
         <div
           className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${
             timeLeft <= 10
-              ? 'bg-gradient-to-r from-red-500 to-rose-600 animate-pulse'
+              ? 'bg-gradient-to-r from-danger to-danger animate-pulse'
               : timeLeft <= 25
-              ? 'bg-gradient-to-r from-amber-400 to-amber-500'
+              ? 'bg-gradient-to-r from-xp-400 to-xp-400'
               : 'bg-gradient-to-r from-brand-400 to-brand-500'
           }`}
           style={{ width: `${(timeLeft / GAME_DURATION) * 100}%` }}

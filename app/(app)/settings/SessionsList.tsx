@@ -125,7 +125,7 @@ export default function SessionsList({
             <p
               role={feedback.ok ? 'status' : 'alert'}
               className={`rounded-lg px-3 py-2 text-sm ${
-                feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-danger'
+                feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-danger/10 text-danger'
               }`}
             >
               {feedback.message}
@@ -135,7 +135,7 @@ export default function SessionsList({
           <button
             type="submit"
             disabled={pending}
-            className="flex items-center justify-center gap-2 self-start rounded-xl border border-zinc-700 bg-zinc-800/60 px-4 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-danger disabled:opacity-50 cursor-pointer"
+            className="flex items-center justify-center gap-2 self-start rounded-xl border border-zinc-700 bg-zinc-800/60 px-4 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-danger/40 hover:bg-danger/8 hover:text-danger disabled:opacity-50 cursor-pointer"
           >
             <LogOut size={16} aria-hidden />
             {pending ? 'Mengeluarkan…' : `Keluar dari ${otherCount} perangkat lain`}
@@ -147,7 +147,7 @@ export default function SessionsList({
         <p
           role={feedback.ok ? 'status' : 'alert'}
           className={`rounded-lg px-3 py-2 text-sm ${
-            feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-danger'
+            feedback.ok ? 'bg-brand-100 text-brand-700' : 'bg-danger/10 text-danger'
           }`}
         >
           {feedback.message}

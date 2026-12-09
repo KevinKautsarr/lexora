@@ -49,7 +49,7 @@ export default function LeaveGameDialog({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-sm rounded-3xl border border-zinc-700 bg-zinc-800 p-6 text-center shadow-2xl"
       >
-        <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/10 text-danger">
+        <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-danger/10 text-danger">
           <LogOut size={22} aria-hidden />
         </span>
         <h2 id="leave-game-title" className="font-display text-xl font-extrabold text-zinc-100">
@@ -71,7 +71,7 @@ export default function LeaveGameDialog({
             ref={leaveRef}
             type="button"
             onClick={onLeave}
-            className="min-h-11 rounded-2xl border border-zinc-700 px-6 py-3 text-sm font-bold text-danger transition-colors hover:bg-red-500/10 cursor-pointer"
+            className="min-h-11 rounded-2xl border border-zinc-700 px-6 py-3 text-sm font-bold text-danger transition-colors hover:bg-danger/10 cursor-pointer"
           >
             Keluar
           </button>

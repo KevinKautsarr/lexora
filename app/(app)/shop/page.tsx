@@ -48,7 +48,7 @@ export default async function ShopPage() {
       {/* ── Hero: dompet gems ───────────────────────────────────── */}
       <section
         aria-label="Saldo gems"
-        className="relative overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-brand-100 to-brand-50 px-5 py-5"
+        className="relative overflow-hidden rounded-3xl border border-success/25 bg-gradient-to-br from-brand-100 to-brand-50 px-5 py-5"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
@@ -68,7 +68,7 @@ export default async function ShopPage() {
             </p>
             <p className="text-4xl font-black leading-tight tabular-nums text-success">
               {user.gems.toLocaleString('id-ID')}
-              <span className="ml-1.5 text-sm font-black text-emerald-600/70">gems</span>
+              <span className="ml-1.5 text-sm font-black text-success/70">gems</span>
             </p>
             {/* Sumber gems = ajakan bertindak, bukan catatan kaki */}
             <Link
@@ -99,9 +99,9 @@ export default async function ShopPage() {
           aria-labelledby="freeze-heading"
           className="flex flex-col rounded-3xl border border-zinc-700/60 bg-zinc-800/40 p-5"
         >
-          <div className="relative mb-4 flex h-28 items-center justify-center rounded-2xl border border-sky-500/20 bg-gradient-to-b from-sky-500/15 to-sky-500/5">
-            <Snowflake size={52} className="text-sky-400 drop-shadow-[0_6px_16px_rgba(56,189,248,0.4)]" aria-hidden />
-            <span className="absolute left-2.5 top-2.5 rounded-full border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-sky-400">
+          <div className="relative mb-4 flex h-28 items-center justify-center rounded-2xl border border-freeze/20 bg-gradient-to-b from-freeze/15 to-freeze/5">
+            <Snowflake size={52} className="text-freeze drop-shadow-[0_6px_16px_rgba(56,189,248,0.4)]" aria-hidden />
+            <span className="absolute left-2.5 top-2.5 rounded-full border border-freeze/30 bg-freeze/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-freeze">
               Langka
             </span>
             <span className="absolute right-2.5 top-2.5 rounded-full border border-zinc-600/60 bg-zinc-900/70 px-2 py-0.5 text-xs font-black tabular-nums text-zinc-300">

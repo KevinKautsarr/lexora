@@ -112,7 +112,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
           {/* Confetti ring */}
           {phase === 'open' || phase === 'items' ? (
             <div
-              className="confetti-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-36 w-36 rounded-full border-4 border-amber-400/40 pointer-events-none"
+              className="confetti-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-36 w-36 rounded-full border-4 border-xp-400/40 pointer-events-none"
               aria-hidden="true"
             />
           ) : null}
@@ -142,7 +142,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
         {phase === 'items' && (
           <div className="relative z-10 flex flex-col items-center gap-4 w-full">
             {/* Gems */}
-            <div className="reward-fly flex items-center gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/15 px-5 py-3">
+            <div className="reward-fly flex items-center gap-3 rounded-2xl border border-xp-400/40 bg-xp-400/15 px-5 py-3">
               <div className="gem-float relative h-10 w-10 shrink-0">
                 <Image
                   src="/icons-flat/128/gem-emerald.png"
@@ -163,7 +163,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
             {/* Booster Potion — hanya tampil jika ada reward booster */}
             {boosterReward && boosterReward.boosterMultiplier && (
               <div
-                className="reward-fly flex items-center gap-3 rounded-2xl border border-purple-500/40 bg-purple-500/15 px-5 py-3"
+                className="reward-fly flex items-center gap-3 rounded-2xl border border-booster/40 bg-booster/15 px-5 py-3"
                 style={{ animationDelay: '0.1s' }}
               >
                 <div className="relative h-10 w-10 shrink-0">
@@ -193,7 +193,7 @@ export default function GoalRewardModal({ rewards, onClose }: GoalRewardModalPro
           <button
             type="button"
             onClick={onClose}
-            className="reward-fly relative z-10 w-full min-h-[52px] rounded-2xl border-b-4 border-amber-700 bg-amber-500 px-6 py-3.5 text-base font-black text-zinc-900 transition-[transform,background-color] duration-150 hover:bg-amber-400 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="reward-fly relative z-10 w-full min-h-[52px] rounded-2xl border-b-4 border-black/25 bg-xp-400 px-6 py-3.5 text-base font-black text-on-xp transition-[transform,background-color] duration-150 hover:bg-xp-400 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-xp-400"
             style={{ animationDelay: '0.2s' }}
           >
             Klaim Hadiah!

@@ -11,9 +11,9 @@ const BASE =
 const STATE_CLASS: Record<MatchCardState, string> = {
   matched: 'invisible pointer-events-none',
   success:
-    'border-green-600 bg-green-500/10 text-success border-b-2 translate-y-[2px] animate-success-pop',
+    'border-success bg-success/10 text-success border-b-2 translate-y-[2px] animate-success-pop',
   wrong:
-    'border-red-500 bg-red-500/10 text-danger border-b-2 translate-y-[2px] animate-shake',
+    'border-danger bg-danger/10 text-danger border-b-2 translate-y-[2px] animate-shake',
   selected: 'border-brand-500 bg-brand-500/10 text-brand-700 border-b-2 translate-y-[2px]',
   idle: 'border-zinc-700 bg-zinc-800 text-zinc-100 hover:border-brand-500/60 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 cursor-pointer',
 }

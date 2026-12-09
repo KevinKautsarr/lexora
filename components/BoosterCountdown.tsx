@@ -43,7 +43,7 @@ export default function BoosterCountdown({ expiryAt, multiplier }: BoosterCountd
   if (!active) return null
 
   return (
-    <div className="flex items-center justify-center gap-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 px-3 py-1.5 transition duration-300">
+    <div className="flex items-center justify-center gap-1.5 rounded-xl bg-booster/10 border border-booster/30 px-3 py-1.5 transition duration-300">
       <div className="relative h-5 w-5 shrink-0">
         <Image
           src="/icons-flat/128/booster-potion-2x.png"

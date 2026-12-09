@@ -189,7 +189,7 @@ export default function MatchSimulation() {
           </div>
           <button
             onClick={handleReset}
-            className="flex items-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-500 px-5 py-2.5 text-sm font-black text-zinc-900 hover:bg-brand-400 transition cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border-b-4 border-brand-lip bg-brand-500 px-5 py-2.5 text-sm font-black text-zinc-900 hover:bg-brand-400 transition cursor-pointer"
           >
             <RotateCcw size={14} /> Main Lagi
           </button>

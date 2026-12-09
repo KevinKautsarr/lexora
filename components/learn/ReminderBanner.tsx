@@ -35,10 +35,10 @@ export default function ReminderBanner({
   return (
     <div
       role="status"
-      className="relative flex items-center gap-3 rounded-2xl border border-orange-500/30 bg-orange-500/10 px-4 py-3"
+      className="relative flex items-center gap-3 rounded-2xl border border-streak/30 bg-streak/10 px-4 py-3"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-streak">
-        <Flame size={18} aria-hidden className="fill-orange-500" />
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-streak/15 text-streak">
+        <Flame size={18} aria-hidden className="fill-streak" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-bold text-zinc-100">
@@ -50,7 +50,7 @@ export default function ReminderBanner({
       </div>
       <Link
         href="/learn"
-        className="shrink-0 rounded-xl border-b-2 border-orange-700 bg-orange-500 px-3 py-1.5 text-xs font-black text-white transition-colors hover:bg-orange-400"
+        className="shrink-0 rounded-xl border-b-2 border-black/25 bg-streak px-3 py-1.5 text-xs font-black text-on-streak transition-colors hover:brightness-110"
       >
         Belajar
       </Link>

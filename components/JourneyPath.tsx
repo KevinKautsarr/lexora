@@ -101,7 +101,7 @@ function NodeCard({
         <Link
           href={`/game/${lesson.id}`}
           tabIndex={closing ? -1 : 0}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-b-4 border-brand-700 bg-brand-600 px-4 py-2.5 text-sm font-black text-on-brand transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-b-4 border-brand-lip bg-brand-600 px-4 py-2.5 text-sm font-black text-on-brand transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2"
         >
           {isCompleted ? 'Ulas' : 'Mulai'}
           <ArrowRight size={15} aria-hidden />
@@ -206,7 +206,7 @@ function SingleNode({
           (kartu popover muncul di bawah, jadi keduanya tak pernah tabrakan). */}
       {isActiveLessonNode && (
         <span
-          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 -translate-x-1/2 rounded-full border-b-2 border-brand-700 bg-brand-600 px-3 py-1 text-xs font-black uppercase tracking-wide text-on-brand shadow-md"
+          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 -translate-x-1/2 rounded-full border-b-2 border-brand-lip bg-brand-600 px-3 py-1 text-xs font-black uppercase tracking-wide text-on-brand shadow-md"
           aria-hidden="true"
         >
           Mulai
@@ -276,10 +276,10 @@ function UnitBanner({
   total: number
 }) {
   return (
-    <div className="sticky top-[4rem] z-50 mb-2 flex w-full overflow-hidden rounded-2xl border-b-4 border-brand-700 bg-brand-600 text-white shadow-sm lg:top-2">
+    <div className="sticky top-[4rem] z-50 mb-2 flex w-full overflow-hidden rounded-2xl border-b-4 border-brand-lip bg-brand-600 text-on-brand shadow-sm lg:top-2">
       <div className="min-w-0 flex-1 px-4 py-3">
         <h2 className="text-base font-extrabold leading-snug text-balance">{title}</h2>
-        <p className="mt-0.5 text-xs font-semibold tabular-nums text-brand-100">
+        <p className="mt-0.5 text-xs font-semibold tabular-nums text-on-brand">
           {levelCode ? `${levelCode} · ` : ''}Unit {order} · {done}/{total} lesson
         </p>
       </div>

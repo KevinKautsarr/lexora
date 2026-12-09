@@ -49,7 +49,7 @@ export default function AuthField({
             isPassword ? 'pr-12' : 'pr-4'
           } ${
             error
-              ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+              ? 'border-danger focus:border-danger focus:ring-danger'
               : 'border-zinc-700/60 focus:border-brand-500/80 focus:ring-brand-500/80'
           }`}
         />

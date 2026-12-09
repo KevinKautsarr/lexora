@@ -56,28 +56,28 @@ export default function ResetNotification({
       title: 'Selamat! Kamu Naik Kelas!',
       desc: `Hebat banget! Berkat konsistensi belajarmu minggu lalu, kamu naik ke Divisi ${getDivisionName(currentDivision)}. Terus pertahankan prestasimu!`,
       mascot: 'graduation' as const,
-      gradient: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30',
-      badgeColor: 'bg-emerald-500/10 text-success border-emerald-500/20',
+      gradient: 'from-success/20 to-success/10 border-success/30',
+      badgeColor: 'bg-success/10 text-success border-success/20',
       icon: <ArrowUp className="text-success" size={16} />,
-      buttonColor: 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-950/20',
+      buttonColor: 'bg-success text-on-success hover:brightness-110 shadow-black/20',
     },
     demoted: {
       title: 'Yah, Kamu Turun Divisi',
       desc: `Minggu lalu kamu kurang aktif sehingga turun ke Divisi ${getDivisionName(currentDivision)}. Jangan berkecil hati, ayo lebih giat belajar minggu ini untuk naik kembali!`,
       mascot: 'confused' as const,
-      gradient: 'from-rose-500/20 to-zinc-900/10 border-rose-500/30',
-      badgeColor: 'bg-rose-500/10 text-danger border-rose-500/20',
+      gradient: 'from-danger/20 to-zinc-900/10 border-danger/30',
+      badgeColor: 'bg-danger/10 text-danger border-danger/20',
       icon: <ArrowDown className="text-danger" size={16} />,
-      buttonColor: 'bg-rose-600 hover:bg-rose-500 shadow-rose-950/20',
+      buttonColor: 'bg-danger text-on-danger hover:brightness-110 shadow-black/20',
     },
     champion: {
       title: 'Juara Divisi Emas!',
       desc: 'Luar biasa! Kamu berhasil menjuarai dan mempertahankan posisi puncak di Divisi Emas. Kamu adalah pembelajar legendaris Lexora!',
       mascot: 'trophy' as const,
-      gradient: 'from-yellow-500/20 to-amber-500/10 border-yellow-500/30 shadow-yellow-500/5',
-      badgeColor: 'bg-yellow-500/10 text-warning border-yellow-500/20',
+      gradient: 'from-xp-400/20 to-xp-400/10 border-xp-400/30 shadow-xp-400/5',
+      badgeColor: 'bg-xp-400/10 text-warning border-xp-400/20',
       icon: <Trophy className="text-warning" size={16} />,
-      buttonColor: 'bg-yellow-600 hover:bg-yellow-500 shadow-yellow-950/20',
+      buttonColor: 'bg-xp-400 text-on-xp hover:brightness-110 shadow-black/20',
     },
     stayed: {
       title: 'Kamu Bertahan di Divisi!',
@@ -86,7 +86,7 @@ export default function ResetNotification({
       gradient: 'from-brand-500/20 to-zinc-900/10 border-brand-500/30',
       badgeColor: 'bg-brand-500/10 text-brand-text border-brand-500/20',
       icon: <Zap className="text-brand-400" size={16} />,
-      buttonColor: 'bg-brand-600 hover:bg-brand-700 shadow-brand-950/20',
+      buttonColor: 'bg-brand-600 text-on-brand hover:bg-brand-700 shadow-brand-950/20',
     },
   }[type]
 
@@ -128,7 +128,7 @@ export default function ResetNotification({
           <button
             onClick={handleClose}
             disabled={isClosing}
-            className={`mt-6 w-full rounded-2xl py-3.5 text-sm font-black text-white transition transform hover:scale-[1.02] active:scale-98 cursor-pointer ${config.buttonColor} shadow-lg disabled:opacity-50`}
+            className={`mt-6 w-full rounded-2xl py-3.5 text-sm font-black transition transform hover:scale-[1.02] active:scale-98 cursor-pointer ${config.buttonColor} shadow-lg disabled:opacity-50`}
           >
             {isClosing ? 'Memproses...' : 'Lanjutkan Belajar'}
           </button>

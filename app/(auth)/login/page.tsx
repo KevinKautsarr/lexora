@@ -93,7 +93,7 @@ export default function LoginPage() {
           <p
             ref={errorRef}
             tabIndex={-1}
-            className="mb-4 rounded-xl bg-red-500/10 border border-red-500/20 px-4 py-3 text-xs font-medium text-danger focus:outline-none"
+            className="mb-4 rounded-xl bg-danger/10 border border-danger/20 px-4 py-3 text-xs font-medium text-danger focus:outline-none"
             role="alert"
           >
             {error}
