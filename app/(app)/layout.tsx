@@ -27,8 +27,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         Lompat ke konten
       </a>
       <Sidebar />
-      {/* Mobile: tanpa offset kiri, BottomNav di bawah. Desktop: offset sidebar. */}
-      <div className="flex flex-1 flex-col lg:pl-56">
+      {/* Mobile: tanpa offset kiri, BottomNav di bawah. Desktop: offset sidebar.
+          min-w-0 wajib: flex item punya min-width:auto, jadi tanpa ini konten
+          dengan teks panjang (nama/email) melebarkan halaman melewati layar. */}
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-56">
         {/* Header hanya di mobile — cuma logo. Stats pindah ke sidebar Journey.
             Di desktop logo sudah ada di sidebar kiri, jadi header tak diperlukan. */}
         <header className="flex h-16 items-center border-b border-zinc-800 px-4 sm:px-8 lg:hidden">
