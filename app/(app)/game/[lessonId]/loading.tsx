@@ -3,7 +3,7 @@ import { SkeletonBox, SkeletonLine } from '@/components/Skeleton'
 // Skeleton instan saat masuk ke game lesson: header nav + kolom info + board.
 export default function LessonGameLoading() {
   return (
-    <main className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full max-w-6xl">
       {/* Navigation header */}
       <div className="mb-6 flex items-center justify-between border-b border-zinc-700/60 pb-4">
         <SkeletonBox className="h-9 w-28 rounded-xl" />
@@ -41,6 +41,6 @@ export default function LessonGameLoading() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   )
 }

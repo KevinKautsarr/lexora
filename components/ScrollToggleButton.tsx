@@ -77,7 +77,7 @@ export default function ScrollToggleButton() {
                  rounded-2xl border border-zinc-700 bg-zinc-800/90
                  text-brand-text shadow-xl backdrop-blur-md
                  transition hover:bg-zinc-700 active:scale-95
-                 cursor-pointer focus:outline-none"
+                 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
       aria-label="Scroll ke pelajaran aktif"
     >
       {direction === 'down' ? (

@@ -412,10 +412,10 @@ export default function MatchMadness({
     <div className="mx-auto w-full max-w-2xl">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="flex items-center gap-2 text-xl font-black text-zinc-100">
+          <h2 className="flex items-center gap-2 text-xl font-black text-zinc-100">
             <Zap size={20} className="shrink-0 text-brand-500" aria-hidden />
             Match Madness
-          </h1>
+          </h2>
           {/* Satu baris status yang tingginya tetap: petunjuk sebelum mulai,
               skor sesudahnya. Tidak ada blok yang muncul/hilang, jadi papan
               tidak melompat dan tetap dekat dengan layar atas di HP. */}

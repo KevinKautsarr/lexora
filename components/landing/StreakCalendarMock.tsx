@@ -89,7 +89,7 @@ export default function StreakCalendarMock() {
         <div className="flex items-center gap-2">
           <Flame className="text-streak fill-orange-500 animate-pulse" size={20} />
           <div>
-            <h4 className="text-sm font-black text-zinc-100">14 Hari Streak!</h4>
+            <p className="text-sm font-black text-zinc-100">14 Hari Streak!</p>
             <p className="text-xs text-zinc-400">Target Harian Tercapai</p>
           </div>
         </div>

@@ -48,7 +48,7 @@ export default function MobilePathMock() {
         />
         <div className="relative">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-100">Section 1</p>
-          <h4 className="mt-0.5 text-sm font-extrabold text-white">Kehidupan Sehari-hari</h4>
+          <p className="mt-0.5 text-sm font-extrabold text-white">Kehidupan Sehari-hari</p>
         </div>
       </div>
 

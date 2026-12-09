@@ -20,7 +20,7 @@ export default function AchievementMock({ totalBadges }: { totalBadges: number }
       {/* Header */}
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-black text-zinc-100 tracking-tight">Pencapaian</h3>
+          <p className="text-sm font-black text-zinc-100 tracking-tight">Pencapaian</p>
           <p className="text-xs font-bold text-zinc-500">Progres belajarmu, terekam otomatis</p>
         </div>
         <span className="rounded-full bg-brand-500/15 border border-brand-500/30 px-2.5 py-1 text-xs font-black text-brand-text tabular-nums">

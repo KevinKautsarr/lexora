@@ -130,10 +130,10 @@ export default function MatchSimulation() {
 
       {/* Header — matches real game */}
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-base font-black text-zinc-100 flex items-center gap-1.5">
+        <p className="text-base font-black text-zinc-100 flex items-center gap-1.5">
           <Zap size={16} className="text-brand-500" aria-hidden />
           Match Madness
-        </h3>
+        </p>
         <div
           className={`flex items-center gap-1.5 rounded-2xl px-3 py-1 font-mono text-sm font-black tabular-nums border transition ${
             timeLeft <= 10

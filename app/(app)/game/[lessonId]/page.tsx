@@ -47,7 +47,7 @@ export default async function LessonGamePage({
   const startToken = createGameToken(sessionUser.id, lesson.id)
 
   return (
-    <main className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full max-w-6xl">
       {/* ── Navigation header ── */}
       <div className="mb-4 flex items-center justify-between border-b border-zinc-700/60 pb-3 sm:mb-6 sm:pb-4">
         <Link
@@ -109,6 +109,6 @@ export default async function LessonGamePage({
           <MatchMadness pairs={pairs} lessonId={lesson.id} userXp={user.xp} startToken={startToken} />
         </section>
       </div>
-    </main>
+    </div>
   )
 }

@@ -88,11 +88,13 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
           <div className="flex items-center gap-2 md:hidden">
             <ThemeButton />
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center rounded-xl p-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 focus:outline-none"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-brand-500"
               aria-expanded={isOpen}
+              aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
             </button>
           </div>
         </div>

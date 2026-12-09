@@ -56,7 +56,7 @@ export default async function PracticePage() {
   const currentLevel = levelForXp(user.xp)
 
   return (
-    <main className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full max-w-6xl">
       {/* ── Header baris atas ── */}
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
@@ -122,6 +122,6 @@ export default async function PracticePage() {
           <MatchMadness pairs={pairs} userXp={user.xp} />
         </section>
       </div>
-    </main>
+    </div>
   )
 }
