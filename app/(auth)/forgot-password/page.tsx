@@ -103,7 +103,7 @@ export default function ForgotPasswordPage() {
 
         <Link
           href="/login"
-          className="mt-6 flex items-center justify-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-500 transition-colors hover:underline focus-visible:outline-none"
+          className="mt-6 flex items-center justify-center gap-1.5 text-xs font-bold text-brand-text hover:text-brand-700 transition-colors hover:underline focus-visible:outline-none"
         >
           <ArrowLeft size={14} aria-hidden />
           Kembali ke halaman masuk

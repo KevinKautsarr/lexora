@@ -70,8 +70,8 @@ export default async function Home() {
             {/* Content right column */}
             <div className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 flex flex-col justify-center items-center lg:items-start">
               {/* Promo Badge */}
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3.5 py-1.5 text-xs font-black text-brand-600 border border-brand-500/20 mb-6">
-                <Zap size={14} className="fill-brand-600 text-brand-600" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3.5 py-1.5 text-xs font-black text-brand-text border border-brand-500/20 mb-6">
+                <Zap size={14} className="fill-brand-600 text-brand-text" />
                 <span>100% GRATIS & TANPA IKLAN</span>
               </div>
 
@@ -479,9 +479,9 @@ export default async function Home() {
               </span>
             </div>
             <div className="flex gap-6 text-xs font-semibold text-zinc-400">
-              <a href="#fitur" className="inline-flex min-h-11 items-center hover:text-brand-500">Fitur</a>
-              <a href="#metodologi" className="inline-flex min-h-11 items-center hover:text-brand-500">Metodologi</a>
-              <a href="#faq" className="inline-flex min-h-11 items-center hover:text-brand-500">FAQ</a>
+              <a href="#fitur" className="inline-flex min-h-11 items-center hover:text-brand-700">Fitur</a>
+              <a href="#metodologi" className="inline-flex min-h-11 items-center hover:text-brand-700">Metodologi</a>
+              <a href="#faq" className="inline-flex min-h-11 items-center hover:text-brand-700">FAQ</a>
             </div>
           </div>
 

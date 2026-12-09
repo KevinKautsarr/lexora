@@ -82,7 +82,7 @@ export default function MobilePathMock() {
                   />
                   {/* Active indicator badge */}
                   {isActive && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[8px] font-black animate-pulse">
+                    <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-xs font-black animate-pulse">
                       !
                     </span>
                   )}

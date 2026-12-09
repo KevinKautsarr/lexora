@@ -39,6 +39,8 @@
   --color-warning: #6f511a;
   --color-success: #266339;
   --color-danger: #9a1b1b;
+  --color-booster: #6b21a8;
+  --color-brand-text: #356040; /* brand sbg teks di krem — brand-600 hanya 3.89:1 */
 
   /* ── XP / Achievement (golden) — DIPISAH dari streak (oranye) ──
      Khusus indikator XP & pencapaian, biar beda kanal dari api/streak.
@@ -116,6 +118,8 @@
     --color-warning: #e0b04a;
     --color-success: #4ade80;
     --color-danger: #fca5a5;
+    --color-booster: #c4b5fd;
+    --color-brand-text: #7fae76;
     /* XP: shade terang (sbg bg) digelapkan; teks diterangkan. */
     --color-xp-50: #2a2410;
     --color-xp-100: #322a12;
@@ -148,6 +152,8 @@
   --color-warning: #e0b04a;
   --color-success: #4ade80;
   --color-danger: #fca5a5;
+  --color-booster: #c4b5fd;
+  --color-brand-text: #7fae76;
   --color-xp-50: #2a2410;
   --color-xp-100: #322a12;
   --color-xp-200: #4a3d18;

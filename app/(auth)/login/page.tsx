@@ -75,7 +75,7 @@ export default function LoginPage() {
           <Link
             href="/login"
             aria-current="page"
-            className="flex-1 text-center pb-3 text-base font-bold transition-all relative text-zinc-100 focus-visible:outline-none focus-visible:text-brand-600"
+            className="flex-1 text-center pb-3 text-base font-bold transition-all relative text-zinc-100 focus-visible:outline-none focus-visible:text-brand-text"
           >
             Masuk
             <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-20 h-[3px] bg-brand-500 rounded-full" />
@@ -148,7 +148,7 @@ export default function LoginPage() {
           {/* Forgot Password */}
           <Link
             href="/forgot-password"
-            className="text-center text-xs font-bold text-brand-600 hover:text-brand-500 transition-colors select-none py-1 hover:underline focus-visible:outline-none"
+            className="text-center text-xs font-bold text-brand-text hover:text-brand-700 transition-colors select-none py-1 hover:underline focus-visible:outline-none"
           >
             Lupa password?
           </Link>
@@ -166,7 +166,7 @@ export default function LoginPage() {
               type="button"
               disabled={googleLoading}
               onClick={handleGoogle}
-              className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-2xl border border-zinc-700/60 bg-zinc-950/80 hover:bg-zinc-950 transition-colors text-xs font-black tracking-wider text-zinc-100 hover:text-brand-600 disabled:opacity-60 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-2xl border border-zinc-700/60 bg-zinc-950/80 hover:bg-zinc-950 transition-colors text-xs font-black tracking-wider text-zinc-100 hover:text-brand-text disabled:opacity-60 cursor-pointer"
             >
               {googleLoading ? (
                 <span
@@ -186,11 +186,11 @@ export default function LoginPage() {
         {/* Agreement Footer */}
         <p className="mt-8 text-center text-xs leading-relaxed text-zinc-400 select-none text-pretty">
           Dengan melanjutkan, kamu menyetujui{' '}
-          <Link href="/terms" className="inline-block py-2.5 text-brand-600 underline hover:text-brand-500">
+          <Link href="/terms" className="inline-block py-2.5 text-brand-text underline hover:text-brand-700">
             Ketentuan Layanan
           </Link>{' '}
           dan{' '}
-          <Link href="/privacy" className="inline-block py-2.5 text-brand-600 underline hover:text-brand-500">
+          <Link href="/privacy" className="inline-block py-2.5 text-brand-text underline hover:text-brand-700">
             Kebijakan Privasi
           </Link>
         </p>

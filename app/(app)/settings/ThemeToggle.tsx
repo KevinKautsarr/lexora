@@ -59,7 +59,7 @@ export default function ThemeToggle() {
             onClick={() => choose(value)}
             className={`flex flex-col items-center gap-2 rounded-2xl border p-4 transition-colors cursor-pointer ${
               active
-                ? 'border-brand-500 bg-brand-500/10 text-brand-600'
+                ? 'border-brand-500 bg-brand-500/10 text-brand-text'
                 : 'border-zinc-700/60 bg-zinc-900/40 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
             }`}
           >

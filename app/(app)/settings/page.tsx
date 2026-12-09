@@ -42,13 +42,13 @@ export default async function SettingsPage() {
         <Link
           href="/profile"
           aria-label="Kembali ke profil"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-800/50 text-zinc-400 transition-colors hover:border-brand-500/40 hover:text-brand-500"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-800/50 text-zinc-400 transition-colors hover:border-brand-500/40 hover:text-brand-700"
         >
           <ArrowLeft size={18} aria-hidden />
         </Link>
         <div>
           <h1 className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight text-zinc-100">
-            <Settings size={24} className="text-brand-600" aria-hidden />
+            <Settings size={24} className="text-brand-text" aria-hidden />
             Pengaturan
           </h1>
           <p className="text-xs text-zinc-500">{user.email}</p>
@@ -140,7 +140,7 @@ export default async function SettingsPage() {
         <p className="mb-4 text-xs text-zinc-500 leading-relaxed">
           Kamu akan dikeluarkan dari sesi aktif. Data belajar kamu tetap aman dan tersimpan.
         </p>
-        <LogoutButton className="flex w-full items-center justify-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/60 px-5 py-3 text-sm font-bold text-zinc-400 transition-all duration-150 hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-rose-400 cursor-pointer" />
+        <LogoutButton className="flex w-full items-center justify-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/60 px-5 py-3 text-sm font-bold text-zinc-400 transition-all duration-150 hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-danger cursor-pointer" />
       </section>
 
       {/* ── Hapus Akun (danger zone, permanen) ──────────────────── */}
@@ -148,7 +148,7 @@ export default async function SettingsPage() {
         className="rounded-3xl border border-rose-500/30 bg-rose-500/5 p-5 sm:p-6"
         aria-labelledby="delete-heading"
       >
-        <h2 id="delete-heading" className="mb-4 flex items-center gap-2 text-sm font-black text-rose-400">
+        <h2 id="delete-heading" className="mb-4 flex items-center gap-2 text-sm font-black text-danger">
           <Trash2 size={16} aria-hidden />
           Hapus Akun
         </h2>

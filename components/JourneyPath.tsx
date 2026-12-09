@@ -100,7 +100,7 @@ function NodeCard({
         <Link
           href={`/game/${lesson.id}`}
           tabIndex={closing ? -1 : 0}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-b-4 border-brand-700 bg-brand-500 px-4 py-2.5 text-sm font-black text-white transition-all hover:bg-brand-400 active:translate-y-0.5 active:border-b-2"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-b-4 border-brand-700 bg-brand-600 px-4 py-2.5 text-sm font-black text-on-brand transition-all hover:bg-brand-500 active:translate-y-0.5 active:border-b-2"
         >
           {isCompleted ? 'Ulas' : 'Mulai'}
           <ArrowRight size={15} aria-hidden />
@@ -205,7 +205,7 @@ function SingleNode({
           (kartu popover muncul di bawah, jadi keduanya tak pernah tabrakan). */}
       {isActiveLessonNode && (
         <span
-          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 -translate-x-1/2 rounded-full border-b-2 border-brand-700 bg-brand-500 px-3 py-1 text-xs font-black uppercase tracking-wide text-white shadow-md"
+          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-10 -translate-x-1/2 rounded-full border-b-2 border-brand-700 bg-brand-600 px-3 py-1 text-xs font-black uppercase tracking-wide text-on-brand shadow-md"
           aria-hidden="true"
         >
           Mulai

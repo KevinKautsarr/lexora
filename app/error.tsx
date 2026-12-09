@@ -36,14 +36,14 @@ export default function ErrorPage({
         <button
           type="button"
           onClick={reset}
-          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-500 px-6 py-2.5 text-sm font-black text-white transition-all hover:bg-brand-400 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-700 bg-brand-600 px-6 py-2.5 text-sm font-black text-on-brand transition-all hover:bg-brand-500 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
         >
           <RotateCcw size={16} aria-hidden />
           Coba lagi
         </button>
         <Link
           href="/learn"
-          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-800/60 px-6 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-brand-500/40 hover:text-brand-500"
+          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-800/60 px-6 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-brand-500/40 hover:text-brand-700"
         >
           <Map size={16} aria-hidden />
           Kembali ke Journey

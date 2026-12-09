@@ -71,7 +71,7 @@ export default async function DailyGoalsCard() {
   return (
     <div className="rounded-xl border border-zinc-700/60 bg-zinc-800/60 p-4">
       <div className="mb-3 flex items-center gap-2">
-        <Target size={18} className="text-brand-600" aria-hidden />
+        <Target size={18} className="text-brand-text" aria-hidden />
         <h3 className="text-sm font-bold text-zinc-100">Daily Goals</h3>
       </div>
 

@@ -83,7 +83,7 @@ function PodiumCard({ rank, name, xpWeek }: { rank: PodiumRank; name: string; xp
       <p className="max-w-[70px] truncate text-center text-xs font-black text-zinc-700 leading-tight">
         {name}
       </p>
-      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-600">
+      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-text">
         <Zap size={9} /> {xpWeek.toLocaleString('id-ID')}
       </p>
       <div className={`${c.height} w-full rounded-t-xl border border-b-0 ${c.borderColor} ${c.bgColor} flex items-start justify-center pt-1.5`}>
@@ -149,7 +149,7 @@ export default function LeaderboardMock() {
                 Lv {Math.floor(u.xp / 500) + 1}
               </span>
             </span>
-            <span className="shrink-0 flex items-center gap-1 text-sm font-black tabular-nums text-brand-600">
+            <span className="shrink-0 flex items-center gap-1 text-sm font-black tabular-nums text-brand-text">
               <Zap size={12} className="text-brand-500" />
               {u.xpWeek.toLocaleString('id-ID')}
             </span>
@@ -159,7 +159,7 @@ export default function LeaderboardMock() {
 
       {/* Promotion zone note */}
       <div className="flex items-center gap-2 rounded-xl border border-brand-400/40 bg-brand-100/40 px-3 py-2">
-        <ArrowUp size={13} className="text-brand-600 shrink-0" />
+        <ArrowUp size={13} className="text-brand-text shrink-0" />
         <p className="text-xs font-bold text-brand-700">
           Top 3 dengan XP tertinggi minggu ini naik divisi!
         </p>

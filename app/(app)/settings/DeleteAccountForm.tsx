@@ -32,7 +32,7 @@ export default function DeleteAccountForm({
   return (
     <form action={formAction} className="flex flex-col gap-3">
       <p className="text-xs text-zinc-500 leading-relaxed">
-        Tindakan ini <span className="font-bold text-rose-400">permanen</span>. Semua data
+        Tindakan ini <span className="font-bold text-danger">permanen</span>. Semua data
         belajar — streak, XP, progres, gems — akan dihapus dan tidak bisa dikembalikan.
       </p>
       <label className="flex flex-col gap-1 text-xs font-bold text-zinc-400">

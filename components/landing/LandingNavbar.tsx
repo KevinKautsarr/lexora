@@ -47,7 +47,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-semibold text-zinc-300 transition-colors hover:text-brand-500"
+                className="text-sm font-semibold text-zinc-300 transition-colors hover:text-brand-700"
               >
                 {link.name}
               </a>
@@ -106,7 +106,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="block rounded-xl px-3 py-2 text-base font-semibold text-zinc-300 hover:bg-zinc-800 hover:text-brand-500"
+              className="block rounded-xl px-3 py-2 text-base font-semibold text-zinc-300 hover:bg-zinc-800 hover:text-brand-700"
             >
               {link.name}
             </a>

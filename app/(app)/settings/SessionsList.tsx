@@ -89,7 +89,7 @@ export default function SessionsList({
                 <p className="flex items-center gap-2 text-sm font-bold text-zinc-100">
                   <span className="truncate">{label}</span>
                   {s.isCurrent && (
-                    <span className="shrink-0 rounded-full bg-brand-500/15 border border-brand-500/30 px-2 py-0.5 text-xs font-black uppercase tracking-wide text-brand-600">
+                    <span className="shrink-0 rounded-full bg-brand-500/15 border border-brand-500/30 px-2 py-0.5 text-xs font-black uppercase tracking-wide text-brand-text">
                       Perangkat ini
                     </span>
                   )}
@@ -135,7 +135,7 @@ export default function SessionsList({
           <button
             type="submit"
             disabled={pending}
-            className="flex items-center justify-center gap-2 self-start rounded-xl border border-zinc-700 bg-zinc-800/60 px-4 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-rose-400 disabled:opacity-50 cursor-pointer"
+            className="flex items-center justify-center gap-2 self-start rounded-xl border border-zinc-700 bg-zinc-800/60 px-4 py-2.5 text-sm font-bold text-zinc-300 transition-colors hover:border-rose-500/40 hover:bg-rose-500/8 hover:text-danger disabled:opacity-50 cursor-pointer"
           >
             <LogOut size={16} aria-hidden />
             {pending ? 'Mengeluarkan…' : `Keluar dari ${otherCount} perangkat lain`}

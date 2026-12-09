@@ -59,7 +59,7 @@ export default async function ProfilePage() {
       ? 'text-warning bg-yellow-500/10 border-yellow-500/25'
       : user.division === 'SILVER'
       ? 'text-zinc-300 bg-zinc-500/10 border-zinc-500/25'
-      : 'text-amber-600 bg-amber-500/10 border-amber-500/25'
+      : 'text-warning bg-amber-500/10 border-amber-500/25'
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -179,9 +179,9 @@ export default async function ProfilePage() {
           {/* Longest Streak */}
           <div className="group flex flex-col items-center gap-2 rounded-2xl border border-zinc-700/60 bg-zinc-800/50 p-4 transition-colors hover:border-purple-500/30 hover:bg-purple-500/5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-500/20">
-              <TrendingUp size={20} className="text-purple-400" aria-hidden />
+              <TrendingUp size={20} className="text-booster" aria-hidden />
             </div>
-            <dd className="text-3xl font-black tabular-nums text-purple-400 leading-none">
+            <dd className="text-3xl font-black tabular-nums text-booster leading-none">
               {user.longestStreak}
             </dd>
             <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">Streak Terbaik</dt>

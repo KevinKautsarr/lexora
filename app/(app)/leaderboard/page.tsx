@@ -138,11 +138,11 @@ function PodiumCard({
       >
         {name.slice(0, 2).toUpperCase()}
       </div>
-      <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-600' : 'text-zinc-700'}`}>
+      <p className={`max-w-[76px] truncate text-center text-xs font-black leading-tight ${isMe ? 'text-brand-text' : 'text-zinc-700'}`}>
         {name}
         {isMe && <span className="block text-xs font-bold text-brand-500">(kamu)</span>}
       </p>
-      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-600">
+      <p className="flex items-center gap-0.5 text-xs font-bold tabular-nums text-brand-text">
         <Zap size={9} aria-hidden />
         {xpThisWeek.toLocaleString('id-ID')}
       </p>
@@ -228,7 +228,7 @@ function Row({
         </span>
       </span>
 
-      <span className="shrink-0 flex items-center gap-1 text-sm font-black tabular-nums text-brand-600">
+      <span className="shrink-0 flex items-center gap-1 text-sm font-black tabular-nums text-brand-text">
         <Zap size={12} className="text-brand-500" aria-hidden />
         {xpThisWeek.toLocaleString('id-ID')}
       </span>
@@ -360,7 +360,7 @@ export default async function LeaderboardPage({
                 <span className="text-xs font-black tracking-tight">{m.name}</span>
               </span>
               {isUserDiv && (
-                <span className="absolute -top-1.5 -right-0.5 flex items-center rounded-full bg-brand-500 px-1.5 py-px text-[7px] font-black text-white uppercase border border-zinc-900 shadow-sm">
+                <span className="absolute -top-1.5 -right-0.5 flex items-center rounded-full bg-brand-600 px-1.5 py-px text-xs font-black text-on-brand uppercase border border-zinc-900 shadow-sm">
                   Divisimu
                 </span>
               )}

@@ -23,7 +23,7 @@ function NavLink({
       aria-current={active ? 'page' : undefined}
       onClick={onNavigate}
       className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-semibold transition-colors ${
-        active ? 'text-brand-600' : 'text-zinc-500 hover:text-zinc-300'
+        active ? 'text-brand-text' : 'text-zinc-500 hover:text-zinc-300'
       }`}
     >
       <Icon size={22} aria-hidden strokeWidth={active ? 2.5 : 2} />
@@ -147,7 +147,7 @@ export default function BottomNav() {
               aria-controls={sheetId}
               className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 moreOpen || overflowActive
-                  ? 'text-brand-600'
+                  ? 'text-brand-text'
                   : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >

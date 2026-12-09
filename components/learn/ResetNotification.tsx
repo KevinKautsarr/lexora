@@ -66,8 +66,8 @@ export default function ResetNotification({
       desc: `Minggu lalu kamu kurang aktif sehingga turun ke Divisi ${getDivisionName(currentDivision)}. Jangan berkecil hati, ayo lebih giat belajar minggu ini untuk naik kembali!`,
       mascot: 'confused' as const,
       gradient: 'from-rose-500/20 to-zinc-900/10 border-rose-500/30',
-      badgeColor: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
-      icon: <ArrowDown className="text-rose-400" size={16} />,
+      badgeColor: 'bg-rose-500/10 text-danger border-rose-500/20',
+      icon: <ArrowDown className="text-danger" size={16} />,
       buttonColor: 'bg-rose-600 hover:bg-rose-500 shadow-rose-950/20',
     },
     champion: {

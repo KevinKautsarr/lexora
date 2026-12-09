@@ -196,7 +196,7 @@ export default function MatchSimulation() {
       ) : (
         <>
           {!started && (
-            <div className="mb-3 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-xs font-black uppercase tracking-wider text-brand-400">
+            <div className="mb-3 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-xs font-black uppercase tracking-wider text-brand-text">
               👆 Klik kartu untuk memulai!
             </div>
           )}

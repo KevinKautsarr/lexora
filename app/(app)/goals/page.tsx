@@ -90,7 +90,7 @@ export default async function GoalsPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <h1 className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
-        <Target size={26} className="text-brand-600" aria-hidden />
+        <Target size={26} className="text-brand-text" aria-hidden />
         Daily Goals
       </h1>
 
@@ -110,7 +110,7 @@ export default async function GoalsPage() {
                     done ? 'text-brand-700' : 'text-zinc-100'
                   }`}
                 >
-                  {done && <CheckCircle2 size={16} className="text-brand-600" aria-hidden />}
+                  {done && <CheckCircle2 size={16} className="text-brand-text" aria-hidden />}
                   {goal.label}
                 </span>
                 <span className="text-sm font-bold tabular-nums text-zinc-500">
@@ -163,7 +163,7 @@ export default async function GoalsPage() {
             <h2 className="font-display text-xl font-extrabold tracking-tight text-brand-700">
               Semua goal selesai! 🎉
             </h2>
-            <p className="mt-1 text-sm font-medium text-brand-600">
+            <p className="mt-1 text-sm font-medium text-brand-text">
               Hadiah harian sudah kamu klaim. Sampai jumpa besok!
             </p>
           </div>
@@ -172,7 +172,7 @@ export default async function GoalsPage() {
 
       {/* ── Motivational quote ── */}
       <section className="flex items-start gap-3 rounded-3xl border border-zinc-700 bg-zinc-800/30 p-6">
-        <Sparkles size={20} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
+        <Sparkles size={20} className="mt-0.5 shrink-0 text-brand-text" aria-hidden />
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.15em] text-zinc-500">
             Kutipan hari ini

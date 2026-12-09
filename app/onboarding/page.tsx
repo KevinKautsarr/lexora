@@ -50,7 +50,7 @@ export default async function OnboardingPage() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold text-zinc-100">{level.name}</span>
                     <span className="block text-sm text-zinc-400">{level.description}</span>
-                    <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-brand-600">
+                    <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-brand-text">
                       {isBeginner ? (
                         <>
                           <Rocket size={12} aria-hidden /> Langsung mulai — tanpa tes

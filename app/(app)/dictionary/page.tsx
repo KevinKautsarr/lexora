@@ -94,7 +94,7 @@ export default async function DictionaryPage({
           </h1>
           <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
             Semua kosakata tingkat{' '}
-            <span className="font-black text-brand-600">
+            <span className="font-black text-brand-text">
               {selected.code} · {selected.name}
             </span>
             . Ketuk speaker untuk dengar pengucapannya.

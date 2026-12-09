@@ -36,31 +36,31 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </h2>
           <ul className="flex flex-col gap-4">
             <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-600 border border-zinc-700/60 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-text border border-zinc-700/60 shadow-sm">
                 <Gamepad2 size={20} strokeWidth={2.5} aria-hidden />
               </span>
               <span className="font-bold text-base tracking-wide text-zinc-100">Belajar Sambil Bermain</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-600 border border-zinc-700/60 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-text border border-zinc-700/60 shadow-sm">
                 <Infinity size={20} strokeWidth={2.5} aria-hidden />
               </span>
               <span className="font-bold text-base tracking-wide text-zinc-100">Latihan Tanpa Batas</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-600 border border-zinc-700/60 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-text border border-zinc-700/60 shadow-sm">
                 <User size={20} strokeWidth={2.5} aria-hidden />
               </span>
               <span className="font-bold text-base tracking-wide text-zinc-100">Sesuai Levelmu</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-600 border border-zinc-700/60 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-text border border-zinc-700/60 shadow-sm">
                 <TrendingUp size={20} strokeWidth={2.5} aria-hidden />
               </span>
               <span className="font-bold text-base tracking-wide text-zinc-100">Lacak Progresmu</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-600 border border-zinc-700/60 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-brand-text border border-zinc-700/60 shadow-sm">
                 <BookOpen size={20} strokeWidth={2.5} aria-hidden />
               </span>
               <span className="font-bold text-base tracking-wide text-zinc-100">Kosakata Bertingkat</span>

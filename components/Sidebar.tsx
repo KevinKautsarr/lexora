@@ -35,7 +35,7 @@ export default function Sidebar() {
               aria-current={active ? 'page' : undefined}
               className={`relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-colors ${
                 active
-                  ? 'bg-zinc-800 text-brand-600'
+                  ? 'bg-zinc-800 text-brand-text'
                   : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'
               }`}
             >
@@ -57,7 +57,7 @@ export default function Sidebar() {
           aria-current={pathname === '/settings' || pathname.startsWith('/settings/') ? 'page' : undefined}
           className={`relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-colors ${
             pathname === '/settings' || pathname.startsWith('/settings/')
-              ? 'bg-zinc-800 text-brand-600'
+              ? 'bg-zinc-800 text-brand-text'
               : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'
           }`}
         >
