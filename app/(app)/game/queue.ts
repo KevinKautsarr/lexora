@@ -120,3 +120,30 @@ export function pickReplacement(
   const validIndex = findNonConflicting(waiting, activeWordIds)
   return validIndex !== -1 ? validIndex : 0
 }
+
+/**
+ * Urutan kolom kanan (Inggris) untuk kartu di kolom kiri, TANPA satu pun
+ * pasangan berada di baris yang sama (derangement). Selama ini terjaga,
+ * penggantian kartu juga tak pernah membuat pasangan sebaris: kartu baru
+ * masuk ke baris kiri & kanan pasangan yang baru cocok, dan dua baris itu
+ * memang berbeda.
+ *
+ * - Tanpa `shuffle`: geser satu baris (deterministik) — dipakai untuk render
+ *   server pertama, supaya papan sebelum diacak pun tidak membocorkan jawaban.
+ * - Dengan `shuffle`: acak ulang sampai tak ada baris yang sejajar (rata-rata
+ *   <3 percobaan; batas percobaan jatuh ke versi geser).
+ */
+export function arrangeRightColumn<T>(
+  left: T[],
+  shuffle?: (items: T[]) => T[],
+): T[] {
+  const n = left.length
+  if (n < 2) return [...left]
+  const rotated = left.map((_, i) => left[(i + 1) % n])
+  if (!shuffle) return rotated
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const candidate = shuffle(left)
+    if (candidate.every((item, i) => item !== left[i])) return candidate
+  }
+  return rotated
+}

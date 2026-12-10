@@ -5,7 +5,14 @@ import { useRouter } from 'next/navigation'
 import { Timer, Zap } from 'lucide-react'
 import { submitScore } from './actions'
 import { GAME_DURATION, REPEATS_PER_WORD, computeScore } from './scoring'
-import { buildQueue, initialSlots, pickReplacement, isValidMatch, type CardInstance } from './queue'
+import {
+  arrangeRightColumn,
+  buildQueue,
+  initialSlots,
+  pickReplacement,
+  isValidMatch,
+  type CardInstance,
+} from './queue'
 import MatchCard, { type MatchCardState } from './MatchCard'
 import LeaveGameDialog from './LeaveGameDialog'
 import ResultScreen, { type SubmitState } from './ResultScreen'
@@ -50,7 +57,9 @@ export default function MatchMadness({
   const buildInitial = (roundPairs: WordPair[]) => {
     const queue = buildQueue(roundPairs, REPEATS_PER_WORD, (items) => items)
     const { active, waiting: rest } = initialSlots(queue, roundPairs.length)
-    return { active, waiting: rest, rightOrder: active }
+    // Kolom kanan digeser satu baris: walau JS lambat dan pengacakan belum
+    // jalan, tak ada pasangan yang tampil sebaris.
+    return { active, waiting: rest, rightOrder: arrangeRightColumn(active) }
   }
 
   // active + waiting + rightOrder digabung SATU state supaya penggantian slot
@@ -146,7 +155,7 @@ export default function MatchMadness({
     const queue = buildQueue(currentPairs, REPEATS_PER_WORD, shuffle)
     const { active, waiting: rest } = initialSlots(queue, currentPairs.length)
     const applyShuffledState = () => {
-      setSlots({ active, waiting: rest, rightOrder: shuffle(active) })
+      setSlots({ active, waiting: rest, rightOrder: arrangeRightColumn(active, shuffle) })
       setMatchedInstanceIds(new Set())
       setMatchCount(0)
       setPendingClear(new Set())
@@ -290,7 +299,9 @@ export default function MatchMadness({
 
         // Kartu baru masuk ke posisi kanan yang SAMA dengan kartu yang baru
         // cocok (bukan di-shuffle ulang) — supaya kartu lain yang belum
-        // dicocokkan tidak berpindah posisi & membingungkan pemain.
+        // dicocokkan tidak berpindah posisi & membingungkan pemain. Baris kiri
+        // & kanan ini pasti berbeda (arrangeRightColumn), jadi pasangan baru
+        // juga tidak pernah sebaris.
         const rightSlotIndex = prev.rightOrder.findIndex((c) => c?.instanceId === rightInstanceId)
         const nextRightOrder = [...prev.rightOrder]
         if (rightSlotIndex !== -1) nextRightOrder[rightSlotIndex] = replacement

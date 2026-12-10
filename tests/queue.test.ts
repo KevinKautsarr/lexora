@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  arrangeRightColumn,
   buildQueue,
   effectiveSlotCount,
   initialSlots,
@@ -95,5 +96,40 @@ describe('pickReplacement', () => {
     const active = [card('a', 0)]
     const waiting = [card('a', 1)]
     expect(pickReplacement(active, waiting)).toBe(0)
+  })
+})
+
+describe('arrangeRightColumn', () => {
+  const left = ['a', 'b', 'c', 'd', 'e']
+  const noRowAligned = (right: string[]) => right.every((r, i) => r !== left[i])
+
+  it('tanpa shuffle: tak ada pasangan sebaris (render server)', () => {
+    const right = arrangeRightColumn(left)
+    expect(noRowAligned(right)).toBe(true)
+    expect([...right].sort()).toEqual(left)
+  })
+
+  it('dengan shuffle acak: tak pernah ada pasangan sebaris', () => {
+    const shuffle = <T,>(items: T[]): T[] => {
+      const r = [...items]
+      for (let i = r.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[r[i], r[j]] = [r[j], r[i]]
+      }
+      return r
+    }
+    for (let run = 0; run < 500; run++) {
+      const right = arrangeRightColumn(left, shuffle)
+      expect(noRowAligned(right)).toBe(true)
+      expect([...right].sort()).toEqual(left)
+    }
+  })
+
+  it('shuffle yang selalu identitas jatuh ke versi geser', () => {
+    expect(noRowAligned(arrangeRightColumn(left, identity))).toBe(true)
+  })
+
+  it('satu kartu: dikembalikan apa adanya', () => {
+    expect(arrangeRightColumn(['a'])).toEqual(['a'])
   })
 })
