@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowRight, Crosshair, PartyPopper, Target, Zap } from 'lucide-react'
+import { ArrowRight, Crosshair, PartyPopper, RotateCcw, Target, Volume2, Zap } from 'lucide-react'
 import Mascot from '@/components/Mascot'
 import GoalRewardModal from '@/components/GoalRewardModal'
 import { levelForXp } from '@/lib/level'
 import type { SubmitScoreResult } from './actions'
+import type { WordPair } from './MatchMadness'
 
 // Layar hasil ronde Match Madness — dipisah dari MatchMadness supaya
 // orkestrator game tetap fokus pada state permainan. Confetti hidup di sini
@@ -38,7 +39,9 @@ export default function ResultScreen({
   submit,
   showRewardModal,
   onCloseRewardModal,
+  missedPairs,
   onExit,
+  onRetry,
 }: {
   allMatched: boolean
   isLesson: boolean
@@ -51,7 +54,10 @@ export default function ResultScreen({
   submit: SubmitState
   showRewardModal: boolean
   onCloseRewardModal: () => void
+  /** Pasangan yang sempat salah dipasangkan — daftar "Perlu diulang". */
+  missedPairs: WordPair[]
   onExit: () => void
+  onRetry: () => void
 }) {
   // Partikel confetti di-generate sekali saat mount (layar hasil hanya muncul
   // sesudah game over). useEffect, bukan useMemo — Math.random() tidak boleh
@@ -91,6 +97,10 @@ export default function ResultScreen({
       ? submit.result.totalXp
       : userXp + (isLesson ? (allMatched ? localScore : 0) : 0)
   const currentLevel = levelForXp(finalXp)
+  // Gagal (waktu habis) atau Latihan: aksi utama mengulang ronde di tempat,
+  // Journey jadi aksi kedua. Lesson yang tuntas tetap lanjut ke Journey.
+  const retryFirst = !isLesson || !allMatched
+  const retryLabel = isLesson ? 'Coba lagi' : 'Latihan lagi'
 
   return (
     <>
@@ -206,17 +216,104 @@ export default function ResultScreen({
           </p>
         )}
 
-        {/* Tombol kembali ke Journey dengan look 3D */}
-        <button
-          type="button"
-          disabled={saving}
-          onClick={onExit}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3.5 text-base font-black text-on-brand transition hover:bg-brand-700 sm:py-4 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
-        >
-          Lanjut ke Journey
-          <ArrowRight size={20} aria-hidden />
-        </button>
+        {/* Aksi: satu tombol utama (3D), satu sekunder bila perlu. */}
+        <div className="flex w-full flex-col gap-2.5">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={retryFirst ? onRetry : onExit}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-800 bg-brand-600 px-6 py-3.5 text-base font-black text-on-brand transition hover:bg-brand-700 sm:py-4 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          >
+            {retryFirst ? (
+              <>
+                <RotateCcw size={20} aria-hidden />
+                {retryLabel}
+              </>
+            ) : (
+              <>
+                Lanjut ke Journey
+                <ArrowRight size={20} aria-hidden />
+              </>
+            )}
+          </button>
+          {retryFirst && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={onExit}
+              className="flex min-h-11 w-full items-center justify-center rounded-2xl border-2 border-zinc-700 px-6 py-2.5 text-sm font-black text-zinc-200 transition hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+            >
+              Kembali ke Journey
+            </button>
+          )}
+        </div>
+
+        {/* Di bawah tombol: di HP, aksi utama tetap terlihat tanpa scroll. */}
+        {missedPairs.length > 0 && <MissedWords pairs={missedPairs} />}
       </div>
     </>
+  )
+}
+
+// Daftar kata yang sempat salah, dengan tombol dengar pengucapan (TTS
+// browser, sama seperti Kamus). Inilah bagian "belajar" dari layar hasil:
+// pemain tahu persis kata mana yang perlu diulang.
+function MissedWords({ pairs }: { pairs: WordPair[] }) {
+  const [speakingId, setSpeakingId] = useState<string | null>(null)
+
+  function speak(pair: WordPair) {
+    try {
+      if (!('speechSynthesis' in window)) return
+      window.speechSynthesis.cancel()
+      const u = new SpeechSynthesisUtterance(pair.english)
+      u.lang = 'en-US'
+      u.rate = 0.9
+      u.onend = () => setSpeakingId((cur) => (cur === pair.id ? null : cur))
+      u.onerror = () => setSpeakingId(null)
+      setSpeakingId(pair.id)
+      window.speechSynthesis.speak(u)
+    } catch {
+      setSpeakingId(null)
+    }
+  }
+
+  return (
+    <section aria-labelledby="missed-heading" className="w-full text-left">
+      <h3 id="missed-heading" className="mb-2 text-sm font-black text-zinc-100">
+        Perlu diulang
+        <span className="ml-1.5 font-semibold text-zinc-400">({pairs.length} kata)</span>
+      </h3>
+      <ul className="flex max-h-56 flex-col gap-1.5 overflow-y-auto">
+        {pairs.map((p) => {
+          const speaking = speakingId === p.id
+          return (
+            <li
+              key={p.id}
+              className="flex items-center gap-3 rounded-xl border border-zinc-700/40 bg-zinc-900/30 px-3 py-1.5"
+            >
+              <button
+                type="button"
+                onClick={() => speak(p)}
+                aria-label={`Dengar pengucapan ${p.english}`}
+                aria-pressed={speaking}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 active:scale-95 cursor-pointer ${
+                  speaking
+                    ? 'border-brand-600 bg-brand-600 text-on-brand'
+                    : 'border-brand-500/25 bg-brand-500/10 text-brand-text hover:bg-brand-500/20'
+                }`}
+              >
+                <Volume2 size={17} aria-hidden />
+              </button>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-black leading-tight text-zinc-100">
+                  {p.english}
+                </span>
+                <span className="block truncate text-xs leading-snug text-zinc-400">{p.indonesian}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }

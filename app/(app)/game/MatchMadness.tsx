@@ -93,6 +93,9 @@ export default function MatchMadness({
   const [attempts, setAttempts] = useState(0)
   const [submit, setSubmit] = useState<SubmitState>({ status: 'idle' })
   const [showRewardModal, setShowRewardModal] = useState(false)
+  // Kata yang sempat salah dipasangkan (kiri maupun kanan) — ditampilkan di
+  // layar hasil sebagai "Perlu diulang", urut sesuai kemunculan pertama.
+  const [missedWordIds, setMissedWordIds] = useState<string[]>([])
 
   // Timeout penggantian kartu yang masih tertunda — dibatalkan saat game over
   // atau ronde baru supaya kartu antrian tidak "muncul lagi" setelah selesai.
@@ -315,6 +318,12 @@ export default function MatchMadness({
     } else {
       playSfx('wrong')
       setWrongPair({ left: leftInstanceId, right: rightInstanceId })
+      setMissedWordIds((prev) => {
+        const add = [leftCard?.wordId, rightCard?.wordId].filter(
+          (id): id is string => !!id && !prev.includes(id),
+        )
+        return add.length ? [...prev, ...add] : prev
+      })
     }
   }
 
@@ -364,6 +373,9 @@ export default function MatchMadness({
   )
 
   if (gameOver) {
+    const missedPairs = missedWordIds
+      .map((id) => pairs.find((p) => p.id === id))
+      .filter((p): p is WordPair => !!p)
     return (
       <ResultScreen
         allMatched={allMatched}
@@ -377,7 +389,11 @@ export default function MatchMadness({
         submit={submit}
         showRewardModal={showRewardModal}
         onCloseRewardModal={() => setShowRewardModal(false)}
-        onExit={() => router.push("/learn")}
+        missedPairs={missedPairs}
+        onExit={() => router.push('/learn')}
+        // Muat ulang halaman: lesson butuh token mulai baru dari server (token
+        // sekali pakai), dan Latihan mengambil kata acak baru.
+        onRetry={() => window.location.reload()}
       />
     )
   }
