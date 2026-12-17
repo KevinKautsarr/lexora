@@ -256,7 +256,13 @@ export default async function LeaderboardPage({
   const isDemotion = (rank: number, xpThisWeek: number) =>
     selectedDivision !== 'BRONZE' &&
     (xpThisWeek === 0 || (rank > 3 && rank > topUsers.length - 3))
-  const firstDemotionIdx = restUsers.findIndex((u, i) => isDemotion(i + restStart, u.xpThisWeek))
+  // Minggu baru: belum ada yang punya XP. Podium kosong dan garis degradasi di
+  // atas peringkat 1 membuat semua orang tampak "terancam turun" — ganti dengan
+  // ajakan memulai, dan tunda garis zona sampai ada yang belajar.
+  const weekNotStarted = topThree.length === 0
+  const firstDemotionIdx = weekNotStarted
+    ? -1
+    : restUsers.findIndex((u, i) => isDemotion(i + restStart, u.xpThisWeek))
   const myDivisionIdx = DIVISION_ORDER.indexOf(parseDivision(me.division, 'BRONZE'))
   const nextDivisionName =
     selectedDivision === 'GOLD' ? null : DIVISION_META[DIVISION_ORDER[DIVISION_ORDER.indexOf(selectedDivision) + 1]].name
@@ -338,7 +344,30 @@ export default async function LeaderboardPage({
         />
       ) : (
         <>
-          {/* ── Podium Top 3 ──────────────────────────────────────── */}
+          {/* ── Podium Top 3 (atau ajakan memulai di minggu baru) ──── */}
+          {weekNotStarted ? (
+            <section
+              aria-labelledby="week-start-heading"
+              className="flex flex-col items-center gap-3 rounded-3xl border border-zinc-800/80 bg-zinc-900/50 px-5 py-6 text-center"
+            >
+              <Trophy size={32} className="text-xp-500" aria-hidden />
+              <h2 id="week-start-heading" className="font-display text-lg font-extrabold text-zinc-100">
+                Minggu baru dimulai
+              </h2>
+              <p className="max-w-xs text-sm leading-relaxed text-zinc-400 text-pretty">
+                Belum ada yang mengumpulkan XP di Liga {meta.name} minggu ini. Selesaikan satu
+                lesson untuk naik ke podium lebih dulu.
+              </p>
+              {me.division === selectedDivision && (
+                <Link
+                  href="/learn"
+                  className="mt-1 inline-flex min-h-11 items-center justify-center rounded-xl border-b-4 border-brand-lip bg-brand-600 px-5 py-2.5 text-sm font-black text-on-brand transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                >
+                  Mulai lesson
+                </Link>
+              )}
+            </section>
+          ) : (
             <div className="rounded-3xl border border-zinc-800/80 bg-zinc-900/50 px-4 pb-2 pt-4">
               <h2 className="sr-only">Posisi teratas minggu ini</h2>
               <div className="grid grid-cols-3 items-end gap-2">
@@ -364,6 +393,7 @@ export default async function LeaderboardPage({
                 })}
               </div>
             </div>
+          )}
 
           {/* ── Daftar peringkat berikutnya — dengan garis zona promosi/degradasi ── */}
           <ol className="flex flex-col gap-1" aria-label="Peringkat">
