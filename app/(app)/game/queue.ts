@@ -106,19 +106,88 @@ export function initialSlots(
 /**
  * Cari index instance di `waiting` yang wordId-nya TIDAK sedang tampil di
  * `active` (mencegah dua instance dari kata yang sama terlihat bersamaan).
- * Kalau semua kandidat bentrok (mustahil selama effectiveSlotCount dihormati,
- * dijaga untuk kasus tepi), pakai kandidat pertama daripada macet.
+ *
+ * `avoidWordId` = kata yang baru saja dicocokkan. Salinan keduanya ditunda
+ * selama masih ada kandidat lain: kalau tidak, kata yang sama langsung muncul
+ * lagi di slot yang sama dan pemain cukup mengetuk tempat yang sama tanpa
+ * mengingat apa pun. Kalau tinggal kata itu yang tersisa, tetap dipakai.
+ *
+ * Kalau semua kandidat bentrok, kembalikan -1: slot dibiarkan kosong dulu.
+ * Menampilkan salinan kedua di samping salinan pertama membuat dua kartu
+ * identik di papan, dan memasangkan salinan yang "salah" dihitung keliru
+ * padahal jawabannya benar. Slot kosong diisi lagi oleh replaceMatched()
+ * begitu kata itu selesai dicocokkan.
  */
 export function pickReplacement(
   active: (CardInstance | null)[],
   waiting: CardInstance[],
+  avoidWordId?: string,
 ): number {
   if (waiting.length === 0) return -1
   const activeWordIds = new Set(
     active.filter((c): c is CardInstance => c !== null).map((c) => c.wordId),
   )
-  const validIndex = findNonConflicting(waiting, activeWordIds)
-  return validIndex !== -1 ? validIndex : 0
+  if (avoidWordId !== undefined) {
+    const fresh = findNonConflicting(waiting, new Set(activeWordIds).add(avoidWordId))
+    if (fresh !== -1) return fresh
+  }
+  return findNonConflicting(waiting, activeWordIds)
+}
+
+export type SlotState = {
+  active: (CardInstance | null)[]
+  waiting: CardInstance[]
+  rightOrder: (CardInstance | null)[]
+}
+
+/**
+ * Kosongkan slot kiri & kanan pasangan yang baru cocok, lalu isi semua slot
+ * kosong yang bisa diisi dari antrian (termasuk slot yang sebelumnya ditahan
+ * karena bentrok). Kartu baru masuk ke baris kiri dan kanan yang berbeda,
+ * jadi pasangan baru tidak pernah sebaris; kartu lain tidak berpindah.
+ */
+export function replaceMatched(
+  state: SlotState,
+  leftInstanceId: string,
+  rightInstanceId: string,
+): SlotState {
+  const li = state.active.findIndex((c) => c?.instanceId === leftInstanceId)
+  if (li === -1) return state
+  const rj = state.rightOrder.findIndex((c) => c?.instanceId === rightInstanceId)
+  const avoidWordId = state.active[li]!.wordId
+
+  const active = [...state.active]
+  const rightOrder = [...state.rightOrder]
+  let waiting = state.waiting
+  active[li] = null
+  if (rj !== -1) rightOrder[rj] = null
+
+  let first = true
+  for (;;) {
+    const emptyLeft = active.flatMap((c, i) => (c === null ? [i] : []))
+    const emptyRight = rightOrder.flatMap((c, i) => (c === null ? [i] : []))
+    if (emptyLeft.length === 0 || emptyRight.length === 0 || waiting.length === 0) break
+
+    const idx = pickReplacement(active, waiting, first ? avoidWordId : undefined)
+    if (idx === -1) break
+
+    // Utamakan baris pasangan yang baru cocok; baris kiri ≠ kanan supaya
+    // pasangan baru tidak sebaris. Kalau tinggal satu baris yang sama
+    // (kasus tepi), tetap diisi daripada ronde macet.
+    const L = first && emptyLeft.includes(li) ? li : emptyLeft[0]
+    const R =
+      (first && rj !== -1 && rj !== L ? rj : undefined) ??
+      emptyRight.find((r) => r !== L) ??
+      emptyRight[0]
+
+    const card = waiting[idx]
+    active[L] = card
+    rightOrder[R] = card
+    waiting = waiting.filter((_, i) => i !== idx)
+    first = false
+  }
+
+  return { active, waiting, rightOrder }
 }
 
 /**

@@ -9,7 +9,7 @@ import {
   arrangeRightColumn,
   buildQueue,
   initialSlots,
-  pickReplacement,
+  replaceMatched,
   isValidMatch,
   type CardInstance,
 } from './queue'
@@ -272,46 +272,10 @@ export default function MatchMadness({
         })
         return
       }
-      setSlots((prev) => {
-        const slotIndex = prev.active.findIndex((c) => c?.instanceId === leftInstanceId)
-        if (slotIndex === -1) return prev
-
-        // EXCLUDE the card currently being replaced from the conflict set
-        // (to allow picking the next repeat of this word, which is leaving the screen)
-        const activeWithoutCurrent = prev.active.filter(
-          (c) => c !== null && c.instanceId !== leftInstanceId
-        )
-        const replacementIndex = pickReplacement(activeWithoutCurrent, prev.waiting)
-
-        if (replacementIndex === -1) {
-          // Antrian habis — slot ini kosong permanen (sisa kartu sudah semua main).
-          const nextActive = [...prev.active]
-          nextActive[slotIndex] = null
-          const nextRightOrder = [...prev.rightOrder]
-          const rightSlotIndex = prev.rightOrder.findIndex((c) => c?.instanceId === rightInstanceId)
-          if (rightSlotIndex !== -1) nextRightOrder[rightSlotIndex] = null
-          return { ...prev, active: nextActive, rightOrder: nextRightOrder }
-        }
-
-        const replacement = prev.waiting[replacementIndex]
-        const nextActive = [...prev.active]
-        nextActive[slotIndex] = replacement
-
-        // Kartu baru masuk ke posisi kanan yang SAMA dengan kartu yang baru
-        // cocok (bukan di-shuffle ulang) — supaya kartu lain yang belum
-        // dicocokkan tidak berpindah posisi & membingungkan pemain. Baris kiri
-        // & kanan ini pasti berbeda (arrangeRightColumn), jadi pasangan baru
-        // juga tidak pernah sebaris.
-        const rightSlotIndex = prev.rightOrder.findIndex((c) => c?.instanceId === rightInstanceId)
-        const nextRightOrder = [...prev.rightOrder]
-        if (rightSlotIndex !== -1) nextRightOrder[rightSlotIndex] = replacement
-
-        return {
-          active: nextActive,
-          waiting: prev.waiting.filter((_, i) => i !== replacementIndex),
-          rightOrder: nextRightOrder,
-        }
-      })
+      // Kosongkan slot pasangan ini lalu isi dari antrian (lihat replaceMatched):
+      // salinan kedua kata yang baru cocok ditunda, dua kartu identik tak
+      // pernah tampil bersamaan, dan pasangan baru tak pernah sebaris.
+      setSlots((prev) => replaceMatched(prev, leftInstanceId, rightInstanceId))
       setPendingClear((prev) => {
         const next = new Set(prev)
         next.delete(leftInstanceId)

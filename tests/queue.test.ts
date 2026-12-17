@@ -5,6 +5,8 @@ import {
   effectiveSlotCount,
   initialSlots,
   pickReplacement,
+  replaceMatched,
+  type SlotState,
   MAX_VISIBLE_SLOTS,
   type CardInstance,
 } from '@/app/(app)/game/queue'
@@ -92,10 +94,84 @@ describe('pickReplacement', () => {
     expect(pickReplacement([card('a', 0)], [])).toBe(-1)
   })
 
-  it('fallback ke kandidat pertama kalau semua bentrok (kasus tepi)', () => {
+  it('mengembalikan -1 kalau semua kandidat bentrok (slot ditahan, bukan kartu kembar)', () => {
     const active = [card('a', 0)]
     const waiting = [card('a', 1)]
-    expect(pickReplacement(active, waiting)).toBe(0)
+    expect(pickReplacement(active, waiting)).toBe(-1)
+  })
+
+  it('menunda salinan kata yang baru cocok selama ada kandidat lain', () => {
+    const active = [card('b', 0), null]
+    const waiting = [card('a', 1), card('c', 0)]
+    const idx = pickReplacement(active, waiting, 'a')
+    expect(waiting[idx].wordId).toBe('c')
+  })
+
+  it('tetap memakai salinan kata yang baru cocok kalau hanya itu yang tersisa', () => {
+    const active = [card('b', 0), null]
+    const waiting = [card('a', 1)]
+    expect(pickReplacement(active, waiting, 'a')).toBe(0)
+  })
+})
+
+describe('replaceMatched — simulasi ronde penuh', () => {
+  const shuffle = <T,>(items: T[]): T[] => {
+    const r = [...items]
+    for (let i = r.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[r[i], r[j]] = [r[j], r[i]]
+    }
+    return r
+  }
+
+  for (const wordCount of [3, 5, 8, 12]) {
+    it(`${wordCount} kata: semua dimainkan, tak ada kartu kembar, pasangan tak langsung kembali`, () => {
+      for (let run = 0; run < 300; run++) {
+        const pairs = makePairs(wordCount)
+        const init = initialSlots(buildQueue(pairs, 2, shuffle), pairs.length)
+        let state: SlotState = { ...init, rightOrder: arrangeRightColumn(init.active, shuffle) }
+        let played = 0
+
+        for (;;) {
+          const visible = state.active.filter((c): c is CardInstance => c !== null)
+          if (visible.length === 0) break
+          // Invarian papan: tiap kata paling banyak satu kali, kiri & kanan
+          // berisi kartu yang sama, dan tak ada pasangan sebaris.
+          expect(new Set(visible.map((c) => c.wordId)).size).toBe(visible.length)
+          expect(new Set(state.rightOrder.filter(Boolean))).toEqual(new Set(visible))
+
+          const target = visible[Math.floor(Math.random() * visible.length)]
+          const others = visible.filter((c) => c !== target)
+          const hadAlternative = state.waiting.some(
+            (c) => c.wordId !== target.wordId && !others.some((o) => o.wordId === c.wordId),
+          )
+          const li = state.active.indexOf(target)
+          state = replaceMatched(state, target.instanceId, target.instanceId)
+          played++
+          const newcomer = state.active[li]
+          if (newcomer && hadAlternative) expect(newcomer.wordId).not.toBe(target.wordId)
+        }
+
+        expect(played).toBe(wordCount * 2)
+        expect(state.waiting).toHaveLength(0)
+      }
+    })
+  }
+
+  it('pasangan baru tidak sebaris saat baris kiri & kanan yang kosong berbeda', () => {
+    for (let run = 0; run < 300; run++) {
+      const pairs = makePairs(8)
+      const init = initialSlots(buildQueue(pairs, 2, shuffle), pairs.length)
+      let state: SlotState = { ...init, rightOrder: arrangeRightColumn(init.active, shuffle) }
+      for (let step = 0; step < 6; step++) {
+        const visible = state.active.filter((c): c is CardInstance => c !== null)
+        const target = visible[Math.floor(Math.random() * visible.length)]
+        state = replaceMatched(state, target.instanceId, target.instanceId)
+        state.active.forEach((c, i) => {
+          if (c) expect(state.rightOrder[i]).not.toBe(c)
+        })
+      }
+    }
   })
 })
 
