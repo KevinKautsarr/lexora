@@ -74,11 +74,12 @@ export default async function PracticePage() {
 
 
 
-      {/* ── Desktop: dua kolom; Mobile: satu kolom ── */}
+      {/* ── Desktop: dua kolom; Mobile: satu kolom, papan game lebih dulu supaya
+          kelima baris kartu muat di layar tanpa scroll selama 60 detik. ── */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_1fr]">
 
         {/* ── Kolom kiri (Sidebar info) ── */}
-        <aside className="flex flex-col gap-4">
+        <aside className="order-2 flex flex-col gap-4 lg:order-1">
           {/* Stat card */}
           <section className="rounded-3xl border border-zinc-700 bg-zinc-800/50 p-5 shadow-sm">
             <h2 className="mb-4 text-xs font-black uppercase tracking-widest text-zinc-500">Statistik Sesi</h2>
@@ -114,7 +115,7 @@ export default async function PracticePage() {
         </aside>
 
         {/* ── Kolom kanan (Game board) ── */}
-        <section className="rounded-3xl border border-zinc-700 bg-zinc-800/50 p-5 shadow-lg sm:p-8">
+        <section className="order-1 rounded-3xl border border-zinc-700 bg-zinc-800/50 p-5 shadow-lg sm:p-8 lg:order-2">
           <div className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
             <Target size={14} className="text-brand-500" aria-hidden />
             Cocokkan pasangan kata secepat mungkin
