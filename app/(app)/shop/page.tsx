@@ -30,6 +30,11 @@ export default async function ShopPage() {
   const boosterActive =
     user.boosterExpiry !== null && new Date(user.boosterExpiry) > new Date()
   const freezeFull = user.streakFreezes >= MAX_FREEZES
+  // Gems kurang: tombol dinonaktifkan dan menyebut selisihnya, supaya pengguna
+  // tidak baru tahu gagal setelah menekan.
+  const shortfall = (price: number) => Math.max(0, price - user.gems)
+  const shortLabel = (price: number) =>
+    `Kurang ${shortfall(price).toLocaleString('id-ID')} gems`
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -121,8 +126,8 @@ export default async function ShopPage() {
             <BuyButton
               action={buyStreakFreeze}
               price={FREEZE_PRICE}
-              disabled={freezeFull}
-              disabledLabel={`Penuh (${MAX_FREEZES}/${MAX_FREEZES})`}
+              disabled={freezeFull || shortfall(FREEZE_PRICE) > 0}
+              disabledLabel={freezeFull ? `Penuh (${MAX_FREEZES}/${MAX_FREEZES})` : shortLabel(FREEZE_PRICE)}
             />
           </div>
         </section>
@@ -168,8 +173,8 @@ export default async function ShopPage() {
             <BuyButton
               action={buyXpBooster}
               price={BOOSTER_PRICE}
-              disabled={boosterActive}
-              disabledLabel="Booster sedang aktif"
+              disabled={boosterActive || shortfall(BOOSTER_PRICE) > 0}
+              disabledLabel={boosterActive ? 'Booster sedang aktif' : shortLabel(BOOSTER_PRICE)}
             />
           </div>
         </section>
