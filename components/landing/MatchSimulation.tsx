@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Clock, PartyPopper, RotateCcw, Target, Zap } from 'lucide-react'
 
 interface Card {
@@ -41,7 +42,7 @@ function cardClass(
   return `${BASE} border-zinc-700 bg-zinc-800 text-zinc-100 hover:border-brand-500/60 hover:-translate-y-[2px] active:translate-y-[2px] active:border-b-2 cursor-pointer`
 }
 
-export default function MatchSimulation() {
+export default function MatchSimulation({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
   const [selectedLeft, setSelectedLeft]   = useState<string | null>(null)
   const [selectedRight, setSelectedRight] = useState<string | null>(null)
   const [matchedIds, setMatchedIds]       = useState<Set<string>>(new Set())
@@ -187,18 +188,34 @@ export default function MatchSimulation() {
               </div>
             </div>
           </div>
-          <button
-            onClick={handleReset}
-            className="flex items-center gap-2 rounded-2xl border-b-4 border-brand-lip bg-brand-500 px-5 py-2.5 text-sm font-black text-zinc-900 hover:bg-brand-400 transition cursor-pointer"
-          >
-            <RotateCcw size={14} /> Main Lagi
-          </button>
+          {/* Momen paling tepat untuk mengajak daftar: pemain baru saja
+              merasakan game-nya. Ajakan utama ke aplikasi, ulang jadi sekunder. */}
+          <p className="max-w-xs text-sm text-zinc-300 text-pretty">
+            {isLoggedIn
+              ? 'Lanjutkan di Journey untuk ronde dengan kata baru.'
+              : 'Daftar gratis supaya XP dan streak-mu tersimpan, lalu main ronde berikutnya dengan kata baru.'}
+          </p>
+          <div className="flex w-full flex-col gap-2">
+            <Link
+              href={isLoggedIn ? '/learn' : '/register'}
+              className="flex min-h-11 w-full items-center justify-center rounded-2xl border-b-4 border-brand-lip bg-brand-600 px-5 py-3 text-sm font-black text-on-brand transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2"
+            >
+              {isLoggedIn ? 'Lanjut belajar' : 'Mulai belajar gratis'}
+            </Link>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-zinc-700 px-5 py-2.5 text-sm font-black text-zinc-200 transition hover:bg-zinc-800 cursor-pointer"
+            >
+              <RotateCcw size={14} aria-hidden /> Main lagi
+            </button>
+          </div>
         </div>
       ) : (
         <>
           {!started && (
-            <div className="mb-3 animate-pulse rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-xs font-black uppercase tracking-wider text-brand-text">
-              Klik kartu untuk memulai!
+            <div className="mb-3 rounded-2xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-center text-xs font-black text-brand-text">
+              Ketuk kartu mana saja untuk mulai
             </div>
           )}
 

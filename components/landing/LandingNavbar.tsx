@@ -62,7 +62,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
                 href="/learn"
                 className="flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-on-brand transition hover:bg-brand-700 active:scale-95 shadow-md shadow-brand-900/10"
               >
-                Ke Dashboard
+                Lanjut belajar
                 <ArrowRight size={16} />
               </Link>
             ) : (
@@ -77,7 +77,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
                   href="/register"
                   className="flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-on-brand transition hover:bg-brand-700 active:scale-95 shadow-md shadow-brand-900/10"
                 >
-                  Mulai Belajar
+                  Mulai belajar gratis
                   <ArrowRight size={16} />
                 </Link>
               </>
@@ -120,7 +120,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-bold text-on-brand transition hover:bg-brand-700"
               >
-                Ke Dashboard
+                Lanjut belajar
                 <ArrowRight size={18} />
               </Link>
             ) : (
@@ -137,7 +137,7 @@ export default function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-bold text-on-brand transition hover:bg-brand-700"
                 >
-                  Mulai Belajar
+                  Mulai belajar gratis
                   <ArrowRight size={18} />
                 </Link>
               </>

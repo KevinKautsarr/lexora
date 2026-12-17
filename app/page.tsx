@@ -18,7 +18,6 @@ import {
   Sprout,
   ChevronRight,
   ShieldCheck,
-  CheckCircle2,
 } from 'lucide-react'
 
 export default async function Home() {
@@ -43,61 +42,101 @@ export default async function Home() {
       {/* Header / Navbar */}
       <LandingNavbar isLoggedIn={isLoggedIn} />
 
-      {/* Hero Section */}
-      <header className="relative overflow-hidden py-16 md:py-24 border-b border-zinc-700/40">
+      {/* Hero Section
+          Mobile: Lexi kecil di atas judul (identitas terlihat di layar pertama),
+          lalu satu ajakan utama + jalan pintas ke demo yang bisa langsung
+          dimainkan tepat di bawah hero. */}
+      <header className="relative overflow-hidden pt-8 pb-12 md:py-24 border-b border-zinc-700/40">
         {/* Subtle grid background pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#b6c3a6_1px,transparent_1px),linear-gradient(to_bottom,#b6c3a6_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-[0.18]"></div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Mascot left column */}
-            <div className="lg:col-span-5 flex justify-center order-2 lg:order-1 mt-14 lg:mt-0">
-              <div className="relative group pointer-events-none">
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-brand-300 to-brand-500 opacity-20 blur-xl transition duration-1000 group-hover:opacity-30 group-hover:duration-200"></div>
-                <div className="relative flex h-64 w-64 items-center justify-center rounded-full bg-zinc-800/40 border border-zinc-700/60 shadow-inner p-4 backdrop-blur-sm overflow-visible">
-                  <Mascot pose="greeting" priority size={224} className="transform hover:scale-105 transition-transform duration-300" />
+          <div className="grid grid-cols-1 items-center gap-6 lg:gap-12 lg:grid-cols-12">
+            {/* Mascot: di atas judul pada mobile, kolom kiri pada desktop */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative pointer-events-none">
+                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-brand-300 to-brand-500 opacity-20 blur-xl"></div>
+                <div className="relative flex size-36 lg:size-64 items-center justify-center rounded-full bg-zinc-800/40 border border-zinc-700/60 shadow-inner p-3 lg:p-4 backdrop-blur-sm overflow-visible">
+                  <Mascot pose="greeting" priority size={224} className="max-lg:!size-[124px]" />
                 </div>
 
-                {/* Floating speech bubble for Hero Mascot */}
-                <div className="absolute -top-15 -right-4 z-20 bg-zinc-800/70 rounded-2xl px-3.5 py-2 text-xs font-black text-zinc-100 shadow-lg max-w-[150px] text-pretty animate-float-slow backdrop-blur-sm">
-                  Hi! Aku Lexi, yuk mulai belajarmu!
-                  <div className="absolute left-8 bottom-[-5px] h-2.5 w-2.5 rotate-45 bg-zinc-800/70"></div>
+                {/* Gelembung sapaan: di samping kanan pada mobile, di atas pada desktop */}
+                <div className="absolute top-2 left-[calc(100%-0.5rem)] lg:-top-15 lg:left-auto lg:-right-4 z-20 w-max max-w-[108px] lg:max-w-[150px] bg-zinc-800/80 rounded-2xl px-3 py-2 text-xs font-black text-zinc-100 shadow-lg text-pretty animate-float-slow backdrop-blur-sm">
+                  Hi! Aku Lexi. Main bareng, yuk!
+                  <div className="absolute -left-1 top-4 lg:left-8 lg:top-auto lg:bottom-[-5px] h-2.5 w-2.5 rotate-45 bg-zinc-800/80"></div>
                 </div>
               </div>
             </div>
 
             {/* Content right column */}
-            <div className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 flex flex-col justify-center items-center lg:items-start">
+            <div className="lg:col-span-7 text-center lg:text-left flex flex-col justify-center items-center lg:items-start">
               <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-5xl lg:text-6xl leading-[1.1] max-w-2xl">
-                Cara gratis, seru, dan efektif untuk belajar kosakata Bahasa Inggris!
+                Kosakata Bahasa Inggris, satu game 60 detik sekali main
               </h1>
-              
-              <p className="mt-6 text-base md:text-lg text-zinc-300 max-w-xl leading-relaxed">
-                Tingkatkan perbendaharaan kata kamu lewat metode terstruktur, gamifikasi menyenangkan, dan latihan praktis yang membuat belajar menjadi kebiasaan harian. Gratis dan tanpa iklan.
+
+              <p className="mt-4 md:mt-6 text-base md:text-lg text-zinc-300 max-w-xl leading-relaxed text-pretty">
+                Cocokkan kata dengan artinya sebelum waktu habis, kumpulkan XP, dan naik dari A1 sampai C1. Gratis, tanpa iklan.
               </p>
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+              {/* Satu ajakan utama (tombol 3D seperti di dalam aplikasi) + jalan
+                  pintas ke demo. Nama aksinya sama di navbar, hero, dan penutup. */}
+              <div className="mt-7 md:mt-8 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto">
                 <Link
                   href={isLoggedIn ? '/learn' : '/register'}
-                  className="w-full sm:w-auto text-center rounded-2xl bg-brand-600 px-8 py-4 text-base font-black text-on-brand hover:bg-brand-700 hover:scale-[1.02] active:scale-98 transition shadow-lg shadow-brand-900/10 cursor-pointer"
+                  className="w-full sm:w-auto text-center rounded-2xl border-b-4 border-brand-lip bg-brand-600 px-8 py-4 text-base font-black text-on-brand hover:bg-brand-700 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 transition cursor-pointer"
                 >
-                  {isLoggedIn ? 'MASUK KE DASHBOARD' : 'MULAI BELAJAR SEKARANG'}
+                  {isLoggedIn ? 'Lanjut belajar' : 'Mulai belajar gratis'}
                 </Link>
-
-                {!isLoggedIn && (
-                  <Link
-                    href="/login"
-                    className="w-full sm:w-auto text-center rounded-2xl border-2 border-zinc-700 bg-zinc-800/40 px-8 py-3.5 text-base font-black text-zinc-100 hover:bg-zinc-800 hover:border-zinc-500 transition cursor-pointer"
-                  >
-                    SAYA SUDAH PUNYA AKUN
-                  </Link>
-                )}
+                <a
+                  href="#coba"
+                  className="w-full sm:w-auto text-center rounded-2xl border-2 border-zinc-700 bg-zinc-800/40 px-8 py-3.5 text-base font-black text-zinc-100 hover:bg-zinc-800 hover:border-zinc-500 transition cursor-pointer"
+                >
+                  Coba main dulu
+                </a>
               </div>
+              {!isLoggedIn && (
+                <p className="mt-4 text-sm text-zinc-400">
+                  Sudah punya akun?{' '}
+                  <Link href="/login" className="inline-flex min-h-11 items-center font-black text-brand-text underline-offset-4 hover:underline">
+                    Masuk
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         </div>
       </header>
+
+      {/* Demo yang bisa langsung dimainkan — hal paling khas Lexora, jadi
+          ditaruh tepat di bawah hero, bukan dua layar ke bawah. */}
+      <section id="coba" aria-labelledby="coba-heading" className="scroll-mt-20 border-b border-zinc-700/40 py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
+              <h2 id="coba-heading" className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
+                Coba satu ronde, tanpa daftar
+              </h2>
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
+                Begini rasanya belajar di Lexora: ketuk kata Indonesia, lalu pasangannya dalam Bahasa Inggris. Cepat, singkat, dan langsung tahu benar atau salah.
+              </p>
+
+              {/* Di HP disembunyikan: demo sudah punya petunjuknya sendiri, dan
+                  kartu jadi lebih dekat ke layar pertama. */}
+              <div className="mt-6 hidden lg:flex items-center gap-4 max-w-md w-full">
+                <Mascot pose="wave" size={60} className="shrink-0" />
+                <div className="relative bg-zinc-800/50 rounded-2xl px-4 py-3 text-xs font-bold text-zinc-300 shadow-lg text-left">
+                  <div className="absolute left-[-6px] top-6 h-3 w-3 rotate-45 bg-zinc-800/50"></div>
+                  Klik kartu di sebelah kanan untuk mulai!
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 flex justify-center">
+              <MatchSimulation isLoggedIn={isLoggedIn} />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Tangga CEFR — daftar statis berurutan (bukan marquee berjalan):
           urutan tingkat adalah informasinya, jadi harus bisa dibaca sekali
@@ -124,50 +163,6 @@ export default async function Home() {
       {/* Core Features Section */}
       <main id="fitur" className="flex-grow py-16 md:py-24 space-y-24 md:space-y-32">
         
-        {/* Feature 1: Match Madness (Learn by Doing) */}
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Content left */}
-            <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
-              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance text-zinc-100 sm:text-4xl leading-tight">
-                Belajar Aktif dengan Mode Cocok Kata
-              </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-zinc-300 max-w-lg text-pretty">
-                Menghafal kosakata secara pasif sangat membosankan dan cepat lupa. Latih kecepatan berpikir kamu dengan mencocokkan kata Bahasa Inggris dan artinya secara cepat di bawah tekanan waktu!
-              </p>
-              
-              <ul className="mt-6 space-y-3 text-left">
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Sistem pencocokan interaktif yang seru</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Meningkatkan daya ingat memori jangka panjang</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Dapatkan bonus XP setelah berhasil menyelesaikan tantangan</span>
-                </li>
-              </ul>
-
-              {/* Mascot Companion speech bubble */}
-              <div className="mt-8 flex items-center gap-4 max-w-md w-full">
-                <Mascot pose="wave" size={60} className="shrink-0" />
-                <div className="relative bg-zinc-800/50 rounded-2xl px-4 py-3 text-xs font-bold text-zinc-300 shadow-lg">
-                  <div className="absolute left-[-6px] top-6 h-3 w-3 rotate-45 bg-zinc-800/50"></div>
-                  Ayo coba klik kartu di sebelah kanan untuk latihan mencocokkan kata secara langsung!
-                </div>
-              </div>
-            </div>
-
-            {/* Widget Right */}
-            <div className="lg:col-span-6 flex justify-center">
-              <MatchSimulation />
-            </div>
-          </div>
-        </section>
-
         {/* Feature 2: Streak (Consistency) */}
         <section id="metodologi" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -185,20 +180,6 @@ export default async function Home() {
                 Setiap hari kamu menyelesaikan minimal satu pelajaran, kamu akan menjaga api streak harian tetap menyala. Sistem streak memotivasimu untuk tetap konsisten, sehingga hasil belajar lebih maksimal.
               </p>
 
-              <ul className="mt-6 space-y-3 text-left">
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Kalender streak interaktif harian</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Pengingat visual yang interaktif untuk belajar</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Membangun konsistensi pembentukan kebiasaan baru</span>
-                </li>
-              </ul>
 
               {/* Mascot Companion speech bubble */}
               <div className="mt-8 flex items-center gap-4 max-w-md w-full">
@@ -224,20 +205,6 @@ export default async function Home() {
                 Tidak ada batasan perangkat. Baik kamu menggunakan laptop di meja kerja, tablet di ruang tamu, maupun smartphone saat berada di transportasi umum, Lexora selalu memberikan pengalaman belajar yang mulus.
               </p>
 
-              <ul className="mt-6 space-y-3 text-left">
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Desain responsif penuh menyesuaikan layarmu</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Pemuatan data yang cepat dan efisien</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Navigasi perjalanan pelajaran yang intuitif</span>
-                </li>
-              </ul>
 
               {/* Mascot Companion speech bubble */}
               <div className="mt-8 flex items-center gap-4 max-w-md w-full">
@@ -273,20 +240,6 @@ export default async function Home() {
                 Setiap streak, lesson, XP, gems, dan kemenangan liga yang kamu kumpulkan otomatis terekam jadi pencapaian. Lihat progresmu kapan saja di halaman profil — tanpa perlu menunggu apa pun.
               </p>
 
-              <ul className="mt-6 space-y-3 text-left">
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>7 kategori: Streak, Lesson, XP, Gems, Liga, Level CEFR & lainnya</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Progres tiap badge terlihat jelas — tahu persis seberapa dekat kamu</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Terekam otomatis dari aktivitas belajar nyata, tanpa klaim manual</span>
-                </li>
-              </ul>
 
               {/* Mascot Companion speech bubble */}
               <div className="mt-8 flex items-center gap-4 max-w-md w-full">
@@ -312,20 +265,6 @@ export default async function Home() {
                 Kumpulkan XP dari setiap pelajaran yang kamu selesaikan dan lihat posisimu di papan peringkat global. Bersaing di divisi Perunggu, Perak, dan Emas — naik divisi tiap minggu kalau kamu masuk 3 besar!
               </p>
 
-              <ul className="mt-6 space-y-3 text-left">
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Bandingkan pencapaianmu dengan pembelajar lain secara sehat</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Lacak total perolehan XP belajarmu secara realtime</span>
-                </li>
-                <li className="flex items-center gap-3 text-xs md:text-sm font-bold text-zinc-200">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0" />
-                  <span>Sistem kompetisi liga & divisi mingguan — promosi otomatis tiap minggu</span>
-                </li>
-              </ul>
 
               {/* Mascot Companion speech bubble */}
               <div className="mt-8 flex items-center gap-4 max-w-md w-full">
@@ -377,10 +316,10 @@ export default async function Home() {
           <div className="mt-8 flex justify-center w-full sm:w-auto">
             <Link
               href={isLoggedIn ? '/learn' : '/register'}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-10 py-5.5 text-base font-black text-on-brand hover:bg-brand-700 hover:scale-[1.03] active:scale-98 transition shadow-xl shadow-brand-950/20 cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl border-b-4 border-brand-lip bg-brand-600 px-10 py-5 text-base font-black text-on-brand hover:bg-brand-700 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2 transition cursor-pointer"
             >
-              MULAI BELAJAR - GRATIS
-              <ChevronRight size={18} />
+              {isLoggedIn ? 'Lanjut belajar' : 'Mulai belajar gratis'}
+              <ChevronRight size={18} aria-hidden />
             </Link>
           </div>
 
