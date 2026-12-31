@@ -32,6 +32,8 @@ export default function MatchCard({
     <button
       type="button"
       disabled={label === undefined}
+      // Kartu terpilih diumumkan screen reader sebagai "ditekan".
+      aria-pressed={label === undefined ? undefined : state === 'selected'}
       onClick={onClick}
       className={`${BASE} ${STATE_CLASS[state]}`}
     >

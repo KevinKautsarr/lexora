@@ -96,6 +96,8 @@ export default function MatchMadness({
   // Kata yang sempat salah dipasangkan (kiri maupun kanan) — ditampilkan di
   // layar hasil sebagai "Perlu diulang", urut sesuai kemunculan pertama.
   const [missedWordIds, setMissedWordIds] = useState<string[]>([])
+  // Umpan balik benar/salah untuk screen reader (warna & getar tidak terbaca).
+  const [srFeedback, setSrFeedback] = useState('')
 
   // Timeout penggantian kartu yang masih tertunda — dibatalkan saat game over
   // atau ronde baru supaya kartu antrian tidak "muncul lagi" setelah selesai.
@@ -307,6 +309,7 @@ export default function MatchMadness({
     // isValidMatch) — mencegah dua pasang duplikat saling ter-solve.
     if (isValidMatch(leftCard, rightCard)) {
       playSfx('correct')
+      setSrFeedback(`Benar: ${leftCard!.indonesian} = ${rightCard!.english}.`)
       setMatchCount((n) => n + 1)
       setMatchedInstanceIds((prev) => new Set(prev).add(leftInstanceId).add(rightInstanceId))
       setSuccessIds((prev) => new Set(prev).add(leftInstanceId).add(rightInstanceId))
@@ -325,6 +328,9 @@ export default function MatchMadness({
       if (!isLastOverall) scheduleReplacement(leftInstanceId, rightInstanceId)
     } else {
       playSfx('wrong')
+      setSrFeedback(
+        leftCard && rightCard ? `Salah: ${leftCard.indonesian} bukan ${rightCard.english}.` : 'Salah.',
+      )
       setWrongPair({ left: leftInstanceId, right: rightInstanceId })
       setMissedWordIds((prev) => {
         const add = [leftCard?.wordId, rightCard?.wordId].filter(
@@ -459,7 +465,7 @@ export default function MatchMadness({
       {/* Diumumkan ke screen reader tiap kali komposisi antrian berubah,
           tanpa mengganggu (aria-live polite, bukan visual). */}
       <p className="sr-only" aria-live="polite">
-        {queueStatusLabel}
+        {srFeedback} {queueStatusLabel}
       </p>
 
       {pendingHref && inProgress && (
