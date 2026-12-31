@@ -135,6 +135,14 @@ export default function MatchMadness({
     }
   }, [inProgress])
 
+  // Mode fokus: sembunyikan header statistik & bottom nav selama ronde berjalan
+  // (lihat [data-app-chrome] di globals.css). Dilepas saat game selesai/unmount.
+  useEffect(() => {
+    const root = document.documentElement
+    root.toggleAttribute('data-game-focus', inProgress)
+    return () => root.removeAttribute('data-game-focus')
+  }, [inProgress])
+
   // Nilai gameOver terkini, dibaca dari dalam callback setTimeout (yang
   // closure-nya bisa stale) untuk mencegah kartu masuk setelah game selesai.
   const gameOverRef = useRef(gameOver)

@@ -36,7 +36,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {/* Header hanya di mobile — logo + bar statistik (streak/XP/gems). Di
             desktop logo ada di sidebar kiri dan statistik di sidebar kanan
             Journey, jadi header tak diperlukan. */}
-        <header className="sticky top-0 z-[60] flex h-14 items-center gap-2 border-b border-zinc-800 bg-zinc-900 px-4 sm:px-8 lg:hidden">
+        <header data-app-chrome className="sticky top-0 z-[60] flex h-14 items-center gap-2 border-b border-zinc-800 bg-zinc-900 px-4 sm:px-8 lg:hidden">
           {/* Logo hanya sebagai fallback selagi data user dimuat; setelah itu
               MobileStatsBar mengisi header dengan avatar + statistik. */}
           <Suspense

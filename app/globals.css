@@ -353,6 +353,18 @@ summary {
   100% { transform: translateY(350px) translateX(var(--drift, 40px)) rotate(360deg); opacity: 0; }
 }
 
+/* Mode fokus game: selama ronde berjalan, header statistik & bottom nav (HP)
+   disembunyikan supaya tidak mengalihkan perhatian atau tertekan tak sengaja.
+   visibility (bukan display) supaya tata letak tidak bergeser di bawah jari
+   pemain saat ketukan pertama memulai ronde. Atribut dipasang MatchMadness. */
+[data-app-chrome] {
+  transition: opacity 200ms ease-out, visibility 200ms;
+}
+html[data-game-focus] [data-app-chrome] {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* Reduced motion = tanpa GERAKAN, bukan tanpa umpan balik. Animasi keyframe
    (loop, melayang, marquee, confetti) dimatikan; transisi tetap ada tapi hanya
    untuk properti non-gerak (warna, opasitas, bayangan) dan dipersingkat, jadi
