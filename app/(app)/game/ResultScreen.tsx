@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { ArrowRight, Crosshair, PartyPopper, RotateCcw, Target, Volume2, Zap } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Crosshair, PartyPopper, RotateCcw, Sparkles, Target, Volume2, Zap } from 'lucide-react'
 import Mascot from '@/components/Mascot'
 import GoalRewardModal from '@/components/GoalRewardModal'
 import { levelForXp } from '@/lib/level'
@@ -16,6 +16,42 @@ export type SubmitState =
   | { status: 'idle' | 'saving' }
   | { status: 'saved'; result: Extract<SubmitScoreResult, { ok: true }> }
   | { status: 'error'; message: string }
+
+// Jeda sebelum modal hadiah goal muncul: pemain melihat hasil rondenya dulu
+// (angka XP selesai menghitung naik), baru hadiah tambahan.
+const REWARD_MODAL_DELAY_MS = 1800
+const COUNT_UP_MS = 700
+
+// Angka yang menghitung naik dari 0 sekali, lalu diam. Satu momen animasi
+// yang jelas, menggantikan kedip tanpa henti. Kalau target berubah (skor lokal
+// → XP tersimpan dari server), angka bergerak dari nilai sekarang, tidak
+// mulai lagi dari 0. Reduced motion: langsung nilai akhir.
+function useCountUp(target: number): number {
+  const [value, setValue] = useState(0)
+  const valueRef = useRef(0)
+  useEffect(() => {
+    const apply = (v: number) => {
+      valueRef.current = v
+      setValue(v)
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const id = requestAnimationFrame(() => apply(target))
+      return () => cancelAnimationFrame(id)
+    }
+    const from = valueRef.current
+    let raf = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / COUNT_UP_MS)
+      // ease-out kubik: cepat di awal, melambat ke angka akhir
+      apply(Math.round(from + (target - from) * (1 - Math.pow(1 - t, 3))))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target])
+  return value
+}
 
 type ConfettiParticle = {
   id: number
@@ -90,6 +126,10 @@ export default function ResultScreen({
   }, [allMatched])
 
   const finalScore = submit.status === 'saved' ? submit.result.score : localScore
+  // Angka besar di lesson = XP yang BENAR-BENAR masuk (setelah aturan ulang
+  // lesson & booster), bukan skor mentah — supaya cocok dengan total XP.
+  const headlineValue =
+    isLesson && submit.status === 'saved' ? submit.result.xpGain : finalScore
   const accuracyPct = attempts > 0 ? Math.round(accuracy * 100) : 0
   const saving = submit.status === 'saving'
   const finalXp =
@@ -97,6 +137,19 @@ export default function ResultScreen({
       ? submit.result.totalXp
       : userXp + (isLesson ? (allMatched ? localScore : 0) : 0)
   const currentLevel = levelForXp(finalXp)
+  // Naik level hanya dihitung dari XP yang benar-benar tersimpan di server.
+  const leveledUp =
+    isLesson && submit.status === 'saved' && currentLevel > levelForXp(userXp)
+  const shownScore = useCountUp(headlineValue)
+
+  // Modal hadiah goal ditunda sampai pemain sempat melihat skornya.
+  const hasRewards = submit.status === 'saved' && submit.result.goalsCompleted.length > 0
+  const [rewardReady, setRewardReady] = useState(false)
+  useEffect(() => {
+    if (!hasRewards) return
+    const t = setTimeout(() => setRewardReady(true), REWARD_MODAL_DELAY_MS)
+    return () => clearTimeout(t)
+  }, [hasRewards])
   // Gagal (waktu habis) atau Latihan: aksi utama mengulang ronde di tempat,
   // Journey jadi aksi kedua. Lesson yang tuntas tetap lanjut ke Journey.
   const retryFirst = !isLesson || !allMatched
@@ -104,8 +157,9 @@ export default function ResultScreen({
 
   return (
     <>
-      {/* Modal reward goal harian — muncul sebelum layar skor jika ada goal selesai */}
+      {/* Modal reward goal harian — muncul SETELAH pemain melihat skornya */}
       {showRewardModal &&
+        rewardReady &&
         submit.status === 'saved' &&
         submit.result.goalsCompleted.length > 0 && (
           <GoalRewardModal
@@ -152,16 +206,27 @@ export default function ResultScreen({
           >
             {allMatched ? 'Luar Biasa!' : 'Waktu Habis'}
           </h2>
-          <p className="text-xs font-semibold text-zinc-400">Lexi Level {currentLevel}</p>
+          {leveledUp ? (
+            <p
+              role="status"
+              className="flex items-center gap-1.5 rounded-full bg-xp-400 px-3 py-1 text-sm font-black text-on-xp shadow-sm animate-success-pop"
+            >
+              <Sparkles size={16} aria-hidden />
+              Naik level! Lexi sekarang Level {currentLevel}
+            </p>
+          ) : (
+            <p className="text-xs font-semibold text-zinc-400">Lexi Level {currentLevel}</p>
+          )}
         </div>
 
         {/* Skor utama */}
         <div className="flex flex-col items-center rounded-2xl bg-zinc-900/50 px-6 py-2 sm:py-3 border border-zinc-700/40 min-w-[140px] shadow-sm">
           {isLesson ? (
             <>
-              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text animate-pulse">
+              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text">
                 <Zap size={28} className="text-xp-700" aria-hidden />
-                +{finalScore}
+                <span aria-hidden>+{shownScore}</span>
+                <span className="sr-only">+{headlineValue}</span>
               </span>
               <span className="mt-0.5 text-xs font-black uppercase tracking-wider text-zinc-500">
                 XP Diperoleh
@@ -169,9 +234,10 @@ export default function ResultScreen({
             </>
           ) : (
             <>
-              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text animate-pulse">
-                <Target size={28} className="text-brand-500 animate-pulse" aria-hidden />
-                {finalScore}
+              <span className="flex items-center gap-1 text-4xl font-black tabular-nums text-brand-text">
+                <Target size={28} className="text-brand-500" aria-hidden />
+                <span aria-hidden>{shownScore}</span>
+                <span className="sr-only">{headlineValue}</span>
               </span>
               <span className="mt-0.5 text-xs font-black uppercase tracking-wider text-zinc-500">
                 Skor Latihan
